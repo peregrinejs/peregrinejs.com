@@ -4,7 +4,7 @@ import locales, { defaultLocale } from './src/i18n/locales.mjs'
 
 const withMDX = nextMDX({
   extension: /\.mdx?$/,
-  options: mdxOptions,
+  options: { ...mdxOptions, providerImportSource: '@mdx-js/react' },
 })
 
 /** @type {import('next').NextConfig} */

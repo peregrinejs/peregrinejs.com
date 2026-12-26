@@ -1,6 +1,5 @@
 import type { MDXRemoteSerializeResult } from 'next-mdx-remote'
 
-import omit from 'lodash/fp/omit'
 import { serialize as serializeMdx } from 'next-mdx-remote/serialize'
 
 import mdxOptions from '@src/mdxOptions.mjs'
@@ -19,7 +18,7 @@ export default async function serialize(
 ): Promise<SerializeResult> {
   const mdx = await serializeMdx(contents, {
     scope,
-    mdxOptions: omit(['outputFormat', 'providerImportSource'], mdxOptions),
+    mdxOptions,
     parseFrontmatter: true,
     // The docs are first-party content and use JS expressions in MDX.
     blockJS: false,

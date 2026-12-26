@@ -49,5 +49,3 @@ export const H5 = (
 export const H6 = (
   props: Omit<AnchorHeadingProps, 'Component'>,
 ): JSX.Element => <AnchorHeading {...props} Component="h6" />
-
-export default AnchorHeading

@@ -2,7 +2,6 @@ import type { JSX } from 'react'
 
 import APISection from './sections/APISection'
 import IntroSection from './sections/IntroSection'
-// import NewsletterSection from './sections/NewsletterSection'
 import RoadmapSection from './sections/RoadmapSection'
 
 const Home = (): JSX.Element => {
@@ -11,7 +10,6 @@ const Home = (): JSX.Element => {
       <IntroSection />
       <APISection />
       <RoadmapSection />
-      {/* <NewsletterSection /> */}
     </main>
   )
 }

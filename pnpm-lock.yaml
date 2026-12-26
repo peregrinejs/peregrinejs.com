@@ -8,15 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@imhoff/react-hooks':
-        specifier: ^0.6.1
-        version: 0.6.1(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      lodash:
-        specifier: ^4.18.1
-        version: 4.18.1
       next:
         specifier: ^16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -29,9 +23,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-hook-form:
-        specifier: ^7.94.0
-        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
       '@imhoff/eslint-config':
         specifier: ^4.0.5
@@ -57,9 +48,6 @@ importers:
       '@types/jest':
         specifier: ^30.0.0
         version: 30.0.0
-      '@types/lodash':
-        specifier: ^4.17.28
-        version: 4.17.28
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -90,9 +78,6 @@ importers:
       remark-textr:
         specifier: ^6.1.0
         version: 6.1.0
-      remark-toc:
-        specifier: ^9.0.0
-        version: 9.0.0
       shiki:
         specifier: ^0.10.1
         version: 0.10.1
@@ -519,11 +504,6 @@ packages:
     resolution: {integrity: sha512-KulQ7qOg5eqVnnIkGjtIVsUr8Vjdmm3penVZ41+1eQOlljD+k8Dk287Ewh//MyA+BahgitQV4xH5mUT+a1T+mw==}
     peerDependencies:
       prettier: ^3.0.0
-
-  '@imhoff/react-hooks@0.6.1':
-    resolution: {integrity: sha512-XkPWTfO9uI5nqz+nNNIsrfMZIo+7j5lyjFSwR/ByQ7Tj5ufMnIQ4O40I3of320jvdsNE+VK4DXPr1Vds3Q4oJg==}
-    peerDependencies:
-      react: ^18
 
   '@imhoff/rehype-shiki@3.6.1':
     resolution: {integrity: sha512-ZxTXMg1edvaZ6FXZnZkVe0SSSI/5zUovBbu9NChuhOELcuuTvxJCO7yQLElHUPwMSjgQ6tIASmLgCU0SAkUfOw==}
@@ -1182,9 +1162,6 @@ packages:
   '@types/json5@0.0.29':
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
 
-  '@types/lodash@4.17.28':
-    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
-
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
 
@@ -1210,9 +1187,6 @@ packages:
 
   '@types/stack-utils@2.0.3':
     resolution: {integrity: sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==}
-
-  '@types/ungap__structured-clone@1.2.0':
-    resolution: {integrity: sha512-ZoaihZNLeZSxESbk9PUAPZOlSpcKx81I1+4emtULDVmBLkYutTcMlCj2K9VNlf9EWODxdO6gkAqEaLorXwZQVA==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -2951,9 +2925,6 @@ packages:
   mdast-util-to-string@4.0.0:
     resolution: {integrity: sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==}
 
-  mdast-util-toc@7.2.0:
-    resolution: {integrity: sha512-9fyyMkuEh28CW7EtUTDzf0TgTXyfyKpD1tC17wWaBqsTWJ3JADfkwluUyhORpQoZGJBcoMvk3Wz4IHh9PSbYWA==}
-
   merge-stream@2.0.0:
     resolution: {integrity: sha512-abv/qOcuPfk3URPfDzmZU1LKmuw8kT+0nIHvKrKgFrwifol/doWcdA4ZqsWQ8ENrFKkd67Mfpo/LovbIUsbt3w==}
 
@@ -3388,16 +3359,6 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-hook-form@7.94.0:
-    resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
-    engines: {node: '>=18.0.0'}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8.0 || ^17 || ^18 || ^19
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
@@ -3476,9 +3437,6 @@ packages:
 
   remark-textr@6.1.0:
     resolution: {integrity: sha512-3A61/6Dn8x5wS7f9BubnIjwZfttEw9+PWVFtwOvRzKXLmZDV1mgi9MJeaQ9BNzWhojsSRHWLNa2JHKCOOI5DfA==}
-
-  remark-toc@9.0.0:
-    resolution: {integrity: sha512-KJ9txbo33GjDAV1baHFze7ij4G8c7SGYoY8Kzsm2gzFpbhL/bSoVpMMzGa3vrNDSWASNd/3ppAqL7cP2zD6JIA==}
 
   require-directory@2.1.1:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
@@ -4494,10 +4452,6 @@ snapshots:
     dependencies:
       prettier: 3.10.3
 
-  '@imhoff/react-hooks@0.6.1(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-
   '@imhoff/rehype-shiki@3.6.1(shiki@0.10.1)':
     dependencies:
       hast-util-to-string: 2.0.0
@@ -5136,8 +5090,6 @@ snapshots:
 
   '@types/json5@0.0.29': {}
 
-  '@types/lodash@4.17.28': {}
-
   '@types/mdast@4.0.4':
     dependencies:
       '@types/unist': 3.0.3
@@ -5161,8 +5113,6 @@ snapshots:
       csstype: 3.2.4
 
   '@types/stack-utils@2.0.3': {}
-
-  '@types/ungap__structured-clone@1.2.0': {}
 
   '@types/unist@2.0.11': {}
 
@@ -7427,16 +7377,6 @@ snapshots:
     dependencies:
       '@types/mdast': 4.0.4
 
-  mdast-util-toc@7.2.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/ungap__structured-clone': 1.2.0
-      '@ungap/structured-clone': 1.4.1
-      github-slugger: 2.0.0
-      mdast-util-to-string: 4.0.0
-      unist-util-is: 6.0.1
-      unist-util-visit: 5.2.0
-
   merge-stream@2.0.0: {}
 
   merge2@1.4.1: {}
@@ -8055,12 +7995,6 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
   react-is@16.13.1: {}
 
   react-is@18.3.1: {}
@@ -8208,11 +8142,6 @@ snapshots:
       '@types/mdast': 4.0.4
       textr: 0.3.0
       unist-util-visit: 5.2.0
-
-  remark-toc@9.0.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-toc: 7.2.0
 
   require-directory@2.1.1: {}
 

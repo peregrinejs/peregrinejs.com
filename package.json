@@ -18,14 +18,11 @@
     "node": "24.x"
   },
   "dependencies": {
-    "@imhoff/react-hooks": "^0.6.1",
     "clsx": "^2.1.1",
-    "lodash": "^4.18.1",
     "next": "^16.5.3",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-hook-form": "^7.94.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@imhoff/eslint-config": "^4.0.5",
@@ -36,7 +33,6 @@
     "@next/mdx": "^16.5.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/jest": "^30.0.0",
-    "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -47,7 +43,6 @@
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "remark-textr": "^6.1.0",
-    "remark-toc": "^9.0.0",
     "shiki": "^0.10.1",
     "tailwindcss": "^4.3.5",
     "ts-jest": "^29.4.15",

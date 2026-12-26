@@ -1,5 +1,10 @@
-import kebabCase from 'lodash/fp/kebabCase'
-
-const createSlug = kebabCase
-
-export default createSlug
+/**
+ * Creates a URL-friendly slug, e.g. `Path Handlers` becomes `path-handlers`.
+ */
+export default function createSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}

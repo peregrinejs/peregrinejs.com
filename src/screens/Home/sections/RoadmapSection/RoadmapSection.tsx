@@ -1,45 +1,44 @@
 import type { JSX } from 'react'
 
-import useTranslate from '@src/i18n/useTranslate'
+import Link from '@src/components/Link'
 import Section from '@src/screens/Home/components/Section'
 
 import GridItem from './GridItem'
 
 const RoadmapSection = (): JSX.Element => {
-  const t = useTranslate()
-
   return (
     <Section>
-      <h2>{t('Home.RoadmapSection.title')}</h2>
+      <h2>Roadmap</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3">
         <GridItem
-          description={t('Home.RoadmapSection.RecipeBook.description')}
+          description={
+            <>
+              Create a shared repository for native code snippets, called{' '}
+              <Link href="/philosophy#recipes-not-plugins">Recipes</Link>.
+            </>
+          }
           icon="book"
-          title={t('Home.RoadmapSection.RecipeBook.title')}
+          title="Recipe Book"
         />
         <GridItem
-          description={t('Home.RoadmapSection.StableRelease.description')}
+          description="Reach version 1.0.0 on Peregrine for Web, iOS, and Android."
           icon="rocket"
-          title={t('Home.RoadmapSection.StableRelease.title')}
+          title="1.0 Release"
         />
         <GridItem
-          description={t(
-            'Home.RoadmapSection.PerformanceEnhancements.description',
-          )}
+          description="Only use HTTP/MessageChannels for the bridge when necessary."
           icon="flash"
-          title={t('Home.RoadmapSection.PerformanceEnhancements.title')}
+          title="Performance Enhancements"
         />
         <GridItem
-          description={t(
-            'Home.RoadmapSection.AndroidBinarySupport.description',
-          )}
+          description="Bring parity with iOS by supporting binary data."
           icon="radio"
-          title={t('Home.RoadmapSection.AndroidBinarySupport.title')}
+          title="Binary support for Android"
         />
         <GridItem
-          description={t('Home.RoadmapSection.AppPortfolio.description')}
+          description="Celebrate and showcase success stories of Peregrine users."
           icon="color-palette"
-          title={t('Home.RoadmapSection.AppPortfolio.title')}
+          title="App Portfolio"
         />
       </div>
     </Section>
