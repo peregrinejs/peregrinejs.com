@@ -175,7 +175,7 @@ const Search = (): JSX.Element => {
       <dialog
         ref={dialogRef}
         aria-label={`Search ${docs}`}
-        className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 select-text backdrop:bg-bg/80 open:flex sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[80vh] sm:max-w-2xl sm:border sm:border-border"
+        className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 select-text backdrop:bg-bg/80 open:flex sm:mx-auto sm:mt-[10vh] sm:h-fit sm:max-h-[80vh] sm:max-w-2xl sm:border sm:border-border"
         onClick={(event) => {
           // The content covers the dialog, so this is outside of it.
           if (event.target === event.currentTarget) {
