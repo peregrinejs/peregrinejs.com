@@ -4,7 +4,8 @@ import type React from 'react'
 import clsx from 'clsx'
 import { useRouter } from 'next/router'
 
-import background from '@public/background.jpg'
+import background from '@public/background.avif'
+import background2x from '@public/background@2x.avif'
 
 import Footer from '@src/components/Footer'
 import Header from '@src/components/Header'
@@ -18,14 +19,14 @@ const heroStyle = {
       in srgb,
       color-mix(in srgb, var(--color-contentbg) 52%, transparent) 33vh,
       color-mix(in srgb, var(--color-contentbg) 85%, transparent) 80vh,
-      var(--color-contentbg) min(100vh, ${background.height}px)
+      var(--color-contentbg) min(100vh, ${background2x.height}px)
     )`,
-    `url(${background.src})`,
+    `image-set(url(${background.src}) 1x, url(${background2x.src}) 2x)`,
     background.blurDataURL ? `url(${background.blurDataURL})` : null,
   ]
     .filter(Boolean)
     .join(', '),
-  '--hero-size': `${background.width / 2}px ${background.height / 2}px`,
+  '--hero-size': `${background.width}px ${background.height}px`,
 } as React.CSSProperties
 
 export interface LayoutProps {

@@ -1,0 +1,25 @@
+import { Lato } from 'next/font/google'
+
+// The weights are Tailwind's `font-light`, `font-bold` and `font-black`; no
+// text uses the default 400. The italic is a separate call because `preload`
+// applies to a whole call, and only a few pages have italic text. `fonts.css`
+// has the fallback, since the generated one has the same width for every weight.
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['300', '700', '900'],
+  adjustFontFallback: false,
+})
+
+const latoItalic = Lato({
+  subsets: ['latin'],
+  weight: '300',
+  style: 'italic',
+  preload: false,
+  adjustFontFallback: false,
+})
+
+/** Declares the variables that `theme.css` and `base.css` use. */
+export const fontVariables = `:root {
+  --font-lato: ${lato.style.fontFamily};
+  --font-lato-italic: ${latoItalic.style.fontFamily};
+}`
