@@ -1,4 +1,6 @@
 import type { CSS } from '@stitches/react'
+import type { JSX } from 'react'
+
 import Image from 'next/image'
 import React from 'react'
 
@@ -13,7 +15,7 @@ export interface LogoIconProps {
 const LogoIcon = ({ css }: LogoIconProps): JSX.Element => {
   return (
     <Root css={css}>
-      <Icon alt="Peregrine Logo" src="/peregrine.svg" width={32} height={32} />
+      <Icon alt="Peregrine Logo" height={32} src="/peregrine.svg" width={32} />
     </Root>
   )
 }

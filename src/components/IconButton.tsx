@@ -1,12 +1,13 @@
 import type { CSS } from '@stitches/react'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+
+import { forwardRef } from 'react'
 
 import { styled } from '@src/stitches.config'
 
 import ButtonBase from './ButtonBase'
 
-export interface IconButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
   icon: React.ExoticComponent<{ css?: CSS }>
   css?: CSS

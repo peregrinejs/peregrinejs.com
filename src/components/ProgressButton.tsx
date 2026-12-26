@@ -1,8 +1,11 @@
-import useSize from '@imhoff/react-hooks/useSize'
-import useStatefulTransition from '@imhoff/react-hooks/useStatefulTransition'
-import React, { useRef } from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
+
+import { useSize, useStatefulTransition } from '@imhoff/react-hooks'
+import { useRef } from 'react'
 
 import type { ButtonProps } from './Button'
+
 import Button from './Button'
 import ProgressSpinner from './ProgressSpinner'
 
@@ -17,7 +20,7 @@ const ProgressButton = ({
   ...props
 }: ProgressButtonProps): JSX.Element => {
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const size = useSize(buttonRef)
+  const size = useSize(buttonRef as React.RefObject<HTMLElement>)
   const inProgressState = useStatefulTransition(inProgress, {
     enterDelay: 500,
     enterDuration: 0,

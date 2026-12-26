@@ -10,12 +10,12 @@ const OutboundIcon = forwardRef<SVGSVGElement, IconProps>(
       ref={ref}
       {...props}
       aria-hidden
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 100 100"
+      xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        fill="currentColor"
         d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"
+        fill="currentColor"
       />
       <polygon
         fill="currentColor"

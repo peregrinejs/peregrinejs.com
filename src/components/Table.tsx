@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import { styled } from '@src/stitches.config'
 
 export type TableProps = React.HTMLAttributes<HTMLTableElement>

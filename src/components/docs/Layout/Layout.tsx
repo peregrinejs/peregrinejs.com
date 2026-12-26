@@ -1,11 +1,15 @@
+import type { JSX } from 'react'
+import type React from 'react'
+
 import Head from 'next/head'
-import React from 'react'
 
 import card from '@public/card.png'
+
 import type Platform from '@src/Platform'
-import { prettyPlatform } from '@src/Platform'
+
 import Box from '@src/components/Box'
 import useFrontmatterContext from '@src/lib/docs/useFrontmatterContext'
+import { prettyPlatform } from '@src/Platform'
 import { styled } from '@src/stitches.config'
 
 import Main from './Main'
@@ -31,21 +35,21 @@ const Layout = ({
     <>
       <Head>
         <title>{title}</title>
-        {description ? <meta name="description" content={description} /> : null}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@Peregrine_JS" />
+        {description ? <meta content={description} name="description" /> : null}
+        <meta content="summary_large_image" name="twitter:card" />
+        <meta content="@Peregrine_JS" name="twitter:site" />
         <meta
-          name="twitter:title"
           content={
             titleProp ? title : 'Peregrine: build truly artisanal hybrid apps'
           }
+          name="twitter:title"
         />
         {description ? (
-          <meta name="twitter:description" content={description} />
+          <meta content={description} name="twitter:description" />
         ) : null}
         <meta
-          name="twitter:image"
           content={`https://peregrinejs.com${card.src}`}
+          name="twitter:image"
         />
       </Head>
       <Root>

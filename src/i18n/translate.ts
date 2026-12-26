@@ -2,9 +2,10 @@ import get from 'lodash/fp/get'
 
 import type NestedToDotted from '@src/lib/NestedToDotted'
 
-import type Strings from './Strings'
-import i18n from './i18n'
 import type { LanguageLocale } from './locales.mjs'
+import type Strings from './Strings'
+
+import i18n from './i18n'
 
 const translate = (
   string: NestedToDotted<Strings>,
@@ -15,7 +16,7 @@ const translate = (
   const translation: unknown = get(string, lang)
 
   if (typeof translation === 'function') {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-call
     return translation(...args)
   } else if (typeof translation === 'string') {
     return translation

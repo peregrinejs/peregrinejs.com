@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import Link from 'next/link'
 import React, { useState } from 'react'
 
@@ -6,8 +8,7 @@ import { styled } from '@src/stitches.config'
 
 import _Text from './Text'
 
-export interface AnchorHeadingLinkProps
-  extends React.HTMLAttributes<HTMLAnchorElement> {
+export interface AnchorHeadingLinkProps extends React.HTMLAttributes<HTMLAnchorElement> {
   href: string
   children: React.ReactNode
   icon?: boolean
@@ -22,14 +23,13 @@ const AnchorHeadingLink = ({
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
 
-  const child = React.Children.map(children, (child, index) => {
-    if (index !== 0 || !React.isValidElement(child)) {
+  const headingElement = React.Children.map(children, (child, index) => {
+    if (index !== 0 || !React.isValidElement<React.PropsWithChildren>(child)) {
       throw new Error(
         'AnchorHeadingLink must only have one child heading element.',
       )
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
     const heading = child.props.children
 
     return React.cloneElement(
@@ -51,12 +51,20 @@ const AnchorHeadingLink = ({
     <A
       {...props}
       href={href}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      onMouseOver={() => setHovered(true)}
-      onMouseOut={() => setHovered(false)}
+      onBlur={() => {
+        setFocused(false)
+      }}
+      onFocus={() => {
+        setFocused(true)
+      }}
+      onMouseOut={() => {
+        setHovered(false)
+      }}
+      onMouseOver={() => {
+        setHovered(true)
+      }}
     >
-      <Text>{child}</Text>
+      <Text>{headingElement}</Text>
     </A>
   )
 }

@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import Box from '@src/components/Box'
 import Text from '@src/components/Text'
 import useTranslate from '@src/i18n/useTranslate'

@@ -9,8 +9,8 @@ const WarningIcon = forwardRef<SVGSVGElement, IconProps>(
     <SVG
       ref={ref}
       {...props}
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 512 512"
+      xmlns="http://www.w3.org/2000/svg"
     >
       <path
         d="M85.57 446.25h340.86a32 32 0 0028.17-47.17L284.18 82.58c-12.09-22.44-44.27-22.44-56.36 0L57.4 399.08a32 32 0 0028.17 47.17z"
@@ -29,8 +29,8 @@ const WarningIcon = forwardRef<SVGSVGElement, IconProps>(
         strokeWidth="32"
       />
       <path
-        fill="currentColor"
         d="M256 397.25a20 20 0 1120-20 20 20 0 01-20 20z"
+        fill="currentColor"
       />
     </SVG>
   ),

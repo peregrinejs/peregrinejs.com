@@ -1,11 +1,13 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import { styled } from '@src/stitches.config'
 
 import AnchorHeadingLink from './AnchorHeadingLink'
 
-export interface AnchorHeadingProps
-  extends React.HTMLAttributes<HTMLAnchorElement & HTMLHeadingElement> {
+export interface AnchorHeadingProps extends React.HTMLAttributes<
+  HTMLAnchorElement & HTMLHeadingElement
+> {
   Component: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   icon?: boolean
   anchorOffset?: number
@@ -25,10 +27,10 @@ const AnchorHeading = ({
   return (
     <>
       <Anchor
-        id={id}
         css={{
           top: typeof anchorOffset === 'number' ? -anchorOffset : undefined,
         }}
+        id={id}
       />
       <AnchorHeadingLink {...props} href={`#${id}`}>
         <Component>{children}</Component>

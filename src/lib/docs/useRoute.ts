@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router'
 
 import type Platform from '@src/Platform'
+
 import { isPlatform } from '@src/Platform'
 
 export interface Route {

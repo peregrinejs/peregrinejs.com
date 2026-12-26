@@ -1,4 +1,5 @@
 import type { Context } from 'react'
+
 import { createContext } from 'react'
 
 import type { Frontmatter } from '@src/lib/mdx/serialize'

@@ -1,7 +1,10 @@
+import type { JSX } from 'react'
+
 import { useAtom } from 'jotai'
 
-import docsTitleBoxAtom from '@src/atoms/docsTitleBoxAtom'
 import type { AnchorHeadingProps as _AnchorHeadingProps } from '@src/components/AnchorHeading'
+
+import docsTitleBoxAtom from '@src/atoms/docsTitleBoxAtom'
 import _AnchorHeading from '@src/components/AnchorHeading'
 
 export type AnchorHeadingProps = _AnchorHeadingProps

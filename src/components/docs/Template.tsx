@@ -1,9 +1,11 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import type Platform from '@src/Platform'
+
 import usePlatform from '@src/lib/docs/usePlatform'
 
-export type PlatformTemplateProps = { [K in Platform]: boolean }
+export type PlatformTemplateProps = Record<Platform, boolean>
 
 export interface TemplateProps extends PlatformTemplateProps {
   children?: React.ReactNode

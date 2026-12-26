@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import Link from '@src/components/Link'
 
 const en = {

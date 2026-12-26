@@ -1,6 +1,7 @@
 import type { CSS } from '@stitches/react'
+import type { JSX } from 'react'
 
-import { styled, keyframes } from '@src/stitches.config'
+import { keyframes, styled } from '@src/stitches.config'
 
 export interface ProgressSpinnerProps {
   css?: CSS
@@ -8,8 +9,8 @@ export interface ProgressSpinnerProps {
 
 const ProgressSpinner = ({ css }: ProgressSpinnerProps): JSX.Element => {
   return (
-    <Root viewBox="0 0 100 100" css={{ $$size: '32px', ...css }}>
-      <Spinner cx="50" cy="50" r="40" fill="none" strokeWidth="10"></Spinner>
+    <Root css={{ $$size: '32px', ...css }} viewBox="0 0 100 100">
+      <Spinner cx="50" cy="50" fill="none" r="40" strokeWidth="10"></Spinner>
     </Root>
   )
 }

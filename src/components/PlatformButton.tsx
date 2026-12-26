@@ -1,5 +1,6 @@
 import type { CSS } from '@stitches/react'
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import _AndroidIcon from '@src/icons/AndroidIcon'
 import _AppleIcon from '@src/icons/AppleIcon'

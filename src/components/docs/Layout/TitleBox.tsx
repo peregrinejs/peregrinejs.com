@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import { useAtom } from 'jotai'
 import React, { useEffect, useRef } from 'react'
 
@@ -22,7 +24,7 @@ const TitleBox = (): JSX.Element => {
     if (ref.current) {
       const currentHeight = ref.current.offsetHeight
 
-      setState(state =>
+      setState((state) =>
         bp
           ? state.height === currentHeight
             ? state
@@ -33,7 +35,7 @@ const TitleBox = (): JSX.Element => {
   }, [bp, title, setState])
 
   return (
-    <Root id={slug} ref={ref}>
+    <Root ref={ref} id={slug}>
       <a href={href}>
         <Title>{title}</Title>
       </a>

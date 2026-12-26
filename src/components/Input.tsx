@@ -1,12 +1,17 @@
 import type { CSS } from '@stitches/react'
-import React, { forwardRef } from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
+
+import { forwardRef } from 'react'
 
 import { styled } from '@src/stitches.config'
 
 import InputBase from './InputBase'
 
-export interface InputProps
-  extends Omit<React.HTMLProps<HTMLInputElement>, 'ref'> {
+export interface InputProps extends Omit<
+  React.HTMLProps<HTMLInputElement>,
+  'ref'
+> {
   css?: CSS
 }
 

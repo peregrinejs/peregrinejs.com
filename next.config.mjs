@@ -18,7 +18,7 @@ const nextConfig = withMDX({
     localeDetection: false,
   },
   async redirects() {
-    // also see middleware.ts for the locale redirect
+    // also see proxy.ts for the locale redirect
     return [
       {
         source: '/docs',
@@ -44,6 +44,7 @@ const nextConfig = withMDX({
   },
   webpack: config => {
     config.experiments = {
+      ...config.experiments,
       layers: true,
       topLevelAwait: true,
     }

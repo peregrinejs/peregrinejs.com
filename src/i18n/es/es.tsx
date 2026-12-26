@@ -1,5 +1,6 @@
-import Link from '@src/components/Link'
 import type DeepPartial from '@src/lib/DeepPartial'
+
+import Link from '@src/components/Link'
 
 import type Strings from '../Strings'
 
@@ -34,8 +35,8 @@ const es: DeepPartial<Strings> = {
         required: {
           email: 'Se requiere dirección de correo electrónico',
         },
-        alreadySubscribed: email => `${email} ya está suscrito.`,
-        unknown: errorCode => `¡Algo salió mal! 😭 Error: ${errorCode}`,
+        alreadySubscribed: (email) => `${email} ya está suscrito.`,
+        unknown: (errorCode) => `¡Algo salió mal! 😭 Error: ${errorCode}`,
       },
     },
     RoadmapSection: {

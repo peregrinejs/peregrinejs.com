@@ -1,5 +1,7 @@
+import type { JSX } from 'react'
+import type React from 'react'
+
 import { useAtom } from 'jotai'
-import React from 'react'
 
 import bpAtom from '@src/atoms/bpAtom'
 import Link from '@src/components/Link'
@@ -16,11 +18,11 @@ const Item = ({ href, children }: ItemProps): JSX.Element => {
 
   return (
     <Link
-      href={href}
       css={{
         $$iconSize: bp === 'lg' ? '18px' : '16px',
         $$iconMarginLeft: '-4px',
       }}
+      href={href}
     >
       <Text>{children}</Text>
     </Link>

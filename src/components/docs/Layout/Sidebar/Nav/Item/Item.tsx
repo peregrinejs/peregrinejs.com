@@ -1,4 +1,5 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import Link from '@src/components/Link'
 import useLink from '@src/lib/docs/useLink'
@@ -17,7 +18,7 @@ const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
 
   return (
     <Root current={current}>
-      <Link href={href} aria-current={current}>
+      <Link aria-current={current} href={href}>
         {children}
       </Link>
     </Root>

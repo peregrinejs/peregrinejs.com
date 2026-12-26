@@ -2,10 +2,11 @@ import { useRouter } from 'next/router'
 
 import type NestedToDotted from '@src/lib/NestedToDotted'
 
+import type { Locale } from './locales.mjs'
 import type Strings from './Strings'
+
 import getNavigatorLocale from './getNavigatorLocale'
 import { defaultLocale } from './locales.mjs'
-import type { Locale } from './locales.mjs'
 import translate from './translate'
 
 export type TranslateFn = (

@@ -1,13 +1,14 @@
 import type { CSS } from '@stitches/react'
+import type { JSX } from 'react'
+import type React from 'react'
+
 import NextLink from 'next/link'
-import React from 'react'
 
 import OutboundIcon from '@src/icons/OutboundIcon'
 import isOutboundUrl from '@src/lib/isOutboundUrl'
 import { styled } from '@src/stitches.config'
 
-export interface LinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode
   href: string
   // FIXME: This CSS is applied directly to the icon, not the link because

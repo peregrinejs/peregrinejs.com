@@ -1,4 +1,5 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import _InfoIcon from '@src/icons/InfoIcon'
 import _WarningIcon from '@src/icons/WarningIcon'

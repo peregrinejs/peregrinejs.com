@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import Box from '@src/components/Box'
 import Content from '@src/components/Content'
 import CurrentYear from '@src/components/CurrentYear'
