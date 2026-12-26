@@ -25,35 +25,34 @@ const Result = ({
   const id = useId()
 
   return (
-    <SiteLink
-      aria-describedby={excerpt ? `${id}-excerpt` : undefined}
-      aria-labelledby={`${id}-title`}
+    <div
       className={clsx(
-        'flex min-h-11 flex-col justify-center py-2 pr-4 no-underline -outline-offset-2 hover:bg-gray4 focus:bg-gray4 sm:pr-5',
+        'relative flex min-h-11 flex-col items-start justify-center py-2 pr-4 focus-within:bg-gray4 hover:bg-gray4 sm:pr-5',
         heading ? 'pl-8 sm:pl-9' : 'pl-4 sm:pl-5',
       )}
-      href={url}
-      prefetch={false}
-      onClick={onClick}
     >
-      <span
+      {/* Covers the excerpt too, without making it part of the link's name. */}
+      <SiteLink
+        aria-describedby={excerpt ? id : undefined}
         className={clsx(
-          'font-bold',
-          heading ? 'text-sm text-accent1' : 'text-gray1',
+          'font-bold outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent2',
+          heading ? 'text-sm' : 'text-gray1',
         )}
-        id={`${id}-title`}
+        href={url}
+        prefetch={false}
+        onClick={onClick}
       >
         {title}
-      </span>
+      </SiteLink>
       {excerpt ? (
         <span
-          className="text-sm text-gray2 [&_mark]:bg-accent1/18 [&_mark]:font-bold [&_mark]:text-accent2"
+          className="text-sm [&_mark]:bg-accent1/18 [&_mark]:font-bold [&_mark]:text-accent2"
           // Pagefind escapes the text of the page.
           dangerouslySetInnerHTML={{ __html: excerpt }}
-          id={`${id}-excerpt`}
+          id={id}
         />
       ) : null}
-    </SiteLink>
+    </div>
   )
 }
 

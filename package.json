@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/index-docs.mjs",
+    "build": "next build",
     "start": "next start",
     "lint": "pnpm run eslint && pnpm run prettier --check",
     "fmt": "pnpm run eslint --fix && pnpm run prettier --write",

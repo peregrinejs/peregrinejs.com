@@ -1,27 +1,21 @@
-/**
- * Creates the search indexes of the docs from the HTML that `next build`
- * leaves in `.next`, one for each platform, as static files in
- * `public/pagefind`.
- */
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import * as pagefind from 'pagefind'
 
 const PLATFORMS = ['ios', 'android']
 const SOURCE_DIR = 'src/docs'
-const HTML_DIR = '.next/server/app/en/docs'
 const OUTPUT_DIR = 'public/pagefind'
 
 // Pagefind also writes its own UIs, a web worker and a fallback for other
 // languages. The site uses none of them.
 const UNUSED_FILES = /-ui\.|-highlight\.|-worker\.|unknown/
 
-const listPages = async (dir, extension) => {
-  const files = await fs.readdir(dir, { recursive: true })
+const listSourcePages = async () => {
+  const files = await fs.readdir(SOURCE_DIR, { recursive: true })
 
   return files
-    .filter((file) => file.endsWith(extension))
-    .map((file) => file.slice(0, -extension.length).replaceAll(path.sep, '/'))
+    .filter((file) => file.endsWith('.mdx'))
+    .map((file) => file.slice(0, -'.mdx'.length).replaceAll(path.sep, '/'))
     .sort()
 }
 
@@ -33,8 +27,21 @@ const check = ({ errors, ...result }) => {
   return result
 }
 
-const indexPlatform = async (platform, expectedPages) => {
-  const pages = await listPages(path.join(HTML_DIR, platform), '.html')
+const indexPlatform = async (platform, prerenders, expectedPages) => {
+  const baseUrl = `/en/docs/${platform}/`
+  // The other files of a page are its data for navigation.
+  const htmlFiles = new Map(
+    prerenders
+      .filter(
+        ({ pathname, fallback }) =>
+          pathname.startsWith(baseUrl) && fallback?.filePath?.endsWith('.html'),
+      )
+      .map(({ pathname, fallback }) => [
+        pathname.slice(baseUrl.length),
+        fallback.filePath,
+      ]),
+  )
+  const pages = [...htmlFiles.keys()].sort()
 
   if (pages.join() !== expectedPages.join()) {
     throw new Error(
@@ -51,8 +58,7 @@ const indexPlatform = async (platform, expectedPages) => {
     }),
   )
 
-  for (const page of pages) {
-    const file = path.join(HTML_DIR, platform, `${page}.html`)
+  for (const [page, file] of htmlFiles) {
     const content = await fs.readFile(file, 'utf8')
 
     // Without it, Pagefind would index the whole page.
@@ -60,12 +66,7 @@ const indexPlatform = async (platform, expectedPages) => {
       throw new Error(`${file} has no main element`)
     }
 
-    check(
-      await index.addHTMLFile({
-        url: `/en/docs/${platform}/${page}`,
-        content,
-      }),
-    )
+    check(await index.addHTMLFile({ url: baseUrl + page, content }))
   }
 
   const files = check(await index.getFiles()).files.filter(
@@ -95,14 +96,22 @@ const indexPlatform = async (platform, expectedPages) => {
   )
 }
 
-try {
-  const pages = await listPages(SOURCE_DIR, '.mdx')
+/**
+ * Creates the search indexes of the docs, one for each platform, as static
+ * files in `public/pagefind`.
+ *
+ * @param {import('next').AdapterOutputs['prerenders']} prerenders
+ */
+export default async function indexDocs(prerenders) {
+  try {
+    const pages = await listSourcePages()
 
-  await fs.rm(OUTPUT_DIR, { recursive: true, force: true })
+    await fs.rm(OUTPUT_DIR, { recursive: true, force: true })
 
-  for (const platform of PLATFORMS) {
-    await indexPlatform(platform, pages)
+    for (const platform of PLATFORMS) {
+      await indexPlatform(platform, prerenders, pages)
+    }
+  } finally {
+    await pagefind.close()
   }
-} finally {
-  await pagefind.close()
 }

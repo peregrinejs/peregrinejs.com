@@ -157,7 +157,10 @@ const Search = (): JSX.Element => {
         aria-label="Search docs"
         className="relative ml-auto flex size-8 cursor-pointer items-center gap-2 text-gray3 before:absolute before:-inset-1.5 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mt-4 sm:ml-0 sm:w-full sm:bg-gray5 sm:px-2.5 sm:text-sm sm:ring-1 sm:ring-border"
         type="button"
-        onClick={() => {
+        onClick={(event) => {
+          // Safari does not focus buttons on click, and the dialog returns the
+          // focus to where it was.
+          event.currentTarget.focus()
           setOpen(true)
         }}
       >
