@@ -11,12 +11,21 @@ import heroPlaceholder from './heroPlaceholder'
 // visitors navigate back to the home page.
 let hasLoaded = false
 
+// `transferSize` is 0 for a cached file, 300 if the browser revalidated it (a
+// fixed size for the headers), and 300 plus the size of the file otherwise.
+const isFromCache = (url: string): boolean => {
+  const [entry] = performance.getEntriesByName(url, 'resource')
+
+  return entry instanceof PerformanceResourceTiming && entry.transferSize <= 300
+}
+
 /**
  * The photo behind the top of the home page, from the `sm` breakpoint up. It
  * fades in over a blurred placeholder.
  *
  * The photo is visible unless the effect hides it, so it also shows without
- * JavaScript, and it does not fade if it loads before the effect runs.
+ * JavaScript. It does not fade if it loads before the effect runs or comes from
+ * the browser cache.
  */
 const HeroImage = (): JSX.Element => {
   const ref = useRef<HTMLImageElement>(null)
@@ -34,13 +43,18 @@ const HeroImage = (): JSX.Element => {
     }
 
     const show = () => {
-      delete image.dataset.loading
+      delete image.dataset.state
     }
 
-    image.dataset.loading = ''
+    image.dataset.state = 'hidden'
     image.decode().then(() => {
       hasLoaded = true
-      show()
+
+      if (isFromCache(image.currentSrc)) {
+        show()
+      } else {
+        image.dataset.state = 'fading'
+      }
     }, show)
 
     return show
@@ -68,7 +82,7 @@ const HeroImage = (): JSX.Element => {
           <img
             ref={ref}
             alt=""
-            className="size-full data-loading:opacity-0 motion-safe:not-data-loading:transition-opacity motion-safe:not-data-loading:duration-300"
+            className="size-full data-[state=hidden]:opacity-0 data-[state=fading]:motion-safe:transition-opacity data-[state=fading]:motion-safe:duration-800"
             decoding="async"
             fetchPriority="high"
           />
