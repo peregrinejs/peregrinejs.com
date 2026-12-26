@@ -14,7 +14,9 @@ describe('getSitemapPaths', () => {
         '/docs/ios/reference/functions',
       ]),
     )
-    expect(paths.filter((p) => /_|\[|\.|index|^$/.test(p))).toEqual([])
+    expect(paths.filter((p) => /_|\[|\.|index|page|^$|.\/$/.test(p))).toEqual(
+      [],
+    )
     expect(new Set(paths).size).toBe(paths.length)
   })
 })

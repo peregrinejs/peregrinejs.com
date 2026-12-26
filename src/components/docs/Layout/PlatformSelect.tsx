@@ -1,27 +1,24 @@
 import type { JSX } from 'react'
 
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 
 import ControlledPlatformSelect from '@src/components/PlatformSelect'
-import useLink from '@src/lib/docs/useLink'
+import getDocsHref from '@src/lib/docs/getDocsHref'
 import useRoute from '@src/lib/docs/useRoute'
+import { getPagePath } from '@src/lib/site'
 
 const PlatformSelect = (): JSX.Element => {
   const router = useRouter()
-  const { page, platform } = useRoute() ?? { page: '/', platform: 'ios' }
-  const { href: androidHref } = useLink(page, { platform: 'android' })
-  const { href: iosHref } = useLink(page, { platform: 'ios' })
+  const { page, platform } = useRoute()
 
   return (
     <div className="flex items-center gap-1.5">
       <ControlledPlatformSelect
         selectedPlatform={platform}
         onPlatformSelect={(selected) => {
-          void router.push(
-            selected === 'ios' ? iosHref : androidHref,
-            undefined,
-            { scroll: false },
-          )
+          router.push(getPagePath(getDocsHref(page, selected)), {
+            scroll: false,
+          })
         }}
       />
     </div>

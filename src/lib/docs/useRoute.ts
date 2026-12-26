@@ -1,36 +1,17 @@
-import { useRouter } from 'next/router'
+import { useParams } from 'next/navigation'
 
 import type Platform from '@src/Platform'
 
-import { isPlatform } from '@src/Platform'
-
 export interface Route {
-  path: string
   page: string
   platform: Platform
 }
 
 /**
- * Returns a route object for docs.
+ * Returns the platform and page of the current docs page.
  */
-export default function useRoute(): Route | null {
-  const { route, query } = useRouter()
+export default function useRoute(): Route {
+  const { page, platform } = useParams<{ page: string[]; platform: Platform }>()
 
-  if (route !== '/docs/[...page]' || !Array.isArray(query.page)) {
-    return null
-  }
-
-  const [platform, ...pageParts] = query.page
-
-  if (!isPlatform(platform)) {
-    return null
-  }
-
-  const page = pageParts.join('/')
-
-  return {
-    path: `/docs/${platform}/${page}`,
-    page,
-    platform,
-  }
+  return { page: page.join('/'), platform }
 }

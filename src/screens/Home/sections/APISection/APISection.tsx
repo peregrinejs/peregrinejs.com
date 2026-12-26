@@ -1,34 +1,26 @@
 import type { JSX } from 'react'
 
-import { useState } from 'react'
+import AndroidReactivity from './android/reactivity.mdx'
+import AndroidSerialization from './android/serialization.mdx'
+import IosReactivity from './ios/reactivity.mdx'
+import IosSerialization from './ios/serialization.mdx'
+import Samples from './Samples'
 
-import type Platform from '@src/Platform'
-
-import { MDX, useMDXDirectory } from '@src/lib/mdx'
-import Section from '@src/screens/Home/components/Section'
-
-import Header from './Header'
-
-const APISection = (): JSX.Element => {
-  const [platform, setPlatform] = useState<Platform>('ios')
-  const mdx = useMDXDirectory()
-
-  return (
-    <Section className="grid grid-cols-1 gap-8 xl:grid-cols-2">
-      <div>
-        <Header platform={platform} onPlatformSelect={setPlatform}>
-          Type-safe serialization
-        </Header>
-        <MDX {...mdx[`sections/APISection/${platform}/serialization.mdx`]} />
-      </div>
-      <div>
-        <Header platform={platform} onPlatformSelect={setPlatform}>
-          Asynchronous reactivity
-        </Header>
-        <MDX {...mdx[`sections/APISection/${platform}/reactivity.mdx`]} />
-      </div>
-    </Section>
-  )
-}
+const APISection = (): JSX.Element => (
+  <Samples
+    samples={[
+      {
+        title: 'Type-safe serialization',
+        ios: <IosSerialization />,
+        android: <AndroidSerialization />,
+      },
+      {
+        title: 'Asynchronous reactivity',
+        ios: <IosReactivity />,
+        android: <AndroidReactivity />,
+      },
+    ]}
+  />
+)
 
 export default APISection

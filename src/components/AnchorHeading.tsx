@@ -1,7 +1,11 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
-import AnchorHeadingLink from './AnchorHeadingLink'
+import clsx from 'clsx'
+
+import LinkIcon from '@src/icons/LinkIcon'
+
+import SiteLink from './SiteLink'
 
 export interface AnchorHeadingProps extends React.HTMLAttributes<
   HTMLAnchorElement & HTMLHeadingElement
@@ -12,6 +16,7 @@ export interface AnchorHeadingProps extends React.HTMLAttributes<
 const AnchorHeading = ({
   Component,
   children,
+  className,
   id,
   ...props
 }: AnchorHeadingProps): JSX.Element => {
@@ -20,9 +25,23 @@ const AnchorHeading = ({
   }
 
   return (
-    <AnchorHeadingLink {...props} href={`#${id}`}>
-      <Component id={id}>{children}</Component>
-    </AnchorHeadingLink>
+    <SiteLink
+      {...props}
+      className={clsx('group/heading block', className)}
+      href={`#${id}`}
+    >
+      <span className="block">
+        <Component id={id}>
+          {/* Tailwind's `group-hover` leaves out touch screens, where the icon
+              shows after a tap. */}
+          <LinkIcon
+            aria-hidden
+            className="mr-[0.1em] ml-[-0.85em] hidden size-[0.75em] text-gray3 group-[:is(:hover,:focus)]/heading:inline"
+          />
+          {children}
+        </Component>
+      </span>
+    </SiteLink>
   )
 }
 

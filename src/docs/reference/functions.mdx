@@ -5,8 +5,9 @@ description:
   respond to calls from the web layer.
 ---
 
-Functions in a remote interface are just regular functions in {platformLanguage}
-that, when connected to a Web Frame, can be invoked from the web layer.
+Functions in a remote interface are just regular functions in
+{props.platformLanguage} that, when connected to a Web Frame, can be invoked
+from the web layer.
 
 ## Examples
 
@@ -113,8 +114,8 @@ fun echo(call: Call) {
 
 </T>
 
-Since functions have first-class support in {platformLanguage}, we can pass them
-as references to the Web Frame configuration.
+Since functions have first-class support in {props.platformLanguage}, we can
+pass them as references to the Web Frame configuration.
 
 <T ios>
 
@@ -147,7 +148,7 @@ as references to the Web Frame configuration.
 <Callout type="info">
 
 Peregrine expects remote functions to match the following type in
-{platformLanguage}.
+{props.platformLanguage}.
 
 <T ios>
 

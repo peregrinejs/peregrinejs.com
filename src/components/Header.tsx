@@ -1,10 +1,10 @@
 import type { JSX } from 'react'
 
 import clsx from 'clsx'
-import Link from 'next/link'
 
 import Logo from '@src/components/Logo'
 import Nav from '@src/components/Nav'
+import SiteLink from '@src/components/SiteLink'
 
 export interface HeaderProps {
   home?: boolean
@@ -18,9 +18,9 @@ const Header = ({ home = false }: HeaderProps): JSX.Element => {
         home && '**:text-gray1',
       )}
     >
-      <Link href="/">
+      <SiteLink href="/en">
         <Logo />
-      </Link>
+      </SiteLink>
       <Nav />
     </header>
   )

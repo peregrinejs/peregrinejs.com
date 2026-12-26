@@ -1,10 +1,12 @@
+'use client'
+
 import type { JSX } from 'react'
 import type React from 'react'
 
 import clsx from 'clsx'
 
 import Link from '@src/components/Link'
-import useLink from '@src/lib/docs/useLink'
+import getDocsHref from '@src/lib/docs/getDocsHref'
 import useRoute from '@src/lib/docs/useRoute'
 
 export interface ItemProps {
@@ -12,10 +14,9 @@ export interface ItemProps {
   children: React.ReactNode
 }
 
-const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
-  const route = useRoute()
-  const { href } = useLink(hrefProp)
-  const current = route?.path === href
+const Item = ({ href, children }: ItemProps): JSX.Element => {
+  const { page, platform } = useRoute()
+  const current = page === href
 
   return (
     <li className="select-none">
@@ -25,7 +26,9 @@ const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
           'block px-5 py-0.5 no-underline hover:text-accent1 focus:text-accent1 sm:text-sm',
           current ? 'bg-accent1/18 font-bold text-accent1' : 'text-gray2',
         )}
-        href={href}
+        href={getDocsHref(href, platform)}
+        // This would download the current page again.
+        prefetch={current ? false : undefined}
       >
         {children}
       </Link>
