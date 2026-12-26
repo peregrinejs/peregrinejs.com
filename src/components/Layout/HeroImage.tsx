@@ -11,7 +11,7 @@ import heroPlaceholder from './heroPlaceholder'
 // visitors navigate back to the home page.
 let hasLoaded = false
 
-// `transferSize` is 0 for a cached file, 300 if the browser revalidated it (a
+// Files in the memory cache can have no entry. Otherwise, `transferSize` is 0 for a cached file, 300 if the browser revalidated it (a
 // fixed size for the headers), and 300 plus the size of the file otherwise.
 const isFromCache = (url: string): boolean => {
   const [entry] = performance.getEntriesByName(url, 'resource')
@@ -78,12 +78,13 @@ const HeroImage = (): JSX.Element => {
             srcSet={`${background.src} 1x, ${background2x.src} 2x`}
             type="image/avif"
           />
-          {/* It has no `src`, so that phones do not download anything. */}
+          {/* It has no `src`, so that phones do not download anything. With
+              `sync`, a cached photo shows at once, not after the placeholder. */}
           <img
             ref={ref}
             alt=""
             className="size-full data-[state=hidden]:opacity-0 data-[state=fading]:motion-safe:transition-opacity data-[state=fading]:motion-safe:duration-800"
-            decoding="async"
+            decoding="sync"
             fetchPriority="high"
           />
         </picture>
