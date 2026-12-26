@@ -1,7 +1,5 @@
 import type { JSX } from 'react'
 
-import Image from 'next/image'
-
 export interface LogoIconProps {
   alt: string
   className?: string
@@ -10,10 +8,15 @@ export interface LogoIconProps {
 const LogoIcon = ({ alt, className }: LogoIconProps): JSX.Element => {
   return (
     <div className={className}>
-      <Image
+      {/* `next/image` does not optimize SVG files, so it would only add
+          JavaScript to every page. */}
+      {}
+      <img
         alt={alt}
         className="size-full"
+        decoding="async"
         height={32}
+        loading="lazy"
         src="/peregrine.svg"
         width={32}
       />
