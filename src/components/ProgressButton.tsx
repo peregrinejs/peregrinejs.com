@@ -1,9 +1,7 @@
 import type { JSX } from 'react'
-import type React from 'react'
 
-import { useSize, useStatefulTransition } from '@imhoff/react-hooks'
+import { useStatefulTransition } from '@imhoff/react-hooks'
 import clsx from 'clsx'
-import { useRef } from 'react'
 
 import type { ButtonProps } from './Button'
 
@@ -17,12 +15,8 @@ export interface ProgressButtonProps extends ButtonProps {
 const ProgressButton = ({
   inProgress = false,
   children,
-  className,
-  style,
   ...props
 }: ProgressButtonProps): JSX.Element => {
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  const size = useSize(buttonRef as React.RefObject<HTMLElement>)
   const inProgressState = useStatefulTransition(inProgress, {
     enterDelay: 500,
     enterDuration: 0,
@@ -34,20 +28,14 @@ const ProgressButton = ({
 
   return (
     <Button
-      ref={buttonRef}
       {...props}
       aria-disabled={inProgress ? true : props['aria-disabled']}
-      className={clsx('flex items-center justify-center gap-2', className)}
-      style={{
-        ...style,
-        width: showSpinner ? size?.width : undefined,
-        height: showSpinner ? size?.height : undefined,
-      }}
     >
-      {showSpinner ? null : children}
-      <ProgressSpinner
-        className={clsx('size-6 text-gray3', showSpinner ? 'block' : 'hidden')}
-      />
+      {/* Hidden rather than removed, so that the button keeps its size. */}
+      <span className={clsx(showSpinner && 'invisible')}>{children}</span>
+      {showSpinner ? (
+        <ProgressSpinner className="absolute inset-0 m-auto size-6 text-gray3" />
+      ) : null}
     </Button>
   )
 }

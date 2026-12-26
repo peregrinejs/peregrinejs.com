@@ -19,18 +19,24 @@ const TitleBox = (): JSX.Element => {
   const href = slug ? `#${slug}` : undefined
 
   useEffect(() => {
-    if (ref.current) {
-      const currentHeight = ref.current.offsetHeight
+    const element = ref.current
 
-      setState((state) =>
-        bp
-          ? state.height === currentHeight
-            ? state
-            : { ...state, height: currentHeight }
-          : { ...state, height: 0 },
-      )
+    if (!element) {
+      return
     }
-  }, [bp, title, setState])
+
+    // Observed rather than measured once, because Safari can run this before the
+    // stylesheet applies.
+    const observer = new ResizeObserver(() => {
+      setState({ height: bp ? element.offsetHeight : 0 })
+    })
+
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [bp, setState])
 
   return (
     <div
