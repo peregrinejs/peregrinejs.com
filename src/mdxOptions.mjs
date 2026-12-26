@@ -1,9 +1,24 @@
+import rehypeShiki from '@imhoff/rehype-shiki'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import remarkTextr from 'remark-textr'
+import { createCssVariablesTheme, createHighlighterCore } from 'shiki/core'
+import { createOnigurumaEngine } from 'shiki/engine/oniguruma'
+import groovy from 'shiki/langs/groovy.mjs'
+import html from 'shiki/langs/html.mjs'
+import kotlin from 'shiki/langs/kotlin.mjs'
+import swift from 'shiki/langs/swift.mjs'
+import typescript from 'shiki/langs/typescript.mjs'
+import xml from 'shiki/langs/xml.mjs'
 import typographicBase from 'typographic-base'
 
-import rehypeShiki from './lib/mdx/rehypeShiki.mjs'
+const highlighter = await createHighlighterCore({
+  engine: createOnigurumaEngine(import('shiki/wasm')),
+  // The languages that code fences can use.
+  langs: [groovy, html, kotlin, swift, typescript, xml],
+  // The colors are the CSS variables in src/styles/shiki.css.
+  themes: [createCssVariablesTheme()],
+})
 
 /** @type {import('@mdx-js/loader').Options} */
 const options = {
@@ -17,7 +32,7 @@ const options = {
     ],
     remarkGfm,
   ],
-  rehypePlugins: [rehypeSlug, rehypeShiki],
+  rehypePlugins: [rehypeSlug, [rehypeShiki, { highlighter }]],
 }
 
 export default options

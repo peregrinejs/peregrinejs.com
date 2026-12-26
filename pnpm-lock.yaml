@@ -30,10 +30,10 @@ importers:
       '@imhoff/prettier-config':
         specifier: ^2.2.0
         version: 2.2.0(prettier@3.10.3)
+      '@imhoff/rehype-shiki':
+        specifier: ^4.0.0
+        version: 4.0.0(shiki@4.8.2)
       '@mdx-js/loader':
-        specifier: ^3.1.1
-        version: 3.1.1
-      '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
       '@mdx-js/react':
@@ -45,9 +45,6 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
-      '@types/hast':
-        specifier: ^3.0.5
-        version: 3.0.5
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -63,9 +60,6 @@ importers:
       eslint-config-next:
         specifier: ^16.5.3
         version: 16.5.3(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
-      json5:
-        specifier: ^2.2.3
-        version: 2.2.3
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -90,9 +84,6 @@ importers:
       typographic-base:
         specifier: ^1.0.4
         version: 1.0.4
-      unist-util-visit:
-        specifier: ^5.2.0
-        version: 5.2.0
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
@@ -409,6 +400,12 @@ packages:
     resolution: {integrity: sha512-KulQ7qOg5eqVnnIkGjtIVsUr8Vjdmm3penVZ41+1eQOlljD+k8Dk287Ewh//MyA+BahgitQV4xH5mUT+a1T+mw==}
     peerDependencies:
       prettier: ^3.0.0
+
+  '@imhoff/rehype-shiki@4.0.0':
+    resolution: {integrity: sha512-561s0MlMMNuBNX6TPdo8gm58+lq7TsbtbbS5kcUW7VOW4l5gjpkdfZJxOwWY1zu8LEUo02/7gsqPSFajweqh8w==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      shiki: ^4.0.0
 
   '@isaacs/nonrecursive-glob-match@1.1.13':
     resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
@@ -3719,6 +3716,14 @@ snapshots:
   '@imhoff/prettier-config@2.2.0(prettier@3.10.3)':
     dependencies:
       prettier: 3.10.3
+
+  '@imhoff/rehype-shiki@4.0.0(shiki@4.8.2)':
+    dependencies:
+      '@types/hast': 3.0.5
+      json5: 2.2.3
+      shiki: 4.8.2
+      unist-util-visit: 5.2.0
+      vfile: 6.0.3
 
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
 
