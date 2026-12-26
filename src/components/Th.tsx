@@ -3,13 +3,6 @@ import type React from 'react'
 
 import clsx from 'clsx'
 
-export type TableProps = React.HTMLAttributes<HTMLTableElement>
-
-// See src/styles/table.css.
-const Table = ({ className, ...props }: TableProps): JSX.Element => (
-  <table {...props} className={clsx('content-table', className)} />
-)
-
 export interface ThProps extends React.ThHTMLAttributes<HTMLTableCellElement> {
   borderTop?: boolean
   borderRight?: boolean
@@ -17,7 +10,7 @@ export interface ThProps extends React.ThHTMLAttributes<HTMLTableCellElement> {
   borderLeft?: boolean
 }
 
-export const Th = ({
+const Th = ({
   borderTop = false,
   borderRight = false,
   borderBottom = false,
@@ -38,4 +31,4 @@ export const Th = ({
   />
 )
 
-export default Table
+export default Th

@@ -3,4 +3,3 @@
 @import './theme.css';
 @import './base.css' layer(base);
 @import './shiki.css' layer(base);
-@import './table.css' layer(components);

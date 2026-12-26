@@ -103,3 +103,20 @@ menu > li {
 dd {
   @apply mb-2 ml-10;
 }
+
+table {
+  @apply my-4 w-full;
+}
+
+td,
+th {
+  @apply bg-gray5 px-2 py-1;
+}
+
+th {
+  @apply bg-gray4 font-bold text-gray1 empty:bg-inherit;
+}
+
+tr:nth-child(even) :is(td, th) {
+  @apply bg-gray4;
+}

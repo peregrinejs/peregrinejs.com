@@ -14,71 +14,47 @@
 
 pre {
   scrollbar-width: none;
-  scrollbar-color: transparent;
 
   &::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-    background-color: transparent;
+    @apply hidden;
   }
 }
 
 pre.shiki {
-  position: relative;
-  overflow: scroll;
-  line-height: normal;
+  @apply relative overflow-scroll leading-[normal];
 
   code {
     /* Between `text-xs` and `text-sm`, so that the home page samples fit. */
-    font-size: 0.8rem;
+    @apply text-[0.8rem];
+  }
 
-    .line {
-      display: block;
-      padding: 0 1.5rem;
-      line-height: 1.5em;
-    }
+  .line {
+    @apply block px-6 leading-[1.5em] empty:h-[1.5em];
+  }
 
-    .line:empty {
-      height: 1.5em;
-    }
+  code::before,
+  code::after,
+  .line::before {
+    @apply mx-[0.5em] inline-block text-gray3 select-none;
+    font-size: var(--text-xs);
+  }
 
-    .line::before {
-      text-align: right;
-    }
+  .line::before {
+    @apply text-right;
+  }
 
-    &::before,
-    &::after,
-    .line::before {
-      display: inline-block;
-      margin: 0 0.5em;
+  .line.folded {
+    @apply my-[0.5em] bg-gray4/50 select-none;
+
+    > .marker {
+      @apply font-sans text-(--shiki-token-keyword);
       font-size: var(--text-xs);
-      color: var(--color-gray3);
-      user-select: none;
-    }
-
-    .line.folded {
-      background-color: --alpha(var(--color-gray4) / 50%);
-      margin: 0.5em 0;
-      user-select: none;
-
-      > .marker {
-        font-size: var(--text-xs);
-        font-family: var(--font-sans);
-        color: var(--shiki-token-keyword);
-      }
     }
   }
 
   &[data-file]::before {
-    display: block;
-    content: attr(data-file);
-    margin: 1em 1em 0;
-    padding-left: 1.7em;
+    @apply mx-[1em] mt-[1em] block bg-[url(../file.svg)] bg-no-repeat pl-[1.7em] text-gray2 content-[attr(data-file)];
     font-size: var(--text-sm);
-    color: var(--color-gray2);
-    /* src/file.svg */
-    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cGF0aCBkPSJNNDE2IDIyMS4yNVY0MTZhNDggNDggMCAwMS00OCA0OEgxNDRhNDggNDggMCAwMS00OC00OFY5NmE0OCA0OCAwIDAxNDgtNDhoOTguNzVhMzIgMzIgMCAwMTIyLjYyIDkuMzdsMTQxLjI2IDE0MS4yNmEzMiAzMiAwIDAxOS4zNyAyMi42MnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FhYSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzMiIgLz4KICA8cGF0aCBkPSJNMjU2IDU2djEyMGEzMiAzMiAwIDAwMzIgMzJoMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhYWEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzMiIgLz4KPC9zdmc+Cg==);
-    background-repeat: no-repeat;
   }
 
   /*
@@ -86,71 +62,53 @@ pre.shiki {
    * know its size and position.
    */
   &::after {
-    display: block;
-    position: absolute;
-    top: 13px;
-    right: 13px;
-    width: 18px;
-    height: 18px;
-    content: ' ';
+    @apply absolute top-[13px] right-[13px] block size-[18px] content-[''];
   }
 
   &:hover::after {
-    /* src/copy.svg */
-    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB4PSIxMjgiIHk9IjEyOCIgd2lkdGg9IjMzNiIgaGVpZ2h0PSIzMzYiIHJ4PSI1NyIgcnk9IjU3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhYWEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMzIiIC8+CiAgPHBhdGggZD0iTTM4My41IDEyOGwuNS0yNGE1Ni4xNiA1Ni4xNiAwIDAwLTU2LTU2SDExMmE2NC4xOSA2NC4xOSAwIDAwLTY0IDY0djIxNmE1Ni4xNiA1Ni4xNiAwIDAwNTYgNTZoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FhYSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMyIiAvPgo8L3N2Zz4K);
-    cursor: pointer;
+    @apply cursor-pointer bg-[url(../copy.svg)];
   }
 
   &[data-copied]::after {
-    /* src/checkmark.svg */
-    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cGF0aCBkPSJNNDQ4IDI1NmMwLTEwNi04Ni0xOTItMTkyLTE5MlM2NCAxNTAgNjQgMjU2czg2IDE5MiAxOTIgMTkyIDE5Mi04NiAxOTItMTkyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYWFhIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMzIiIC8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYWFhIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMzIiIGQ9Ik0zNTIgMTc2TDIxNy42IDMzNiAxNjAgMjcyIiAvPgo8L3N2Zz4K);
-    cursor: default;
+    @apply cursor-default bg-[url(../checkmark.svg)];
   }
 
   code::before,
   code::after {
-    display: inline-block;
     content: ' ';
   }
 
   &[data-content-before] code::before {
-    margin-top: 0.5em;
-  }
-
-  &[data-content-after] code::after {
-    margin-bottom: 0.5em;
-  }
-
-  &[data-content-before] code::before,
-  &[data-content-after] code::after {
+    @apply mt-[0.5em];
     content: attr(data-line-number-padding) '⋮';
   }
 
-  &[data-language] code {
-    &::before,
-    &::after,
-    .line {
-      padding: 0 1rem;
-    }
-
-    .line[data-diff-symbol='+'] {
-      background-color: --alpha(var(--color-green) / 5%);
-    }
-
-    .line[data-diff-symbol='-'] {
-      background-color: --alpha(var(--color-red) / 11.5%);
-    }
-
-    .line[data-diff-symbol]::before {
-      content: attr(data-diff-symbol);
-    }
+  &[data-content-after] code::after {
+    @apply mb-[0.5em];
+    content: attr(data-line-number-padding) '⋮';
   }
 
-  &[data-line-numbers] code {
-    .line[data-line-number]::before,
-    .line[data-line-number-padding]::before {
-      content: attr(data-line-number-padding) attr(data-line-number) ' '
-        attr(data-diff-symbol);
-    }
+  &[data-language] .line,
+  &[data-language] code::before,
+  &[data-language] code::after {
+    @apply px-4;
+  }
+
+  .line[data-diff-symbol='+'] {
+    @apply bg-green/5;
+  }
+
+  .line[data-diff-symbol='-'] {
+    @apply bg-red/11.5;
+  }
+
+  .line[data-diff-symbol]::before {
+    content: attr(data-diff-symbol);
+  }
+
+  &[data-line-numbers]
+    .line:is([data-line-number], [data-line-number-padding])::before {
+    content: attr(data-line-number-padding) attr(data-line-number) ' '
+      attr(data-diff-symbol);
   }
 }
