@@ -27,15 +27,15 @@ const Result = ({
   return (
     <div
       className={clsx(
-        'relative flex min-h-11 flex-col items-start justify-center py-2 pr-4 focus-within:bg-gray4 hover:bg-gray4 sm:pr-5',
-        heading ? 'pl-8 sm:pl-9' : 'pl-4 sm:pl-5',
+        'relative flex min-h-11 flex-col items-start justify-center py-2 pr-4 focus-within:bg-accent1/18 hover:bg-gray5 focus-within:hover:bg-accent1/18 sm:pr-5',
+        heading ? 'pl-4' : 'pl-4 sm:pl-5',
       )}
     >
       {/* Covers the excerpt too, without making it part of the link's name. */}
       <SiteLink
         aria-describedby={excerpt ? id : undefined}
         className={clsx(
-          'font-bold outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent2',
+          'font-bold no-underline outline-none after:absolute after:inset-0 focus:after:border-l-3 focus:after:border-accent1',
           heading ? 'text-sm' : 'text-gray1',
         )}
         href={url}
@@ -46,7 +46,7 @@ const Result = ({
       </SiteLink>
       {excerpt ? (
         <span
-          className="text-sm [&_mark]:bg-accent1/18 [&_mark]:font-bold [&_mark]:text-accent2"
+          className="line-clamp-2 text-sm leading-normal [&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-accent2"
           // Pagefind escapes the text of the page.
           dangerouslySetInnerHTML={{ __html: excerpt }}
           id={id}

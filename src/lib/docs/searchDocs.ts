@@ -88,8 +88,31 @@ export const loadIndex = async (platform: Platform): Promise<Index> => {
   }
 }
 
+/**
+ * Removes the title from the start of an excerpt, which is shown above it.
+ */
+export const trimTitle = (excerpt: string, title: string): string => {
+  const words = excerpt.split(' ')
+  const { length } = title.trim().split(/\s+/)
+  const start = words
+    .slice(0, length)
+    .join(' ')
+    .replace(/<\/?mark>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+
+  // Pagefind ends headings with a period.
+  return start === `${title.trim().replace(/\s+/g, ' ')}.`
+    ? words.slice(length).join(' ')
+    : excerpt
+}
+
 const toPageMatch = ({ url, meta, sub_results }: PagefindPage): PageMatch => {
-  const headings = sub_results.filter((match) => match.url !== url)
+  const matches = sub_results.map((match) => ({
+    ...match,
+    excerpt: trimTitle(match.excerpt, match.title),
+  }))
+  const headings = matches.filter((match) => match.url !== url)
   const best = new Set(
     [...headings]
       .sort((a, b) => b.locations.length - a.locations.length)
@@ -99,7 +122,7 @@ const toPageMatch = ({ url, meta, sub_results }: PagefindPage): PageMatch => {
   return {
     title: meta.title,
     url,
-    excerpt: sub_results.find((match) => match.url === url)?.excerpt,
+    excerpt: matches.find((match) => match.url === url)?.excerpt,
     // In the order of the page.
     headings: headings.filter((match) => best.has(match)),
   }

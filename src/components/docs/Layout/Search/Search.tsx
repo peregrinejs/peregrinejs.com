@@ -4,7 +4,7 @@ import type { JSX } from 'react'
 import type React from 'react'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { MAIN_ID } from '@src/components/SkipLink'
 import CloseIcon from '@src/icons/CloseIcon'
@@ -16,9 +16,15 @@ import { prettyPlatform } from '@src/Platform'
 import Result from './Result'
 import useSearch from './useSearch'
 
-const isTextField = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || target.matches('input, select, textarea'))
+const subscribe = () => () => {}
+
+/** The shortcut as the visitor's keyboard names it, once that is known. */
+const useShortcut = (): string | null =>
+  useSyncExternalStore(
+    subscribe,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'),
+    () => null,
+  )
 
 /**
  * A button that opens a dialog to search the docs of the current platform.
@@ -34,17 +40,18 @@ const Search = (): JSX.Element => {
   const [text, setText] = useState('')
   const query = text.trim()
   const { outcome, pending, retry } = useSearch(query, platform, open)
+  const shortcut = useShortcut()
   const docs = `the ${prettyPlatform(platform)} docs`
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { altKey, ctrlKey, key, metaKey, shiftKey, target } = event
+      const { altKey, ctrlKey, key, metaKey, shiftKey } = event
 
       if (
+        key.toLowerCase() === 'k' &&
+        metaKey !== ctrlKey &&
         !altKey &&
-        (metaKey || ctrlKey
-          ? key.toLowerCase() === 'k' && !shiftKey && metaKey !== ctrlKey
-          : key === '/' && !isTextField(target))
+        !shiftKey
       ) {
         event.preventDefault()
         setOpen(true)
@@ -131,7 +138,7 @@ const Search = (): JSX.Element => {
 
   const getStatus = (): string => {
     if (!query) {
-      return `Search ${docs} for a topic, function or class.`
+      return 'Find a topic, function or class.'
     }
 
     if (!outcome) {
@@ -153,9 +160,8 @@ const Search = (): JSX.Element => {
     <>
       <button
         aria-haspopup="dialog"
-        aria-keyshortcuts="Meta+K Control+K /"
-        aria-label="Search docs"
-        className="relative ml-auto flex size-8 cursor-pointer items-center gap-2 text-gray3 before:absolute before:-inset-1.5 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mt-4 sm:ml-0 sm:w-full sm:bg-gray5 sm:px-2.5 sm:text-sm sm:ring-1 sm:ring-border"
+        aria-keyshortcuts="Meta+K Control+K"
+        className="relative ml-auto flex size-8 cursor-pointer items-center gap-2 text-gray3 before:absolute before:-inset-1.5 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mt-4 sm:ml-0 sm:w-full sm:bg-gray5 sm:px-2.5 sm:text-sm sm:ring-1 sm:ring-gray4 sm:hover:ring-border"
         type="button"
         onClick={(event) => {
           // Safari does not focus buttons on click, and the dialog returns the
@@ -165,9 +171,12 @@ const Search = (): JSX.Element => {
         }}
       >
         <SearchIcon className="size-7 max-sm:mx-auto sm:size-4" />
-        <span className="max-sm:hidden">Search docs</span>
-        <kbd className="ml-auto font-sans max-sm:hidden [@media(hover:none)]:hidden">
-          /
+        <span className="max-sm:sr-only">Search docs</span>
+        <kbd
+          aria-hidden
+          className="ml-auto font-sans text-xs max-sm:hidden [@media(hover:none)]:hidden"
+        >
+          {shortcut}
         </kbd>
       </button>
       {/* The keyboard can also close it with Escape. */}
@@ -175,7 +184,7 @@ const Search = (): JSX.Element => {
       <dialog
         ref={dialogRef}
         aria-label={`Search ${docs}`}
-        className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 select-text backdrop:bg-bg/80 open:flex sm:mx-auto sm:mt-[10vh] sm:h-fit sm:max-h-[80vh] sm:max-w-2xl sm:border sm:border-border"
+        className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 shadow-2xl shadow-bg select-text backdrop:bg-bg/70 backdrop:backdrop-blur-xs open:flex sm:mx-auto sm:mt-[10vh] sm:h-fit sm:max-h-[80vh] sm:max-w-xl sm:border sm:border-gray4"
         onClick={(event) => {
           // The content covers the dialog, so this is outside of it.
           if (event.target === event.currentTarget) {
@@ -189,7 +198,7 @@ const Search = (): JSX.Element => {
       >
         {open ? (
           <>
-            <div className="flex shrink-0 items-center border-b border-border">
+            <div className="flex shrink-0 items-center border-b-2 border-gray4 has-[input:focus]:border-accent1">
               <SearchIcon
                 aria-hidden
                 className="ml-4 size-5 shrink-0 text-gray3 sm:ml-5"
@@ -200,7 +209,7 @@ const Search = (): JSX.Element => {
                 autoCapitalize="none"
                 autoComplete="off"
                 autoCorrect="off"
-                className="h-14 min-w-0 flex-1 px-3 text-base text-gray1 -outline-offset-4 outline-accent2 placeholder:text-gray3 focus-visible:outline-2"
+                className="h-14 min-w-0 flex-1 px-3 text-base text-gray1 outline-none placeholder:text-gray3"
                 enterKeyHint="search"
                 placeholder={`Search ${docs}`}
                 spellCheck={false}
@@ -221,13 +230,13 @@ const Search = (): JSX.Element => {
                 <CloseIcon className="size-7" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3">
-              <p className="mx-4 my-3 text-sm sm:mx-5" role="status">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <p className="mx-4 my-3 text-xs text-gray3 sm:mx-5" role="status">
                 {getStatus()}
               </p>
               {outcome && !outcome.pages ? (
                 <button
-                  className="mx-4 min-h-11 cursor-pointer bg-gray4 px-4 font-bold text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mx-5"
+                  className="mx-4 mb-4 min-h-11 cursor-pointer bg-gray4 px-4 font-bold text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mx-5"
                   type="button"
                   onClick={() => {
                     retry()
@@ -240,10 +249,13 @@ const Search = (): JSX.Element => {
               {outcome?.pages?.length ? (
                 <ul className="m-0 list-none p-0">
                   {outcome.pages.map(({ headings, ...page }) => (
-                    <li key={page.url} className="my-0 mb-2">
+                    <li
+                      key={page.url}
+                      className="my-0 border-t border-gray4 py-2"
+                    >
                       <Result {...page} onClick={handleResultClick} />
                       {headings.length > 0 ? (
-                        <ul className="m-0 list-none p-0">
+                        <ul className="my-0 mr-0 ml-4 list-none border-l border-gray4 p-0 sm:ml-5">
                           {headings.map((heading) => (
                             <li key={heading.url} className="my-0">
                               <Result
