@@ -1,10 +1,9 @@
 import type { JSX } from 'react'
 
 import clsx from 'clsx'
-import { useAtom } from 'jotai'
 import Link from 'next/link'
+import { useState } from 'react'
 
-import sidebarAtom from '@src/atoms/sidebarAtom'
 import IconButton from '@src/components/IconButton'
 import Logo from '@src/components/Logo'
 import MenuIcon from '@src/icons/MenuIcon'
@@ -12,10 +11,10 @@ import MenuIcon from '@src/icons/MenuIcon'
 import Nav from './Nav'
 
 const Sidebar = (): JSX.Element => {
-  const [sidebar, setSidebar] = useAtom(sidebarAtom)
+  const [open, setOpen] = useState(true)
 
   const toggleSidebar = () => {
-    setSidebar((prev) => ({ ...prev, open: !prev.open }))
+    setOpen((prev) => !prev)
   }
 
   return (
@@ -28,7 +27,7 @@ const Sidebar = (): JSX.Element => {
           <MenuIcon className="size-full" />
         </IconButton>
       </div>
-      <div className={clsx(!sidebar.open && 'max-sm:hidden')}>
+      <div className={clsx(!open && 'max-sm:hidden')}>
         <Nav />
       </div>
     </div>
