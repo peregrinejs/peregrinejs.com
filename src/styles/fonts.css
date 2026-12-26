@@ -1,0 +1,26 @@
+/*
+ * Arial scaled to the size of Lato, so that text does not move when Lato loads.
+ * `size-adjust` is the width of this site's text in Lato relative to Arial. The
+ * ranges are the characters Lato has, so others still fall through to Helvetica.
+ */
+@font-face {
+  font-family: 'Lato Fallback';
+  font-weight: 300;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 94.8%;
+  ascent-override: 104.1%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: 'Lato Fallback';
+  font-weight: 700 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 95%;
+  ascent-override: 103.9%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}

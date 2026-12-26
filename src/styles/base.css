@@ -92,6 +92,10 @@ strong {
   @apply font-bold text-gray1;
 }
 
+em {
+  font-family: var(--font-lato-italic), var(--font-sans);
+}
+
 abbr {
   @apply border-b border-dashed border-gray3 no-underline;
 }
