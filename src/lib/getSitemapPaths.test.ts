@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest'
+
 import getSitemapPaths from './getSitemapPaths'
 
 describe('getSitemapPaths', () => {

@@ -27,8 +27,7 @@
     "skipLibCheck": true,
     "rootDir": ".",
     "types": [
-      "node",
-      "jest"
+      "node"
     ]
   },
   "include": [
