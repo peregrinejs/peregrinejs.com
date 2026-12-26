@@ -58,10 +58,13 @@ a {
   @apply bg-gray4 px-[3px] py-px text-accent2/90;
 }
 
-/* Links within text need more than color to stand out from it. */
+/*
+ * Links within text need more than color to stand out from it. The faint
+ * underline keeps a contrast of 3:1 with the page background.
+ */
 :is(p, dd, td) a,
 main li a {
-  @apply font-bold;
+  @apply underline decoration-current/65 decoration-1 underline-offset-4 hover:decoration-current focus:decoration-current;
 
   > code {
     color: inherit;
