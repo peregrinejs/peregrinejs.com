@@ -7,7 +7,6 @@ export interface AnchorHeadingProps extends React.HTMLAttributes<
   HTMLAnchorElement & HTMLHeadingElement
 > {
   Component: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-  icon?: boolean
   anchorOffset?: number
 }
 

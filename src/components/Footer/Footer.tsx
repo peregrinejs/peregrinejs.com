@@ -1,5 +1,7 @@
 import type { JSX } from 'react'
 
+import NextLink from 'next/link'
+
 import Content from '@src/components/Content'
 import CurrentYear from '@src/components/CurrentYear'
 import Link from '@src/components/Link'
@@ -23,9 +25,9 @@ const Footer = (): JSX.Element => {
             Peregrine
             <br />
             &copy; <CurrentYear />{' '}
-            <Link href="https://caracal.tech" icon={false}>
+            <NextLink href="https://caracal.tech" target="_blank">
               Caracal LLC
-            </Link>
+            </NextLink>
           </h6>
         </div>
         <div>

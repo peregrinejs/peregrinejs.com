@@ -5,11 +5,10 @@ import { forwardRef } from 'react'
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
-  icon: React.ExoticComponent<{ className?: string }>
 }
 
 const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
-  ({ active = false, className, icon: Icon, ...props }, ref) => {
+  ({ active = false, children, className, ...props }, ref) => {
     return (
       <button
         type="button"
@@ -21,7 +20,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           className,
         )}
       >
-        <Icon className="size-full" />
+        {children}
       </button>
     )
   },

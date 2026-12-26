@@ -23,11 +23,9 @@ const Sidebar = (): JSX.Element => {
         <Link href="/">
           <Logo />
         </Link>
-        <IconButton
-          className="sm:hidden"
-          icon={MenuIcon}
-          onClick={toggleSidebar}
-        />
+        <IconButton className="sm:hidden" onClick={toggleSidebar}>
+          <MenuIcon className="size-full" />
+        </IconButton>
       </div>
       {sidebar.open ? <Nav /> : null}
     </div>

@@ -9,14 +9,12 @@ import LinkIcon from '@src/icons/LinkIcon'
 export interface AnchorHeadingLinkProps extends React.HTMLAttributes<HTMLAnchorElement> {
   href: string
   children: React.ReactNode
-  icon?: boolean
 }
 
 const AnchorHeadingLink = ({
   href,
   children,
   className,
-  icon = true,
   ...props
 }: AnchorHeadingLinkProps): JSX.Element => {
   const [hovered, setHovered] = useState(false)
@@ -35,15 +33,13 @@ const AnchorHeadingLink = ({
       child,
       {},
       <>
-        {icon ? (
-          <LinkIcon
-            aria-hidden
-            className={clsx(
-              'mr-[0.1em] ml-[-0.85em] size-[0.75em] text-gray3',
-              focused || hovered ? 'inline' : 'hidden',
-            )}
-          />
-        ) : null}
+        <LinkIcon
+          aria-hidden
+          className={clsx(
+            'mr-[0.1em] ml-[-0.85em] size-[0.75em] text-gray3',
+            focused || hovered ? 'inline' : 'hidden',
+          )}
+        />
         {heading}
       </>,
     )
