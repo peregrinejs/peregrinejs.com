@@ -2,9 +2,10 @@ import type { JSX } from 'react'
 import type React from 'react'
 
 import clsx from 'clsx'
-import Link from 'next/link'
 
 import LinkIcon from '@src/icons/LinkIcon'
+
+import SiteLink from './SiteLink'
 
 export interface AnchorHeadingProps extends React.HTMLAttributes<
   HTMLAnchorElement & HTMLHeadingElement
@@ -24,7 +25,7 @@ const AnchorHeading = ({
   }
 
   return (
-    <Link
+    <SiteLink
       {...props}
       className={clsx('group/heading block', className)}
       href={`#${id}`}
@@ -40,7 +41,7 @@ const AnchorHeading = ({
           {children}
         </Component>
       </span>
-    </Link>
+    </SiteLink>
   )
 }
 

@@ -1,13 +1,16 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
-import NextLink from 'next/link'
-
 import OutboundIcon from '@src/icons/OutboundIcon'
 import isOutboundUrl from '@src/lib/isOutboundUrl'
+import { getPagePath } from '@src/lib/site'
+
+import SiteLink from './SiteLink'
 
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode
+  prefetch?: false
+  /** An external URL, a `#hash`, or the path of a page below `/en`. */
   href: string
 }
 
@@ -15,7 +18,11 @@ const Link = ({ children, href, ...props }: LinkProps): JSX.Element => {
   const isOutbound = isOutboundUrl(href)
 
   return (
-    <NextLink {...props} href={href} target={isOutbound ? '_blank' : undefined}>
+    <SiteLink
+      {...props}
+      href={href.startsWith('/') ? getPagePath(href) : href}
+      target={isOutbound ? '_blank' : undefined}
+    >
       {children}
       {isOutbound ? (
         <OutboundIcon
@@ -24,7 +31,7 @@ const Link = ({ children, href, ...props }: LinkProps): JSX.Element => {
           role="img"
         />
       ) : null}
-    </NextLink>
+    </SiteLink>
   )
 }
 

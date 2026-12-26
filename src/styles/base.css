@@ -5,12 +5,7 @@ html {
 
 body {
   /* Long names in code would otherwise widen the page on small screens. */
-  @apply bg-bg font-light wrap-break-word text-gray2;
-}
-
-body,
-#__next {
-  @apply min-h-screen;
+  @apply min-h-screen bg-bg font-light wrap-break-word text-gray2;
 }
 
 ::selection {

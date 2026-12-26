@@ -1,26 +1,18 @@
 import path from 'node:path'
 
-import type Platform from '@src/Platform'
-
 import getFilesR from '@src/lib/getFilesR'
-import { PLATFORMS } from '@src/Platform'
 
-export type DocsPagePath = [Platform, ...string[]]
-
-export const docsDir = path.resolve(process.cwd(), 'src/docs')
+const docsDir = path.resolve(process.cwd(), 'src/docs')
 
 /**
- * Lists every docs page as its path segments below `/docs`.
+ * Lists the path of every docs page below `src/docs`, e.g.
+ * `reference/functions`.
  */
-export default async function getDocsPages(): Promise<DocsPagePath[]> {
-  const pages: DocsPagePath[] = []
+export default async function getDocsPages(): Promise<string[]> {
+  const pages: string[] = []
 
   for await (const file of getFilesR(docsDir)) {
-    const page = file.slice(docsDir.length + 1, file.lastIndexOf('.'))
-
-    for (const platform of PLATFORMS) {
-      pages.push([platform, ...page.split('/')])
-    }
+    pages.push(file.slice(docsDir.length + 1, file.lastIndexOf('.')))
   }
 
   return pages

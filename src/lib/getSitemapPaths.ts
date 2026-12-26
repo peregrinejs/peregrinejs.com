@@ -2,26 +2,29 @@ import path from 'node:path'
 
 import getDocsPages from '@src/lib/docs/getDocsPages'
 import getFilesR from '@src/lib/getFilesR'
+import { PLATFORMS } from '@src/Platform'
 
-const pagesDir = path.resolve(process.cwd(), 'src/pages')
+const pagesDir = path.resolve(process.cwd(), 'src/app/en')
 
 /**
- * Lists the path of every page on the site, without the locale prefix.
+ * Lists the path of every page on the site, below `/en`.
  */
 export default async function getSitemapPaths(): Promise<string[]> {
   const paths: string[] = []
 
   for await (const file of getFilesR(pagesDir)) {
-    const route = file.slice(pagesDir.length, file.lastIndexOf('.'))
+    const { dir, name } = path.parse(file.slice(pagesDir.length))
 
-    // Skip Next.js internals (`_app`), dynamic routes and the sitemap itself.
-    if (!/\/_|\[|\.xml$/.test(route)) {
-      paths.push(route.replace(/\/index$/, '') || '/')
+    // Skip dynamic routes, which are the docs.
+    if (name === 'page' && !dir.includes('[')) {
+      paths.push(dir)
     }
   }
 
   for (const page of await getDocsPages()) {
-    paths.push(`/docs/${page.join('/')}`)
+    for (const platform of PLATFORMS) {
+      paths.push(`/docs/${platform}/${page}`)
+    }
   }
 
   return paths.sort()

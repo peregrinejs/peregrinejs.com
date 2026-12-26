@@ -8,6 +8,7 @@ const lato = Lato({
   subsets: ['latin'],
   weight: ['300', '700', '900'],
   adjustFontFallback: false,
+  variable: '--font-lato',
 })
 
 const latoItalic = Lato({
@@ -16,10 +17,8 @@ const latoItalic = Lato({
   style: 'italic',
   preload: false,
   adjustFontFallback: false,
+  variable: '--font-lato-italic',
 })
 
-/** Declares the variables that `theme.css` and `base.css` use. */
-export const fontVariables = `:root {
-  --font-lato: ${lato.style.fontFamily};
-  --font-lato-italic: ${latoItalic.style.fontFamily};
-}`
+/** Sets the variables that `theme.css` and `base.css` use. */
+export const fontVariables = `${lato.variable} ${latoItalic.variable}`

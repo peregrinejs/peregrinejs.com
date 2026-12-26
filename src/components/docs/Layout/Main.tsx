@@ -5,9 +5,11 @@ import clsx from 'clsx'
 
 import { MAIN_ID } from '@src/components/SkipLink'
 
+import type { TitleBoxProps } from './TitleBox'
+
 import TitleBox from './TitleBox'
 
-export interface MainProps {
+export interface MainProps extends TitleBoxProps {
   children: React.ReactNode
 }
 
@@ -22,17 +24,17 @@ const titleHeight = clsx(
   '[&>:not(:first-child)_:is(a,button,pre)]:scroll-mt-(--title-height) [&>a]:scroll-mt-(--title-height)',
 )
 
-const Main = ({ children }: MainProps): JSX.Element => {
+const Main = ({ children, titles }: MainProps): JSX.Element => {
   return (
     <main
       className={clsx(
-        'relative max-w-[1140px] min-w-0 outline-none *:nth-2:mt-0',
+        'max-w-[1140px] min-w-0 outline-none *:nth-2:mt-0',
         titleHeight,
       )}
       id={MAIN_ID}
       tabIndex={-1}
     >
-      <TitleBox />
+      <TitleBox titles={titles} />
       {children}
     </main>
   )
