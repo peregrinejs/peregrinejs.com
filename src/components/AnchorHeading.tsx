@@ -7,12 +7,10 @@ export interface AnchorHeadingProps extends React.HTMLAttributes<
   HTMLAnchorElement & HTMLHeadingElement
 > {
   Component: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-  anchorOffset?: number
 }
 
 const AnchorHeading = ({
   Component,
-  anchorOffset,
   children,
   id,
   ...props
@@ -22,18 +20,9 @@ const AnchorHeading = ({
   }
 
   return (
-    <>
-      <a
-        className="invisible relative block"
-        id={id}
-        style={{
-          top: typeof anchorOffset === 'number' ? -anchorOffset : undefined,
-        }}
-      />
-      <AnchorHeadingLink {...props} href={`#${id}`}>
-        <Component>{children}</Component>
-      </AnchorHeadingLink>
-    </>
+    <AnchorHeadingLink {...props} href={`#${id}`}>
+      <Component id={id}>{children}</Component>
+    </AnchorHeadingLink>
   )
 }
 

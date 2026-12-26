@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 
+import clsx from 'clsx'
 import { useAtom } from 'jotai'
 import Link from 'next/link'
 
@@ -27,7 +28,9 @@ const Sidebar = (): JSX.Element => {
           <MenuIcon className="size-full" />
         </IconButton>
       </div>
-      {sidebar.open ? <Nav /> : null}
+      <div className={clsx(!sidebar.open && 'max-sm:hidden')}>
+        <Nav />
+      </div>
     </div>
   )
 }
