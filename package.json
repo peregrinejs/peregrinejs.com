@@ -36,6 +36,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "pagefind": "1.6.0",
     "prettier": "^3.10.3",
     "rehype-slug": "^6.0.0",
     "remark-frontmatter": "^5.0.0",

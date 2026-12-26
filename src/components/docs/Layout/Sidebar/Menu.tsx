@@ -11,13 +11,14 @@ import MenuIcon from '@src/icons/MenuIcon'
 
 export interface MenuProps {
   logo: React.ReactNode
+  search: React.ReactNode
   children: React.ReactNode
 }
 
 /**
- * Shows the logo and the docs navigation, which phones can hide.
+ * Shows the logo, the search and the docs navigation, which phones can hide.
  */
-const Menu = ({ logo, children }: MenuProps): JSX.Element => {
+const Menu = ({ logo, search, children }: MenuProps): JSX.Element => {
   const [open, setOpen] = useState(true)
 
   const toggleMenu = () => {
@@ -26,13 +27,14 @@ const Menu = ({ logo, children }: MenuProps): JSX.Element => {
 
   return (
     <>
-      <div className="m-5 flex content-center justify-between select-none">
+      <div className="m-5 flex flex-wrap content-center select-none">
         {logo}
+        {search}
         <IconButton
           aria-controls="docs-nav"
           aria-expanded={open}
           aria-label="Docs menu"
-          className="sm:hidden"
+          className="ml-3 sm:hidden"
           onClick={toggleMenu}
         >
           <MenuIcon className="size-full" />

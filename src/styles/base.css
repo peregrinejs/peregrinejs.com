@@ -3,6 +3,11 @@ html {
   @apply sm:text-[105%] xl:text-[125%];
 }
 
+/* Keeps the page still behind an open dialog. */
+html:has(dialog:modal) {
+  @apply overflow-hidden;
+}
+
 body {
   /* Long names in code would otherwise widen the page on small screens. */
   @apply min-h-screen bg-bg font-light wrap-break-word text-gray2;

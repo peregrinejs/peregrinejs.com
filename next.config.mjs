@@ -1,8 +1,8 @@
 import nextMDX from '@next/mdx'
 import { fileURLToPath } from 'node:url'
 
-const localPlugin = name =>
-  fileURLToPath(new URL(`./src/mdx/${name}.mjs`, import.meta.url))
+const localPath = path => fileURLToPath(new URL(path, import.meta.url))
+const localPlugin = name => localPath(`./src/mdx/${name}.mjs`)
 
 // Turbopack needs options that can be serialized, so plugins are named here
 // instead of imported. Those in src/mdx wrap plugins with other options.
@@ -21,6 +21,8 @@ const withMDX = nextMDX({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = withMDX({
+  // Indexes the docs for search at the end of the build.
+  adapterPath: localPath('./scripts/adapter.mjs'),
   reactStrictMode: true,
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   turbopack: {
