@@ -1,11 +1,9 @@
-import rehypeShiki from '@imhoff/rehype-shiki'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import remarkTextr from 'remark-textr'
-import shiki from 'shiki'
 import typographicBase from 'typographic-base'
 
-const highlighter = await shiki.getHighlighter({ theme: 'css-variables' })
+import rehypeShiki from './lib/mdx/rehypeShiki.mjs'
 
 /** @type {import('@mdx-js/loader').Options} */
 const options = {
@@ -19,7 +17,7 @@ const options = {
     ],
     remarkGfm,
   ],
-  rehypePlugins: [rehypeSlug, [rehypeShiki, { highlighter }]],
+  rehypePlugins: [rehypeSlug, rehypeShiki],
 }
 
 export default options
