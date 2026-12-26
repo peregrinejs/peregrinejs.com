@@ -30,19 +30,19 @@ const Callout = ({
     >
       <div
         className={clsx(
-          'my-3 flex size-[32px] items-center justify-center text-[20.8px] select-none md:size-[36px] md:text-[23.4px] lg:size-[48px] lg:text-[31.2px]',
+          'my-3 flex size-8 items-center justify-center text-xl select-none xl:size-10 xl:text-2xl',
           isInfo ? 'text-info' : 'text-warning',
         )}
       >
         {type === 'info' ? (
-          <InfoIcon className="size-[32px]" />
+          <InfoIcon className="size-8" />
         ) : type === 'warning' ? (
-          <WarningIcon className="size-[32px]" />
+          <WarningIcon className="size-8" />
         ) : type === 'construction' ? (
           '🚧'
         ) : null}
       </div>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         {title ? <h4>{title}</h4> : null}
         {children}
       </div>

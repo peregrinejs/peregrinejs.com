@@ -11,7 +11,7 @@ const RoadmapSection = (): JSX.Element => {
   return (
     <Section>
       <h2>{t('Home.RoadmapSection.title')}</h2>
-      <div className="grid grid-cols-[1fr] gap-[1em] md:grid-cols-[repeat(2,1fr)] md:gap-[2em] lg:grid-cols-[repeat(3,1fr)]">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3">
         <GridItem
           description={t('Home.RoadmapSection.RecipeBook.description')}
           icon="book"

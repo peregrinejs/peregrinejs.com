@@ -14,12 +14,12 @@ const Footer = (): JSX.Element => {
 
   return (
     <Content>
-      <footer className="p-header md:grid md:grid-cols-[repeat(4,1fr)]">
+      <footer className="p-5 sm:grid sm:grid-cols-4">
         <div className="[&_a]:text-gray1">
           <Link href="/">
-            <LogoIcon className="size-[32px]" />
+            <LogoIcon className="size-8" />
           </Link>
-          <h6 className="my-[0.5em] leading-[1.5] font-light">
+          <h6 className="my-2 font-light">
             Peregrine
             <br />
             &copy; <CurrentYear />{' '}
@@ -29,7 +29,7 @@ const Footer = (): JSX.Element => {
           </h6>
         </div>
         <div>
-          <h5 className="md:mt-0">{t('Footer.Overview.title')}</h5>
+          <h5 className="sm:mt-0">{t('Footer.Overview.title')}</h5>
           <List>
             <ListItem href="/philosophy">{t('Philosophy.name')}</ListItem>
             <ListItem href="/comparison">{t('Comparison.name')}</ListItem>
@@ -37,7 +37,7 @@ const Footer = (): JSX.Element => {
           </List>
         </div>
         <div>
-          <h5 className="md:mt-0">{t('Documentation.name')}</h5>
+          <h5 className="sm:mt-0">{t('Documentation.name')}</h5>
           <List>
             <ListItem href="/docs/ios/introduction">
               {t('Documentation.Introduction.name')}
@@ -51,7 +51,7 @@ const Footer = (): JSX.Element => {
           </List>
         </div>
         <div>
-          <h5 className="md:mt-0">{t('Footer.Community.title')}</h5>
+          <h5 className="sm:mt-0">{t('Footer.Community.title')}</h5>
           <List>
             <ListItem href="https://github.com/peregrinejs">GitHub</ListItem>
             <ListItem href="https://discord.gg/qHpG99q9Mp">Discord</ListItem>

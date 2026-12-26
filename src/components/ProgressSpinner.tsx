@@ -8,7 +8,7 @@ export interface ProgressSpinnerProps {
 }
 
 const ProgressSpinner = ({
-  className = 'size-[32px]',
+  className = 'size-8',
 }: ProgressSpinnerProps): JSX.Element => {
   return (
     <svg className={clsx('animate-spinner', className)} viewBox="0 0 100 100">

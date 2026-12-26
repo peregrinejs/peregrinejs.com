@@ -19,7 +19,7 @@ const Link = ({
   children,
   href,
   icon = true,
-  iconClassName = 'ml-[2px] size-[14px] lg:size-[16px]',
+  iconClassName = 'ml-0.5 size-3.5',
   ...props
 }: LinkProps): JSX.Element => {
   const isOutbound = isOutboundUrl(href)
@@ -29,7 +29,7 @@ const Link = ({
       {children}
       {isOutbound && icon ? (
         <OutboundIcon
-          className={clsx('my-[2px] align-text-bottom', iconClassName)}
+          className={clsx('my-0.5 inline align-text-bottom', iconClassName)}
         />
       ) : null}
     </NextLink>

@@ -9,7 +9,7 @@ export interface SectionProps {
 }
 
 const Section = ({ className, children }: SectionProps): JSX.Element => (
-  <section className={clsx('px-header lg:mx-auto lg:max-w-[90vw]', className)}>
+  <section className={clsx('px-5 xl:mx-auto xl:max-w-[90vw]', className)}>
     {children}
   </section>
 )

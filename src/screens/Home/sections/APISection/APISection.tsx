@@ -15,7 +15,7 @@ const APISection = (): JSX.Element => {
   const t = useTranslate()
 
   return (
-    <Section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <Section className="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div>
         <Header>{t('Home.APISection.Serialization.title')}</Header>
         <MDX {...mdx[`sections/APISection/${platform}/serialization.mdx`]} />

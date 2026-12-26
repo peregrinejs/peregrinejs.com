@@ -11,7 +11,6 @@ export interface PlatformButtonProps {
   onClick?: (event: React.MouseEvent) => void
 }
 
-// Sized by the `--platform-button-size` variable, which can be set on any parent.
 const BasePlatformButton = ({
   active = false,
   children,
@@ -19,7 +18,7 @@ const BasePlatformButton = ({
 }: React.PropsWithChildren<PlatformButtonProps>): JSX.Element => (
   <button
     className={clsx(
-      'relative m-0 flex size-[calc(var(--platform-button-size,18px)*1.5)] cursor-pointer items-center justify-center rounded-[var(--platform-button-size,18px)] border-none p-0 shadow-[0_0_0_1.5px_#4b4b4b] hover:bg-gray4 focus:bg-gray4 focus-visible:outline-2 focus-visible:outline-accent2',
+      'flex size-7.5 cursor-pointer items-center justify-center rounded-full ring-[1.5px] ring-[#4b4b4b] hover:bg-gray4 focus:bg-gray4 focus-visible:outline-2 focus-visible:outline-accent2',
       active ? 'bg-gray4 text-gray1' : 'bg-contentbg/50 text-gray3',
     )}
     type="button"
@@ -29,17 +28,15 @@ const BasePlatformButton = ({
   </button>
 )
 
-const iconClassName = 'size-[var(--platform-button-size,18px)]'
-
 const Apple = (props: PlatformButtonProps): JSX.Element => (
   <BasePlatformButton {...props}>
-    <AppleIcon className={iconClassName} />
+    <AppleIcon className="size-5" />
   </BasePlatformButton>
 )
 
 const Android = (props: PlatformButtonProps): JSX.Element => (
   <BasePlatformButton {...props}>
-    <AndroidIcon className={iconClassName} />
+    <AndroidIcon className="size-5" />
   </BasePlatformButton>
 )
 

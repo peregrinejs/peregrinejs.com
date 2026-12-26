@@ -1,39 +1,19 @@
-* {
-  box-sizing: border-box;
-}
-
-*::selection {
-  background-color: var(--color-gray3);
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
+/* The root font size grows with the viewport, and rem-based utilities with it. */
 html {
-  font-size: 16px;
-
-  @variant md {
-    font-size: 16.8px;
-  }
-
-  @variant lg {
-    font-size: 20px;
-  }
+  @apply sm:text-[105%] xl:text-[125%];
 }
 
 body {
-  background-color: var(--color-bg);
-  font-family: var(--font-text);
-  font-weight: var(--font-weight-light);
-  color: var(--color-gray2);
+  @apply bg-bg font-light text-gray2;
 }
 
 body,
 #__next {
-  min-height: 100vh;
+  @apply min-h-screen;
+}
+
+::selection {
+  @apply bg-gray3;
 }
 
 h1,
@@ -42,136 +22,84 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 1rem 0;
-  font-family: var(--font-text);
-  font-weight: var(--font-weight-black);
-  line-height: var(--leading-heading);
-  color: var(--color-gray1);
+  @apply my-4 leading-normal font-black text-gray1;
 }
 
 h1 {
-  font-size: var(--text-xlg);
-
-  @variant md {
-    font-size: var(--text-xxlg);
-  }
-
-  @variant lg {
-    font-size: var(--text-xxxlg);
-  }
+  @apply text-2xl sm:text-4xl xl:text-5xl;
 }
 
 h2 {
-  font-size: var(--text-lg);
-
-  @variant md {
-    font-size: var(--text-xlg);
-  }
-
-  @variant lg {
-    font-size: var(--text-xxlg);
-  }
+  @apply text-xl sm:text-2xl xl:text-3xl;
 }
 
 h3 {
-  font-size: var(--text-md);
-
-  @variant md {
-    font-size: var(--text-lg);
-  }
-
-  @variant lg {
-    font-size: var(--text-xlg);
-  }
+  @apply text-base sm:text-xl xl:text-2xl;
 }
 
 h4 {
-  font-size: var(--text-md);
-
-  @variant md {
-    font-size: var(--text-lg);
-  }
+  @apply text-base sm:text-lg;
 }
 
 h5 {
-  font-size: var(--text-md);
+  @apply text-base;
 }
 
 h6 {
-  font-size: var(--text-sm);
+  @apply text-sm;
 }
 
 a {
-  color: var(--color-accent1);
-  text-decoration: none;
-  outline-offset: 2px;
-
-  &:hover,
-  &:focus {
-    outline: none;
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent2);
-  }
+  @apply text-accent1 outline-offset-2 outline-accent2 hover:underline focus:underline focus-visible:outline-2;
 }
 
 :not(pre) > code {
-  background-color: var(--color-gray4);
-  padding: 1px 3px;
-  color: --alpha(var(--color-accent2) / 90%);
+  @apply bg-gray4 px-[3px] py-px text-accent2/90;
 }
 
-code {
-  font-family: var(--font-monospace);
+p,
+ul,
+ol,
+dl,
+pre {
+  @apply my-4;
 }
 
-p {
-  line-height: var(--leading-text);
-}
-
-th p,
-td p,
-dd p,
-dt p {
-  margin: 0;
+:is(th, td, dd, dt) p,
+li :is(ul, ol) {
+  @apply my-0;
 }
 
 strong {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-gray1);
+  @apply font-bold text-gray1;
 }
 
 abbr {
-  text-decoration: none;
-  border-bottom: 1px dashed var(--color-gray3);
+  @apply border-b border-dashed border-gray3 no-underline;
+}
+
+ul,
+ol,
+dl {
+  @apply pl-8;
 }
 
 ul {
   list-style-type: square;
 }
 
-ul,
-ol,
-dl {
-  line-height: var(--leading-text);
-  padding-left: 2rem;
+ol {
+  @apply list-decimal;
 }
 
 li {
-  margin: 0.75em 0;
-
-  &::marker {
-    font-weight: var(--font-weight-bold);
-    color: var(--color-gray1);
-  }
+  @apply my-3 marker:font-bold marker:text-gray1;
 }
 
 menu > li {
-  margin: 0;
+  @apply my-0;
 }
 
 dd {
-  margin-bottom: 0.5em;
+  @apply mb-2 ml-10;
 }

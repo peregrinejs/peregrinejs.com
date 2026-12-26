@@ -33,14 +33,14 @@ const NewsletterSection = (): JSX.Element => {
   const handleSubmit = createSubmitHandler(onSubmit)
 
   return (
-    <Section className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
+    <Section className="grid grid-cols-1 sm:grid-cols-2 sm:gap-8">
       <div>
         <h2>{t('Home.NewsletterSection.title')}</h2>
         <p>{t('Home.NewsletterSection.description')}</p>
       </div>
-      <div className="flex flex-col justify-center gap-[1em]">
+      <div className="flex flex-col justify-center gap-4">
         <form
-          className="flex gap-[1em]"
+          className="flex gap-4"
           onSubmit={(event) => {
             void handleSubmit(event)
           }}

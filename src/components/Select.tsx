@@ -14,7 +14,7 @@ const Select = ({
     <select
       {...props}
       className={clsx(
-        'relative m-0 h-control cursor-pointer appearance-none border-none bg-gray4 px-3 py-0 text-md leading-control text-gray1 outline-none',
+        'h-9 cursor-pointer appearance-none bg-gray4 px-3 text-gray1 outline-none',
         className,
       )}
     >

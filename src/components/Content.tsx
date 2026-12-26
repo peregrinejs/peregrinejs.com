@@ -6,7 +6,7 @@ export interface ContentProps {
 }
 
 const Content = ({ children }: ContentProps): JSX.Element => (
-  <div className="px-content pb-content md:mx-auto md:max-w-content-max md:px-content-md md:pb-content-md lg:px-content-lg lg:pb-content-lg">
+  <div className="px-5 pb-5 sm:mx-auto sm:max-w-[1140px] sm:px-7 sm:pb-7 xl:px-12 xl:pb-12">
     {children}
   </div>
 )

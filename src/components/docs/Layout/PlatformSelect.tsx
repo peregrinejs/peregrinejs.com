@@ -13,9 +13,8 @@ const PlatformSelect = (): JSX.Element => {
   const { href: iosHref } = useLink(page, { platform: 'ios' })
 
   return (
-    <div className="flex items-center gap-[0.35em]">
+    <div className="flex items-center gap-1.5">
       <ControlledPlatformSelect
-        className="[--platform-button-size:18px] md:[--platform-button-size:22px] lg:[--platform-button-size:26px]"
         selectedPlatform={platform}
         onPlatformSelect={(selected) => {
           void router.push(

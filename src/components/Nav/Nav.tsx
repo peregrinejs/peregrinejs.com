@@ -8,7 +8,7 @@ const Nav = (): JSX.Element => {
   const t = useTranslate()
 
   return (
-    <nav className="flex flex-col flex-wrap gap-[12px] select-none md:flex-row md:items-center">
+    <nav className="flex flex-col flex-wrap gap-3 select-none sm:flex-row sm:items-center">
       <Item href="/philosophy">{t('Philosophy.name')}</Item>
       <Item href="/comparison">{t('Comparison.name')}</Item>
       <Item href="/docs/ios/introduction">{t('Documentation.name')}</Item>

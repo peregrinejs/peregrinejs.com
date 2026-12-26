@@ -12,9 +12,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       {...props}
       className={clsx(
-        'm-0 h-control appearance-none border-none bg-gray4 px-3 py-0 text-sm leading-control text-gray1 outline-none',
-        'inset-ring-gray3 focus:inset-ring-[1.5px] lg:focus:inset-ring-[2px]',
-        'aria-invalid:inset-ring-[1.5px] aria-invalid:inset-ring-red/75 lg:aria-invalid:inset-ring-[2px]',
+        'h-9 bg-gray4 px-3 text-sm text-gray1 outline-none',
+        'inset-ring-gray3 focus:inset-ring-2',
+        'aria-invalid:inset-ring-2 aria-invalid:inset-ring-red/75',
         className,
       )}
     >

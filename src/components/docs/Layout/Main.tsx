@@ -9,7 +9,7 @@ export interface MainProps {
 
 const Main = ({ children }: MainProps): JSX.Element => {
   return (
-    <main className="relative max-w-content-max min-w-0 [&>:nth-child(2)]:mt-0">
+    <main className="relative max-w-[1140px] min-w-0 *:nth-2:mt-0">
       <TitleBox />
       {children}
     </main>

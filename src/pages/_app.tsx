@@ -29,15 +29,15 @@ const MyApp = ({
 }: AppProps<AppPageProps>): JSX.Element => {
   const [bp, setBp] = useAtom(bpAtom)
   const [, setSidebar] = useAtom(sidebarAtom)
-  const isMd = useMediaQuery(media.md)
-  const isLg = useMediaQuery(media.lg)
+  const isSm = useMediaQuery(media.sm)
+  const isXl = useMediaQuery(media.xl)
 
   useEffect(() => {
-    setBp(() => (isLg ? 'lg' : isMd ? 'md' : null))
-  }, [isMd, isLg, setBp])
+    setBp(() => (isXl ? 'xl' : isSm ? 'sm' : null))
+  }, [isSm, isXl, setBp])
 
   useEffect(() => {
-    if (bp === 'md') {
+    if (bp === 'sm') {
       setSidebar((sidebar) => ({ ...sidebar, open: true }))
     }
   }, [bp, setSidebar])

@@ -10,8 +10,8 @@ export interface ItemProps {
 
 const Item = ({ href, children }: ItemProps): JSX.Element => {
   return (
-    <Link href={href} iconClassName="-ml-[4px] size-[16px] lg:size-[18px]">
-      <span className="px-[6px] font-bold text-gray1">{children}</span>
+    <Link href={href} iconClassName="-ml-1 size-4">
+      <span className="px-1.5 font-bold text-gray1">{children}</span>
     </Link>
   )
 }

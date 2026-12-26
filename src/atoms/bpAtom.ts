@@ -1,9 +1,9 @@
 import { atom } from 'jotai'
 
-// Keep in sync with the breakpoints in src/styles/theme.css.
+// Tailwind's `sm` and `xl` breakpoints.
 export const media = {
-  md: '(min-width: 640px)',
-  lg: '(min-width: 1280px)',
+  sm: '(min-width: 40rem)',
+  xl: '(min-width: 80rem)',
 }
 
 const bpAtom = atom<keyof typeof media | null>(null)

@@ -14,7 +14,7 @@ const Header = ({ home = false }: HeaderProps): JSX.Element => {
   return (
     <header
       className={clsx(
-        'flex flex-col content-center justify-between gap-header p-header md:flex-row lg:mx-auto lg:max-w-[90vw] lg:px-0',
+        'flex flex-col content-center justify-between gap-5 p-5 sm:flex-row xl:mx-auto xl:max-w-[90vw] xl:px-0',
         home && '**:text-gray1',
       )}
     >

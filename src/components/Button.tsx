@@ -19,8 +19,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       {...props}
       className={clsx(
-        'relative m-0 h-control cursor-pointer border-none bg-gray4 px-3 py-0 text-md leading-control font-bold text-gray1',
-        'before:absolute before:inset-0 before:bg-gray1 before:opacity-0 before:transition-opacity before:duration-200 before:ease-[ease]',
+        'relative h-9 cursor-pointer bg-gray4 px-3 font-bold text-gray1',
+        'before:absolute before:inset-0 before:bg-gray1 before:opacity-0 before:transition-opacity before:duration-200',
         'hover:outline-none hover:before:opacity-10 focus:outline-none focus:before:opacity-10',
         'aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:bg-gray5 aria-disabled:text-gray3 aria-disabled:before:opacity-0',
         className,

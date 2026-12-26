@@ -22,8 +22,8 @@ const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
       <Link
         aria-current={current}
         className={clsx(
-          'block px-header leading-nav-item no-underline hover:text-accent1 focus:text-accent1 md:text-sm',
-          current ? 'bg-accent1/29 font-bold text-accent1' : 'text-gray2',
+          'block px-5 py-0.5 no-underline hover:text-accent1 focus:text-accent1 sm:text-sm',
+          current ? 'bg-accent1/30 font-bold text-accent1' : 'text-gray2',
         )}
         href={href}
       >

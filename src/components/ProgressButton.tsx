@@ -37,10 +37,7 @@ const ProgressButton = ({
       ref={buttonRef}
       {...props}
       aria-disabled={inProgress ? true : props['aria-disabled']}
-      className={clsx(
-        'flex items-center justify-center gap-[0.5em]',
-        className,
-      )}
+      className={clsx('flex items-center justify-center gap-2', className)}
       style={{
         ...style,
         width: showSpinner ? size?.width : undefined,
@@ -49,10 +46,7 @@ const ProgressButton = ({
     >
       {showSpinner ? null : children}
       <ProgressSpinner
-        className={clsx(
-          'size-[1.5em] text-gray3',
-          showSpinner ? 'block' : 'hidden',
-        )}
+        className={clsx('size-6 text-gray3', showSpinner ? 'block' : 'hidden')}
       />
     </Button>
   )

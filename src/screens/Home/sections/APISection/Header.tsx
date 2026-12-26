@@ -16,7 +16,6 @@ const Header = ({ children }: HeaderProps): JSX.Element => {
     <div className="flex items-center justify-between">
       <h2 className="m-0">{children}</h2>
       <PlatformSelect
-        className="[--platform-button-size:18px] md:[--platform-button-size:20px] lg:[--platform-button-size:22px]"
         selectedPlatform={platform}
         onPlatformSelect={setPlatform}
       />

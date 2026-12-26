@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 
-// Keep in sync with the font weights in src/styles/theme.css.
+// Tailwind's `font-light`, `font-bold` and `font-black`.
 const weights = [300, 700, 900]
 
 class MyDocument extends Document {

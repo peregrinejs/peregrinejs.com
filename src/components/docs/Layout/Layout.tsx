@@ -50,11 +50,11 @@ const Layout = ({
           name="twitter:image"
         />
       </Head>
-      <div className="flex min-h-screen flex-col bg-contentbg md:flex-row">
+      <div className="flex min-h-screen flex-col bg-contentbg sm:flex-row">
         <div>
           <Sidebar />
         </div>
-        <div className="grid flex-1 grid-cols-[1fr] grid-rows-[auto] p-header md:px-content-md md:pt-0 md:pb-content-md lg:px-content-lg lg:pb-content-lg">
+        <div className="min-w-0 flex-1 p-5 sm:px-7 sm:pt-0 sm:pb-7 xl:px-12 xl:pb-12">
           <Main>{children}</Main>
         </div>
       </div>

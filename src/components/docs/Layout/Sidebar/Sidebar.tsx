@@ -18,13 +18,13 @@ const Sidebar = (): JSX.Element => {
   }
 
   return (
-    <div className="shrink-0 border-b border-gray4 md:sticky md:top-0 md:h-full md:max-h-screen md:w-[256px] md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 lg:w-[332px]">
-      <div className="m-header flex content-center justify-between select-none">
+    <div className="shrink-0 border-b border-gray4 sm:sticky sm:top-0 sm:h-full sm:max-h-screen sm:w-64 sm:overflow-x-hidden sm:overflow-y-auto sm:border-r sm:border-b-0">
+      <div className="m-5 flex content-center justify-between select-none">
         <Link href="/">
           <Logo />
         </Link>
         <IconButton
-          className="md:hidden"
+          className="sm:hidden"
           icon={MenuIcon}
           onClick={toggleSidebar}
         />

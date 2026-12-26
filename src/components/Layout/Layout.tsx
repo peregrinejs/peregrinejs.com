@@ -70,14 +70,14 @@ const Layout = ({
           className={clsx(
             'bg-contentbg',
             isHome &&
-              'md:bg-(image:--hero-image) md:bg-size-(--hero-size) md:bg-position-[center_top] md:bg-no-repeat',
+              'sm:bg-(image:--hero-image) sm:bg-size-(--hero-size) sm:bg-top sm:bg-no-repeat',
           )}
           style={isHome ? heroStyle : undefined}
         >
           <div
             className={clsx(
               'mx-auto max-w-[1440px]',
-              isHome && 'md:absolute md:inset-x-0 md:top-0',
+              isHome && 'sm:absolute sm:inset-x-0 sm:top-0',
             )}
           >
             <Header home={isHome} />

@@ -30,7 +30,7 @@ const GridItem = ({
 
   return (
     <div className="flex items-center">
-      <Icon className="mx-[1em] size-[26px] md:size-[32px] lg:size-[48px]" />
+      <Icon className="mx-4 size-7 xl:size-10" />
       <div className="flex-1">
         <h4 className="m-0">{title}</h4>
         <p className="m-0">{description}</p>

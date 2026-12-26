@@ -16,12 +16,12 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         {...props}
         ref={ref}
         className={clsx(
-          'relative m-0 size-[32px] cursor-pointer border-none bg-transparent p-0 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2',
+          'size-8 cursor-pointer hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2',
           active ? 'text-gray1' : 'text-gray3',
           className,
         )}
       >
-        <Icon className="size-[32px]" />
+        <Icon className="size-full" />
       </button>
     )
   },

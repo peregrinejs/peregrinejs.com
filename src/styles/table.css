@@ -1,24 +1,19 @@
 .content-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 1em 0;
+  @apply my-4 w-full;
 
   :is(td, th) {
-    background-color: var(--color-gray5);
-    padding: 0.25em 0.5em;
+    @apply bg-gray5 px-2 py-1;
   }
 
   th {
-    background-color: var(--color-gray4);
-    color: var(--color-gray1);
-    font-weight: var(--font-weight-bold);
+    @apply bg-gray4 font-bold text-gray1;
   }
 
   th:empty {
-    background-color: inherit;
+    @apply bg-inherit;
   }
 
   tr:nth-child(even) :is(td, th) {
-    background-color: var(--color-gray4);
+    @apply bg-gray4;
   }
 }

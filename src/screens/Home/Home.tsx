@@ -7,7 +7,7 @@ import RoadmapSection from './sections/RoadmapSection'
 
 const Home = (): JSX.Element => {
   return (
-    <main className="mb-16 grid grid-cols-[1fr] gap-[1em]">
+    <main className="mb-16 grid grid-cols-1 gap-4">
       <IntroSection />
       <APISection />
       <RoadmapSection />

@@ -35,11 +35,11 @@ const TitleBox = (): JSX.Element => {
   return (
     <div
       ref={ref}
-      className="flex items-center justify-between md:sticky md:top-0 md:z-1 md:bg-contentbg/70 md:py-2 md:backdrop-blur-[2.5px] md:backdrop-saturate-250"
+      className="flex items-center justify-between sm:sticky sm:top-0 sm:z-1 sm:bg-contentbg/70 sm:py-2 sm:backdrop-blur-xs sm:backdrop-saturate-250"
       id={slug}
     >
       <a href={href}>
-        <h1 className="leading-[1em]">{title}</h1>
+        <h1 className="leading-none">{title}</h1>
       </a>
       <PlatformSelect />
     </div>

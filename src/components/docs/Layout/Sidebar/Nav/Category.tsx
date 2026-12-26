@@ -9,7 +9,7 @@ export interface CategoryProps {
 const Category = ({ heading, children }: CategoryProps): JSX.Element => {
   return (
     <div>
-      <span className="block px-header pb-[0.25em] font-bold">{heading}</span>
+      <span className="block px-5 pb-1 font-bold">{heading}</span>
       {children}
     </div>
   )
