@@ -1,11 +1,9 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const InfoIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
-  <SVG
+  <svg
     ref={ref}
     {...props}
     viewBox="0 0 512 512"
@@ -35,7 +33,7 @@ const InfoIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
       strokeWidth="32"
     />
     <path d="M248 130a26 26 0 1026 26 26 26 0 00-26-26z" fill="currentColor" />
-  </SVG>
+  </svg>
 ))
 
 InfoIcon.displayName = 'InfoIcon'

@@ -1,16 +1,32 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import clsx from 'clsx'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 
 import background from '@public/background.jpg'
 import card from '@public/card.png'
 
-import Box from '@src/components/Box'
 import Footer from '@src/components/Footer'
 import Header from '@src/components/Header'
-import { styled } from '@src/stitches.config'
+
+// The hero image is a CSS variable because its URLs come from the image import.
+const heroStyle = {
+  '--hero-image': [
+    `linear-gradient(
+      in srgb,
+      color-mix(in srgb, var(--color-contentbg) 25%, transparent) 0vh,
+      color-mix(in srgb, var(--color-contentbg) 85%, transparent) 80vh,
+      var(--color-contentbg) min(100vh, ${background.height}px)
+    )`,
+    `url(${background.src})`,
+    background.blurDataURL ? `url(${background.blurDataURL})` : null,
+  ]
+    .filter(Boolean)
+    .join(', '),
+  '--hero-size': `${background.width / 2}px ${background.height / 2}px`,
+} as React.CSSProperties
 
 export interface LayoutProps {
   title?: string
@@ -49,74 +65,29 @@ const Layout = ({
           name="twitter:image"
         />
       </Head>
-      <Root>
-        <Body home={isHome}>
-          <HeaderWrapper home={isHome}>
+      <div className="grid min-h-screen grid-rows-[1fr_auto] *:w-full">
+        <div
+          className={clsx(
+            'bg-contentbg',
+            isHome &&
+              'sm:bg-(image:--hero-image) sm:bg-size-(--hero-size) sm:bg-top sm:bg-no-repeat',
+          )}
+          style={isHome ? heroStyle : undefined}
+        >
+          <div
+            className={clsx(
+              'mx-auto max-w-[1440px]',
+              isHome && 'sm:absolute sm:inset-x-0 sm:top-0',
+            )}
+          >
             <Header home={isHome} />
-          </HeaderWrapper>
-          <Box>{children}</Box>
-        </Body>
+          </div>
+          <div className="mx-auto max-w-[1440px]">{children}</div>
+        </div>
         <Footer />
-      </Root>
+      </div>
     </>
   )
 }
-
-const Root = styled(Box, {
-  'display': 'grid',
-  'gridTemplateRows': '1fr auto',
-  'minHeight': '100vh',
-
-  '& > *': {
-    width: '100%',
-  },
-})
-
-const Body = styled(Box, {
-  'backgroundColor': 'rgb($contentbg)',
-
-  '& > *': {
-    maxWidth: 1440,
-    margin: '0 auto',
-  },
-
-  'variants': {
-    home: {
-      true: {
-        '@md': {
-          backgroundImage: `
-            linear-gradient(
-              rgba($colors$contentbg / 25%) 0vh,
-              rgba($colors$contentbg / 85%) 80vh,
-              rgb($colors$contentbg) min(100vh, ${background.height}px)
-            ),
-            url(${background.src})
-            ${background.blurDataURL ? `, url(${background.blurDataURL})` : ''}
-          `,
-          backgroundSize: `${background.width / 2}px ${
-            background.height / 2
-          }px`,
-          backgroundPosition: 'center top',
-          backgroundRepeat: 'no-repeat',
-        },
-      },
-    },
-  },
-})
-
-const HeaderWrapper = styled(Box, {
-  variants: {
-    home: {
-      true: {
-        '@md': {
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-        },
-      },
-    },
-  },
-})
 
 export default Layout

@@ -1,29 +1,26 @@
-import type { CSS } from '@stitches/react'
 import type { JSX } from 'react'
 import type React from 'react'
 
-import { styled } from '@src/stitches.config'
+import clsx from 'clsx'
 
-import SelectBase from './SelectBase'
+export type SelectProps = Omit<React.HTMLProps<HTMLSelectElement>, 'ref'>
 
-export interface SelectProps extends Omit<
-  React.HTMLProps<HTMLSelectElement>,
-  'ref'
-> {
-  css?: CSS
+const Select = ({
+  children,
+  className,
+  ...props
+}: SelectProps): JSX.Element => {
+  return (
+    <select
+      {...props}
+      className={clsx(
+        'h-9 cursor-pointer appearance-none bg-gray4 px-3 text-gray1 outline-none',
+        className,
+      )}
+    >
+      {children}
+    </select>
+  )
 }
-
-const Select = ({ children, ...props }: SelectProps): JSX.Element => {
-  return <Root {...props}>{children}</Root>
-}
-
-const Root = styled(SelectBase, {
-  backgroundColor: 'rgb($gray4)',
-  color: 'rgb($gray1)',
-  height: '$controlHeight',
-  lineHeight: '$control',
-  padding: '$controlPadding',
-  fontSize: '$md',
-})
 
 export default Select

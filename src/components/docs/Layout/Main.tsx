@@ -1,8 +1,6 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
-import { styled } from '@src/stitches.config'
-
 import TitleBox from './TitleBox'
 
 export interface MainProps {
@@ -11,22 +9,11 @@ export interface MainProps {
 
 const Main = ({ children }: MainProps): JSX.Element => {
   return (
-    <Root>
+    <main className="relative max-w-[1140px] min-w-0 *:nth-2:mt-0">
       <TitleBox />
       {children}
-    </Root>
+    </main>
   )
 }
-
-const Root = styled('main', {
-  position: 'relative',
-  gridArea: 'main',
-  maxWidth: '$contentMaxWidth',
-  minWidth: 0,
-
-  [`& > :nth-child(2)`]: {
-    marginTop: 0,
-  },
-})
 
 export default Main

@@ -1,14 +1,6 @@
 import imhoff from '@imhoff/eslint-config/next.js'
 import nextVitals from 'eslint-config-next/core-web-vitals'
 
-// This site doesn't use Tailwind, and the plugin's rules fail without it.
-const tailwindOff = Object.fromEntries(
-  imhoff
-    .flatMap(c => Object.keys(c.rules ?? {}))
-    .filter(rule => rule.startsWith('tailwindcss/'))
-    .map(rule => [rule, 'off']),
-)
-
 const config = [
   ...nextVitals,
   ...imhoff,
@@ -19,8 +11,12 @@ const config = [
         tsconfigRootDir: import.meta.dirname,
       },
     },
+    settings: {
+      tailwindcss: {
+        config: `${import.meta.dirname}/src/styles/globals.css`,
+      },
+    },
     rules: {
-      ...tailwindOff,
       // Unnecessary with the automatic JSX runtime.
       'react/react-in-jsx-scope': 'off',
       '@typescript-eslint/restrict-template-expressions': [

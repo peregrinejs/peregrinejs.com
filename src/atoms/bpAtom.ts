@@ -1,9 +1,10 @@
 import { atom } from 'jotai'
 
-import type { media } from '@src/stitches.config'
-
-export const bpMd = 640
-export const bpLg = 1280
+// Tailwind's `sm` and `xl` breakpoints.
+export const media = {
+  sm: '(min-width: 40rem)',
+  xl: '(min-width: 80rem)',
+}
 
 const bpAtom = atom<keyof typeof media | null>(null)
 

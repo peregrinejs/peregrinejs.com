@@ -5,10 +5,8 @@ import React, { useEffect, useRef } from 'react'
 
 import bpAtom from '@src/atoms/bpAtom'
 import docsTitleBoxAtom from '@src/atoms/docsTitleBoxAtom'
-import Box from '@src/components/Box'
 import createSlug from '@src/lib/createSlug'
 import useFrontmatterContext from '@src/lib/docs/useFrontmatterContext'
-import { styled } from '@src/stitches.config'
 
 import PlatformSelect from './PlatformSelect'
 
@@ -21,46 +19,37 @@ const TitleBox = (): JSX.Element => {
   const href = slug ? `#${slug}` : undefined
 
   useEffect(() => {
-    if (ref.current) {
-      const currentHeight = ref.current.offsetHeight
+    const element = ref.current
 
-      setState((state) =>
-        bp
-          ? state.height === currentHeight
-            ? state
-            : { ...state, height: currentHeight }
-          : { ...state, height: 0 },
-      )
+    if (!element) {
+      return
     }
-  }, [bp, title, setState])
+
+    // Observed rather than measured once, because Safari can run this before the
+    // stylesheet applies.
+    const observer = new ResizeObserver(() => {
+      setState({ height: bp ? element.offsetHeight : 0 })
+    })
+
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [bp, setState])
 
   return (
-    <Root ref={ref} id={slug}>
+    <div
+      ref={ref}
+      className="flex items-center justify-between sm:sticky sm:top-0 sm:z-1 sm:bg-contentbg/70 sm:py-2 sm:backdrop-blur-xs sm:backdrop-saturate-250"
+      id={slug}
+    >
       <a href={href}>
-        <Title>{title}</Title>
+        <h1 className="leading-none">{title}</h1>
       </a>
       <PlatformSelect />
-    </Root>
+    </div>
   )
 }
-
-const Root = styled(Box, {
-  'display': 'flex',
-  'alignItems': 'center',
-  'justifyContent': 'space-between',
-
-  '@md': {
-    position: 'sticky',
-    top: 0,
-    padding: '0.5rem 0',
-    backgroundColor: 'rgba($contentbg / 0.7)',
-    backdropFilter: 'blur(2.5px) saturate(250%)',
-    zIndex: 1,
-  },
-})
-
-const Title = styled('h1', {
-  lineHeight: '1em',
-})
 
 export default TitleBox

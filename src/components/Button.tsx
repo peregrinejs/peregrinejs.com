@@ -1,70 +1,35 @@
-import type { CSS } from '@stitches/react'
 import type { JSX } from 'react'
 import type React from 'react'
 
+import clsx from 'clsx'
 import { forwardRef } from 'react'
-
-import { styled } from '@src/stitches.config'
-
-import ButtonBase from './ButtonBase'
 
 export interface ButtonProps extends Omit<
   React.HTMLProps<HTMLButtonElement>,
   'ref' | 'type'
 > {
   type?: 'button' | 'submit' | 'reset'
-  css?: CSS
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ children, ...props }, ref): JSX.Element => (
-    <Root ref={ref} {...props}>
+  ({ children, className, ...props }, ref): JSX.Element => (
+    // The type comes from the props.
+    // eslint-disable-next-line react/button-has-type
+    <button
+      ref={ref}
+      {...props}
+      className={clsx(
+        'relative h-9 cursor-pointer bg-gray4 px-3 font-bold text-gray1',
+        'before:absolute before:inset-0 before:bg-gray1 before:opacity-0 before:transition-opacity before:duration-200',
+        'hover:outline-none hover:before:opacity-10 focus:outline-none focus:before:opacity-10',
+        'aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:bg-gray5 aria-disabled:text-gray3 aria-disabled:before:opacity-0',
+        className,
+      )}
+    >
       {children}
-    </Root>
+    </button>
   ),
 )
-
-const Root = styled(ButtonBase, {
-  'position': 'relative',
-  'backgroundColor': 'rgb($gray4)',
-  'color': 'rgb($gray1)',
-  'height': '$controlHeight',
-  'lineHeight': '$control',
-  'padding': '$controlPadding',
-  'fontSize': '$md',
-  'fontWeight': '$bold',
-
-  '&::before': {
-    content: '""',
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgb($gray1)',
-    opacity: 0,
-    transition: 'opacity 0.2s ease',
-  },
-
-  '&:hover, &:focus': {
-    'outline': 'none',
-
-    '&::before': {
-      opacity: 0.1,
-    },
-  },
-
-  '&[aria-disabled=true]': {
-    'pointerEvents': 'none',
-    'cursor': 'not-allowed',
-    'backgroundColor': 'rgb($gray5)',
-    'color': 'rgb($gray3)',
-
-    '&::before': {
-      opacity: 0,
-    },
-  },
-})
 
 Button.displayName = 'Button'
 

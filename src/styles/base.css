@@ -1,0 +1,122 @@
+/* The root font size grows with the viewport, and rem-based utilities with it. */
+html {
+  @apply sm:text-[105%] xl:text-[125%];
+}
+
+body {
+  @apply bg-bg font-light text-gray2;
+}
+
+body,
+#__next {
+  @apply min-h-screen;
+}
+
+::selection {
+  @apply bg-gray3;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply my-4 leading-normal font-black text-gray1;
+}
+
+h1 {
+  @apply text-2xl sm:text-4xl xl:text-5xl;
+}
+
+h2 {
+  @apply text-xl sm:text-2xl xl:text-3xl;
+}
+
+h3 {
+  @apply text-base sm:text-xl xl:text-2xl;
+}
+
+h4 {
+  @apply text-base sm:text-lg;
+}
+
+h5 {
+  @apply text-base;
+}
+
+h6 {
+  @apply text-sm;
+}
+
+a {
+  @apply text-accent1 outline-offset-2 outline-accent2 hover:underline focus:underline focus-visible:outline-2;
+}
+
+:not(pre) > code {
+  @apply bg-gray4 px-[3px] py-px text-accent2/90;
+}
+
+p,
+ul,
+ol,
+dl,
+pre {
+  @apply my-4;
+}
+
+:is(th, td, dd, dt) p,
+li :is(ul, ol) {
+  @apply my-0;
+}
+
+strong {
+  @apply font-bold text-gray1;
+}
+
+abbr {
+  @apply border-b border-dashed border-gray3 no-underline;
+}
+
+ul,
+ol,
+dl {
+  @apply pl-8;
+}
+
+ul {
+  list-style-type: square;
+}
+
+ol {
+  @apply list-decimal;
+}
+
+li {
+  @apply my-3 marker:font-bold marker:text-gray1;
+}
+
+menu > li {
+  @apply my-0;
+}
+
+dd {
+  @apply mb-2 ml-10;
+}
+
+table {
+  @apply my-4 w-full;
+}
+
+td,
+th {
+  @apply bg-gray5 px-2 py-1;
+}
+
+th {
+  @apply bg-gray4 font-bold text-gray1 empty:bg-inherit;
+}
+
+tr:nth-child(even) :is(td, th) {
+  @apply bg-gray4;
+}

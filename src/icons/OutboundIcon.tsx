@@ -1,12 +1,10 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const OutboundIcon = forwardRef<SVGSVGElement, IconProps>(
   ({ ...props }, ref) => (
-    <SVG
+    <svg
       ref={ref}
       {...props}
       aria-hidden
@@ -21,7 +19,7 @@ const OutboundIcon = forwardRef<SVGSVGElement, IconProps>(
         fill="currentColor"
         points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"
       />
-    </SVG>
+    </svg>
   ),
 )
 

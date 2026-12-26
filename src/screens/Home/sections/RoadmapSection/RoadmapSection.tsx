@@ -1,9 +1,7 @@
 import type { JSX } from 'react'
 
-import Box from '@src/components/Box'
 import useTranslate from '@src/i18n/useTranslate'
 import Section from '@src/screens/Home/components/Section'
-import { styled } from '@src/stitches.config'
 
 import GridItem from './GridItem'
 
@@ -13,7 +11,7 @@ const RoadmapSection = (): JSX.Element => {
   return (
     <Section>
       <h2>{t('Home.RoadmapSection.title')}</h2>
-      <Grid>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3">
         <GridItem
           description={t('Home.RoadmapSection.RecipeBook.description')}
           icon="book"
@@ -43,26 +41,9 @@ const RoadmapSection = (): JSX.Element => {
           icon="color-palette"
           title={t('Home.RoadmapSection.AppPortfolio.title')}
         />
-      </Grid>
+      </div>
     </Section>
   )
 }
-
-const Grid = styled(Box, {
-  '$$columns': 1,
-
-  'display': 'grid',
-  'gap': '1em',
-  'gridTemplateColumns': 'repeat($$columns, 1fr)',
-
-  '@md': {
-    $$columns: 2,
-    gap: '2em',
-  },
-
-  '@lg': {
-    $$columns: 3,
-  },
-})
 
 export default RoadmapSection

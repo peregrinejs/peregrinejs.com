@@ -1,12 +1,12 @@
 import type { JSX } from 'react'
 
-import Box from '@src/components/Box'
+import NextLink from 'next/link'
+
 import Content from '@src/components/Content'
 import CurrentYear from '@src/components/CurrentYear'
 import Link from '@src/components/Link'
 import LogoIcon from '@src/components/LogoIcon'
 import useTranslate from '@src/i18n/useTranslate'
-import { styled } from '@src/stitches.config'
 
 import List from './List'
 import ListItem from './ListItem'
@@ -16,30 +16,30 @@ const Footer = (): JSX.Element => {
 
   return (
     <Content>
-      <Grid>
-        <Colophon>
+      <footer className="p-5 sm:grid sm:grid-cols-4">
+        <div className="[&_a]:text-gray1">
           <Link href="/">
-            <LogoIcon css={{ $$size: '32px' }} />
+            <LogoIcon className="size-8" />
           </Link>
-          <Copyright>
+          <h6 className="my-2 font-light">
             Peregrine
             <br />
             &copy; <CurrentYear />{' '}
-            <Link href="https://caracal.tech" icon={false}>
+            <NextLink href="https://caracal.tech" target="_blank">
               Caracal LLC
-            </Link>
-          </Copyright>
-        </Colophon>
-        <Box>
-          <Heading>{t('Footer.Overview.title')}</Heading>
+            </NextLink>
+          </h6>
+        </div>
+        <div>
+          <h5 className="sm:mt-0">{t('Footer.Overview.title')}</h5>
           <List>
             <ListItem href="/philosophy">{t('Philosophy.name')}</ListItem>
             <ListItem href="/comparison">{t('Comparison.name')}</ListItem>
             <ListItem href="/license">{t('License.name')}</ListItem>
           </List>
-        </Box>
-        <Box>
-          <Heading>{t('Documentation.name')}</Heading>
+        </div>
+        <div>
+          <h5 className="sm:mt-0">{t('Documentation.name')}</h5>
           <List>
             <ListItem href="/docs/ios/introduction">
               {t('Documentation.Introduction.name')}
@@ -51,9 +51,9 @@ const Footer = (): JSX.Element => {
               {t('Documentation.QuickTour.name')}
             </ListItem>
           </List>
-        </Box>
-        <Box>
-          <Heading>{t('Footer.Community.title')}</Heading>
+        </div>
+        <div>
+          <h5 className="sm:mt-0">{t('Footer.Community.title')}</h5>
           <List>
             <ListItem href="https://github.com/peregrinejs">GitHub</ListItem>
             <ListItem href="https://discord.gg/qHpG99q9Mp">Discord</ListItem>
@@ -61,37 +61,10 @@ const Footer = (): JSX.Element => {
               Mastodon
             </ListItem>
           </List>
-        </Box>
-      </Grid>
+        </div>
+      </footer>
     </Content>
   )
 }
-
-const Grid = styled('footer', {
-  'padding': '$headerPadding',
-
-  '@md': {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
-  },
-})
-
-const Colophon = styled(Box, {
-  '& a': {
-    color: 'rgb($gray1)',
-  },
-})
-
-const Copyright = styled('h6', {
-  fontWeight: '$light',
-  margin: '0.5em 0',
-  lineHeight: 1.5,
-})
-
-const Heading = styled('h5', {
-  '@md': {
-    marginTop: 0,
-  },
-})
 
 export default Footer

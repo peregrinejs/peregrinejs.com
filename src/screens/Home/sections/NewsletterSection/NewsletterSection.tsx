@@ -4,12 +4,10 @@ import type { SubmitHandler } from 'react-hook-form'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 
-import Box from '@src/components/Box'
 import Input from '@src/components/Input'
 import ProgressButton from '@src/components/ProgressButton'
 import useTranslate from '@src/i18n/useTranslate'
-import _Section from '@src/screens/Home/components/Section'
-import { styled } from '@src/stitches.config'
+import Section from '@src/screens/Home/components/Section'
 
 interface FormData {
   email: string
@@ -35,26 +33,20 @@ const NewsletterSection = (): JSX.Element => {
   const handleSubmit = createSubmitHandler(onSubmit)
 
   return (
-    <Section>
-      <Box>
+    <Section className="grid grid-cols-1 sm:grid-cols-2 sm:gap-8">
+      <div>
         <h2>{t('Home.NewsletterSection.title')}</h2>
         <p>{t('Home.NewsletterSection.description')}</p>
-      </Box>
-      <Box
-        css={{
-          display: 'flex',
-          gap: '1em',
-          flexDirection: 'column',
-          justifyContent: 'center',
-        }}
-      >
-        <Form
+      </div>
+      <div className="flex flex-col justify-center gap-4">
+        <form
+          className="flex gap-4"
           onSubmit={(event) => {
             void handleSubmit(event)
           }}
         >
           <Input
-            css={{ flex: 1 }}
+            className="flex-1"
             placeholder={t('Home.NewsletterSection.emailPlaceholder')}
             type="email"
             {...register('email', {
@@ -65,8 +57,8 @@ const NewsletterSection = (): JSX.Element => {
           <ProgressButton inProgress={isSubmitting} type="submit">
             {t('Home.NewsletterSection.subscribe')}
           </ProgressButton>
-        </Form>
-        <Box>
+        </form>
+        <div>
           {isSubmitSuccessful ? (
             <span role="alert">{t('Home.NewsletterSection.success')}</span>
           ) : errors.email ? (
@@ -74,25 +66,10 @@ const NewsletterSection = (): JSX.Element => {
           ) : (
             <span>&nbsp;</span>
           )}
-        </Box>
-      </Box>
+        </div>
+      </div>
     </Section>
   )
 }
-
-const Form = styled('form', {
-  display: 'flex',
-  gap: '1em',
-})
-
-const Section = styled(_Section, {
-  'display': 'grid',
-  'gridTemplateColumns': 'minmax(0, 1fr)',
-
-  '@md': {
-    gap: '2rem',
-    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-  },
-})
 
 export default NewsletterSection

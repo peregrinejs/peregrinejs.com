@@ -10,7 +10,7 @@
     "lint": "pnpm run eslint && pnpm run prettier --check",
     "fmt": "pnpm run eslint --fix && pnpm run prettier --write",
     "test": "jest",
-    "prettier": "prettier \"src/**/*.{ts,tsx,md,mdx}\"",
+    "prettier": "prettier \"src/**/*.{css,ts,tsx,md,mdx}\"",
     "eslint": "eslint src"
   },
   "packageManager": "pnpm@10.34.10",
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@imhoff/react-hooks": "^0.6.1",
-    "@stitches/react": "^1.2.8",
+    "clsx": "^2.1.1",
     "jotai": "^3.1.1",
     "lodash": "^4.18.1",
     "next": "^16.5.3",
@@ -35,6 +35,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.5",
@@ -49,6 +50,7 @@
     "remark-textr": "^6.1.0",
     "remark-toc": "^9.0.0",
     "shiki": "^0.10.1",
+    "tailwindcss": "^4.3.5",
     "ts-jest": "^29.4.15",
     "typescript": "~6.0.3",
     "typographic-base": "^1.0.4"

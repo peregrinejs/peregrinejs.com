@@ -1,10 +1,6 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
-import Box from '@src/components/Box'
-import Text from '@src/components/Text'
-import { styled } from '@src/stitches.config'
-
 export interface CategoryProps {
   heading: string
   children?: React.ReactNode
@@ -12,19 +8,11 @@ export interface CategoryProps {
 
 const Category = ({ heading, children }: CategoryProps): JSX.Element => {
   return (
-    <Root>
-      <Heading>{heading}</Heading>
+    <div>
+      <span className="block px-5 pb-1 font-bold">{heading}</span>
       {children}
-    </Root>
+    </div>
   )
 }
-
-const Root = styled(Box, {})
-
-const Heading = styled(Text, {
-  display: 'block',
-  fontWeight: '$bold',
-  padding: '0 $headerPadding 0.25em',
-})
 
 export default Category

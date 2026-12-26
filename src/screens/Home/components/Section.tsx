@@ -1,12 +1,17 @@
-import { styled } from '@src/stitches.config'
+import type { JSX } from 'react'
+import type React from 'react'
 
-const Section = styled('section', {
-  'padding': '0 $headerPadding',
+import clsx from 'clsx'
 
-  '@lg': {
-    maxWidth: '90vw',
-    margin: '0 auto',
-  },
-})
+export interface SectionProps {
+  className?: string
+  children: React.ReactNode
+}
+
+const Section = ({ className, children }: SectionProps): JSX.Element => (
+  <section className={clsx('px-5 xl:mx-auto xl:max-w-[90vw]', className)}>
+    {children}
+  </section>
+)
 
 export default Section

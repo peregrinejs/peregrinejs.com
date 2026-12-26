@@ -1,12 +1,10 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const ColorPaletteIcon = forwardRef<SVGSVGElement, IconProps>(
   ({ ...props }, ref) => (
-    <SVG
+    <svg
       ref={ref}
       {...props}
       viewBox="0 0 512 512"
@@ -24,7 +22,7 @@ const ColorPaletteIcon = forwardRef<SVGSVGElement, IconProps>(
       <circle cx="224" cy="144" fill="currentColor" r="32" />
       <circle cx="256" cy="367" fill="currentColor" r="48" />
       <circle cx="328" cy="144" fill="currentColor" r="32" />
-    </SVG>
+    </svg>
   ),
 )
 

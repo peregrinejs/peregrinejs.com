@@ -1,74 +1,44 @@
-import type { CSS } from '@stitches/react'
 import type { JSX } from 'react'
 import type React from 'react'
 
-import _AndroidIcon from '@src/icons/AndroidIcon'
-import _AppleIcon from '@src/icons/AppleIcon'
-import { styled } from '@src/stitches.config'
+import clsx from 'clsx'
 
-import ButtonBase from './ButtonBase'
-
-const _PlatformButton = styled(ButtonBase, {
-  '$$size': '18px',
-
-  'cursor': 'pointer',
-  'width': 'calc($$size * 1.5)',
-  'height': 'calc($$size * 1.5)',
-  'display': 'flex',
-  'boxShadow': '0 0 0 1.5px #4b4b4b',
-  'borderRadius': '$$size',
-  'alignItems': 'center',
-  'justifyContent': 'center',
-  'backgroundColor': 'rgba($contentbg / 50%)',
-  'color': 'rgb($gray3)',
-
-  '&:hover, &:focus': {
-    backgroundColor: 'rgb($gray4)',
-  },
-
-  '&:focus-visible': {
-    outline: '2px solid rgb($accent2)',
-  },
-
-  'variants': {
-    active: {
-      true: {
-        color: 'rgb($gray1)',
-        backgroundColor: 'rgb($gray4)',
-      },
-    },
-  },
-})
+import AndroidIcon from '@src/icons/AndroidIcon'
+import AppleIcon from '@src/icons/AppleIcon'
 
 export interface PlatformButtonProps {
   active?: boolean
-  css?: CSS
   onClick?: (event: React.MouseEvent) => void
 }
 
+const BasePlatformButton = ({
+  active = false,
+  children,
+  onClick,
+}: React.PropsWithChildren<PlatformButtonProps>): JSX.Element => (
+  <button
+    className={clsx(
+      'flex size-7.5 cursor-pointer items-center justify-center rounded-full ring-[1.5px] ring-[#4b4b4b] hover:bg-gray4 focus:bg-gray4 focus-visible:outline-2 focus-visible:outline-accent2',
+      active ? 'bg-gray4 text-gray1' : 'bg-contentbg/50 text-gray3',
+    )}
+    type="button"
+    onClick={onClick}
+  >
+    {children}
+  </button>
+)
+
 const Apple = (props: PlatformButtonProps): JSX.Element => (
-  <_PlatformButton {...props}>
-    <AppleIcon />
-  </_PlatformButton>
+  <BasePlatformButton {...props}>
+    <AppleIcon className="size-5" />
+  </BasePlatformButton>
 )
 
 const Android = (props: PlatformButtonProps): JSX.Element => (
-  <_PlatformButton {...props}>
-    <AndroidIcon />
-  </_PlatformButton>
+  <BasePlatformButton {...props}>
+    <AndroidIcon className="size-5" />
+  </BasePlatformButton>
 )
-
-const AppleIcon = styled(_AppleIcon, {
-  width: '$$size',
-  height: '$$size',
-  verticalAlign: 'middle',
-})
-
-const AndroidIcon = styled(_AndroidIcon, {
-  width: '$$size',
-  height: '$$size',
-  verticalAlign: 'middle',
-})
 
 const PlatformButton = {
   Apple,

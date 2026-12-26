@@ -9,16 +9,15 @@ import { useEffect } from 'react'
 
 import type { MDXDirectory } from '@src/lib/mdx'
 
-import bpAtom from '@src/atoms/bpAtom'
+import bpAtom, { media } from '@src/atoms/bpAtom'
 import sidebarAtom from '@src/atoms/sidebarAtom'
 import { MDXDirectoryContext } from '@src/lib/mdx'
 import baseComponents from '@src/lib/mdx/components'
-import {
-  globalStyles,
-  media,
-  shikiCopySize,
-  shikiCopySpacing,
-} from '@src/stitches.config'
+import '@src/styles/globals.css'
+
+// Keep in sync with the copy button in src/styles/shiki.css.
+const shikiCopySpacing = 13
+const shikiCopySize = 18
 
 export interface AppPageProps {
   readonly mdx?: MDXDirectory
@@ -28,19 +27,17 @@ const MyApp = ({
   Component,
   pageProps,
 }: AppProps<AppPageProps>): JSX.Element => {
-  globalStyles()
-
   const [bp, setBp] = useAtom(bpAtom)
   const [, setSidebar] = useAtom(sidebarAtom)
-  const isMd = useMediaQuery(media.md)
-  const isLg = useMediaQuery(media.lg)
+  const isSm = useMediaQuery(media.sm)
+  const isXl = useMediaQuery(media.xl)
 
   useEffect(() => {
-    setBp(() => (isLg ? 'lg' : isMd ? 'md' : null))
-  }, [isMd, isLg, setBp])
+    setBp(() => (isXl ? 'xl' : isSm ? 'sm' : null))
+  }, [isSm, isXl, setBp])
 
   useEffect(() => {
-    if (bp === 'md') {
+    if (bp === 'sm') {
       setSidebar((sidebar) => ({ ...sidebar, open: true }))
     }
   }, [bp, setSidebar])
