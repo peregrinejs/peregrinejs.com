@@ -24,7 +24,9 @@ for more information.
 
 ## Install Peregrine
 
-The first step is to install the Peregrine {props.platform} library.
+The first step is to install the Peregrine {props.platform} library. The
+Peregrine web and native packages share one version number--always use the same
+version of both in your app.
 
 <T ios>
 
@@ -35,21 +37,25 @@ The first step is to install the Peregrine {props.platform} library.
 4. Paste the following URL into the search bar.
 
 ```
-https://github.com/peregrinejs/Peregrine-iOS
+https://github.com/peregrinejs/Peregrine
 ```
 
-5. Click "Add Package" and make sure the `Peregrine` library is added to your
+5. For "Dependency Rule", select "Exact Version" and enter `0.14.0`.
+6. Click "Add Package" and make sure the `Peregrine` library is added to your
    app target.
 
 <Callout type="info" title="Want to use CocoaPods?">
 
 Peregrine primarily uses [Swift Package
-Manager](https://www.swift.org/package-manager), but you can also install it by
-adding the `Peregrine` pod to your `Podfile`.
+Manager](https://www.swift.org/package-manager). New versions are not published
+to CocoaPods, but you can also install it from the Git repository by adding the
+`Peregrine` pod to your `Podfile`.
 
 ```swift-diff { file: 'Podfile' }
  target 'MyApp' do
-+  pod 'Peregrine', '~> 0.10'
++  pod 'Peregrine',
++    :git => 'https://github.com/peregrinejs/Peregrine.git',
++    :tag => '0.14.0'
  end
 ```
 
@@ -63,7 +69,7 @@ adding the `Peregrine` pod to your `Podfile`.
 
 ```groovy-diff { file: 'build.gradle' }
  dependencies {
-+    implementation 'com.peregrinejs:peregrine:0.0.4'
++    implementation 'com.peregrinejs:peregrine:0.14.0'
  }
 ```
 
@@ -390,11 +396,11 @@ that we can invoke from our web content.
    call the `ping` function and print the response to the screen. If the request
    is unsuccessful, we'll log the error message and code.
 
-```html-diff { file: 'index.html', lineNumbers: true, lineNumbersOffset: 7, contentBefore: true, contentAfter: true, contentHash: '7fa60e4003d6fdd4cf7f300bebbb19e16737ba10' }
+```html-diff { file: 'index.html', lineNumbers: true, lineNumbersOffset: 7, contentBefore: true, contentAfter: true, contentHash: 'fa3cb4e21c1235ed1f7384aca18c744c5180578b' }
        content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
      />
 +    <script type="module">
-+      import { ProxyClient } from 'https://unpkg.com/@peregrine/web'
++      import { ProxyClient } from 'https://unpkg.com/@peregrine/web@0.14.0'
 +      const client = new ProxyClient()
 +      client.connect(window)
 +      const btn = document.getElementById('pingButton')
