@@ -64,7 +64,7 @@ const ShikiCodeBlock = ({
           'group-hover/code:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent2',
           // Without hover, always show the button, cover the code behind it, and
           // enlarge its tap target.
-          '[@media(hover:none)]:bg-(--shiki-color-background) [@media(hover:none)]:opacity-100 [@media(hover:none)]:shadow-[0_0_0_5px_var(--shiki-color-background)]',
+          '[@media(hover:none)]:bg-(--shiki-background) [@media(hover:none)]:opacity-100 [@media(hover:none)]:shadow-[0_0_0_5px_var(--shiki-background)]',
           '[@media(hover:none)]:before:absolute [@media(hover:none)]:before:inset-[-13px]',
           copied ? 'cursor-default' : 'cursor-pointer opacity-0',
         )}
