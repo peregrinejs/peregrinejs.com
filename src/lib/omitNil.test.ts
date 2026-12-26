@@ -28,4 +28,11 @@ describe('omitNil', () => {
 
     expect(result).toEqual(expected)
   })
+
+  it('should keep other falsy values', () => {
+    const result = omitNil({ a: 0, b: '', c: false })
+    const expected = { a: 0, b: '', c: false }
+
+    expect(result).toEqual(expected)
+  })
 })

@@ -4,7 +4,6 @@ import type React from 'react'
 import clsx from 'clsx'
 import { useEffect, useRef, useState } from 'react'
 
-import useTranslate from '@src/i18n/useTranslate'
 import CheckmarkIcon from '@src/icons/CheckmarkIcon'
 import CopyIcon from '@src/icons/CopyIcon'
 
@@ -14,7 +13,6 @@ const ShikiCodeBlock = ({
   className,
   ...props
 }: CodeBlockProps): JSX.Element => {
-  const t = useTranslate()
   const ref = useRef<HTMLPreElement>(null)
   // Counts the copies since the last reset, so that copying again restarts the
   // timer.
@@ -54,7 +52,7 @@ const ShikiCodeBlock = ({
     <div className="group/code relative my-4">
       <pre {...props} ref={ref} className={clsx(className, 'my-0')} />
       <button
-        aria-label={t('CodeBlock.copy')}
+        aria-label="Copy code"
         className={clsx(
           'absolute top-[13px] right-[13px] size-[18px] text-[#aaa]',
           'group-hover/code:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent2',
@@ -70,7 +68,7 @@ const ShikiCodeBlock = ({
         {copied ? <CheckmarkIcon /> : <CopyIcon />}
       </button>
       <span className="sr-only" role="status">
-        {copied ? t('CodeBlock.copied') : null}
+        {copied ? 'Copied' : null}
       </span>
     </div>
   )
