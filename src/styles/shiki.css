@@ -21,7 +21,7 @@ pre {
 }
 
 pre.shiki {
-  @apply relative overflow-scroll leading-[normal];
+  @apply overflow-scroll leading-[normal];
 
   code {
     /* Between `text-xs` and `text-sm`, so that the home page samples fit. */
@@ -55,22 +55,6 @@ pre.shiki {
   &[data-file]::before {
     @apply mx-[1em] mt-[1em] block bg-[url(../file.svg)] bg-no-repeat pl-[1.7em] text-gray2 content-[attr(data-file)];
     font-size: var(--text-sm);
-  }
-
-  /*
-   * The copy button. Clicks are handled in src/pages/_app.tsx, which needs to
-   * know its size and position.
-   */
-  &::after {
-    @apply absolute top-[13px] right-[13px] block size-[18px] content-[''];
-  }
-
-  &:hover::after {
-    @apply cursor-pointer bg-[url(../copy.svg)];
-  }
-
-  &[data-copied]::after {
-    @apply cursor-default bg-[url(../checkmark.svg)];
   }
 
   code::before,
