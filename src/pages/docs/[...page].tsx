@@ -55,6 +55,14 @@ export const getStaticProps: GetStaticProps<
 
   const mdx = await serialize(contents, scope)
 
+  // MDX only fills in `{platform}` in the body of the page.
+  if (typeof mdx.frontmatter.description === 'string') {
+    mdx.frontmatter.description = mdx.frontmatter.description.replace(
+      /\{platform\}/g,
+      scope.platform,
+    )
+  }
+
   return {
     props: omitNil({
       platform,
