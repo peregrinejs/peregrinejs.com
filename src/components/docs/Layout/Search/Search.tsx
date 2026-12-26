@@ -1,0 +1,267 @@
+'use client'
+
+import type { JSX } from 'react'
+import type React from 'react'
+
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+
+import { MAIN_ID } from '@src/components/SkipLink'
+import CloseIcon from '@src/icons/CloseIcon'
+import SearchIcon from '@src/icons/SearchIcon'
+import { loadIndex } from '@src/lib/docs/searchDocs'
+import useRoute from '@src/lib/docs/useRoute'
+import { prettyPlatform } from '@src/Platform'
+
+import Result from './Result'
+import useSearch from './useSearch'
+
+const isTextField = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || target.matches('input, select, textarea'))
+
+/**
+ * A button that opens a dialog to search the docs of the current platform.
+ */
+const Search = (): JSX.Element => {
+  const pathname = usePathname()
+  const { platform } = useRoute()
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  // The result that was clicked, until its page is open.
+  const followedRef = useRef<URL>(null)
+  const [open, setOpen] = useState(false)
+  const [text, setText] = useState('')
+  const query = text.trim()
+  const { outcome, pending, retry } = useSearch(query, platform, open)
+  const docs = `the ${prettyPlatform(platform)} docs`
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const { altKey, ctrlKey, key, metaKey, shiftKey, target } = event
+
+      if (
+        !altKey &&
+        (metaKey || ctrlKey
+          ? key.toLowerCase() === 'k' && !shiftKey && metaKey !== ctrlKey
+          : key === '/' && !isTextField(target))
+      ) {
+        event.preventDefault()
+        setOpen(true)
+        // If the dialog is already open.
+        inputRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+
+    followedRef.current = null
+
+    if (!dialogRef.current?.open) {
+      dialogRef.current?.showModal()
+    }
+
+    inputRef.current?.select()
+    // Searching reports the error if this fails.
+    loadIndex(platform).catch(() => undefined)
+  }, [open, platform])
+
+  // Moves the focus to the result that was followed. The page has scrolled
+  // there by now.
+  useEffect(() => {
+    const url = followedRef.current
+
+    if (open || url?.pathname !== pathname) {
+      return
+    }
+
+    followedRef.current = null
+
+    const target = document.querySelector<HTMLElement>(
+      url.hash || `#${MAIN_ID}`,
+    )
+    const link = target?.closest('a') ?? target
+
+    link?.focus({ preventScroll: true })
+  }, [open, pathname])
+
+  const handleResultClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // These open the result elsewhere.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return
+    }
+
+    followedRef.current = new URL(event.currentTarget.href)
+    dialogRef.current?.close()
+  }
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent) => {
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('a')]
+    const index = links.indexOf(document.activeElement as HTMLElement)
+
+    if (event.nativeEvent.isComposing) {
+      return
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      links[index + 1]?.focus()
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      ;(links[index - 1] ?? inputRef.current)?.focus()
+    } else if (event.key === 'Enter' && event.target === inputRef.current) {
+      event.preventDefault()
+
+      // Not the results of an earlier query.
+      if (!pending) {
+        links[0]?.click()
+      }
+    }
+  }
+
+  const getStatus = (): string => {
+    if (!query) {
+      return `Search ${docs} for a topic, function or class.`
+    }
+
+    if (!outcome) {
+      return 'Searching…'
+    }
+
+    if (!outcome.pages) {
+      return process.env.NODE_ENV === 'development'
+        ? 'There is no search index. Run “pnpm build” once to create it.'
+        : 'Search could not be loaded. Check your connection and try again.'
+    }
+
+    const count = outcome.pages.length
+
+    return `${count || 'No'} ${count === 1 ? 'page' : 'pages'} for “${outcome.query}” in ${docs}`
+  }
+
+  return (
+    <>
+      <button
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K /"
+        aria-label="Search docs"
+        className="relative ml-auto flex size-8 cursor-pointer items-center gap-2 text-gray3 before:absolute before:-inset-1.5 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mt-4 sm:ml-0 sm:w-full sm:bg-gray5 sm:px-2.5 sm:text-sm sm:ring-1 sm:ring-border"
+        type="button"
+        onClick={() => {
+          setOpen(true)
+        }}
+      >
+        <SearchIcon className="size-7 max-sm:mx-auto sm:size-4" />
+        <span className="max-sm:hidden">Search docs</span>
+        <kbd className="ml-auto font-sans max-sm:hidden [@media(hover:none)]:hidden">
+          /
+        </kbd>
+      </button>
+      {/* The keyboard can also close it with Escape. */}
+      {}
+      <dialog
+        ref={dialogRef}
+        aria-label={`Search ${docs}`}
+        className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 select-text backdrop:bg-bg/80 open:flex sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[80vh] sm:max-w-2xl sm:border sm:border-border"
+        onClick={(event) => {
+          // The content covers the dialog, so this is outside of it.
+          if (event.target === event.currentTarget) {
+            event.currentTarget.close()
+          }
+        }}
+        onClose={() => {
+          setOpen(false)
+        }}
+        onKeyDown={handleDialogKeyDown}
+      >
+        {open ? (
+          <>
+            <div className="flex shrink-0 items-center border-b border-border">
+              <SearchIcon
+                aria-hidden
+                className="ml-4 size-5 shrink-0 text-gray3 sm:ml-5"
+              />
+              <input
+                ref={inputRef}
+                aria-label={`Search ${docs}`}
+                autoCapitalize="none"
+                autoComplete="off"
+                autoCorrect="off"
+                className="h-14 min-w-0 flex-1 px-3 text-base text-gray1 -outline-offset-4 outline-accent2 placeholder:text-gray3 focus-visible:outline-2"
+                enterKeyHint="search"
+                placeholder={`Search ${docs}`}
+                spellCheck={false}
+                type="text"
+                value={text}
+                onChange={(event) => {
+                  setText(event.target.value)
+                }}
+              />
+              <button
+                aria-label="Close search"
+                className="mx-1 flex size-11 shrink-0 cursor-pointer items-center justify-center text-gray3 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent2"
+                type="button"
+                onClick={() => {
+                  dialogRef.current?.close()
+                }}
+              >
+                <CloseIcon className="size-7" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3">
+              <p className="mx-4 my-3 text-sm sm:mx-5" role="status">
+                {getStatus()}
+              </p>
+              {outcome && !outcome.pages ? (
+                <button
+                  className="mx-4 min-h-11 cursor-pointer bg-gray4 px-4 font-bold text-gray1 focus-visible:outline-2 focus-visible:outline-accent2 sm:mx-5"
+                  type="button"
+                  onClick={() => {
+                    retry()
+                    inputRef.current?.focus()
+                  }}
+                >
+                  Try again
+                </button>
+              ) : null}
+              {outcome?.pages?.length ? (
+                <ul className="m-0 list-none p-0">
+                  {outcome.pages.map(({ headings, ...page }) => (
+                    <li key={page.url} className="my-0 mb-2">
+                      <Result {...page} onClick={handleResultClick} />
+                      {headings.length > 0 ? (
+                        <ul className="m-0 list-none p-0">
+                          {headings.map((heading) => (
+                            <li key={heading.url} className="my-0">
+                              <Result
+                                {...heading}
+                                heading
+                                onClick={handleResultClick}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </>
+        ) : null}
+      </dialog>
+    </>
+  )
+}
+
+export default Search

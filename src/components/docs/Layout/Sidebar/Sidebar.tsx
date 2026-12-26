@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 
+import Search from '@src/components/docs/Layout/Search'
 import Logo from '@src/components/Logo'
 import SiteLink from '@src/components/SiteLink'
 
@@ -15,6 +16,7 @@ const Sidebar = (): JSX.Element => {
             <Logo />
           </SiteLink>
         }
+        search={<Search />}
       >
         <Nav />
       </Menu>
