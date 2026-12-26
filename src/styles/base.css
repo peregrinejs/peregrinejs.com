@@ -54,14 +54,18 @@ a {
   @apply text-accent1 outline-offset-2 outline-accent2 hover:underline focus:underline focus-visible:outline-2;
 }
 
+:not(pre) > code {
+  @apply bg-gray4 px-[3px] py-px text-accent2/90;
+}
+
 /* Links within text need more than color to stand out from it. */
 :is(p, dd, td) a,
 main li a {
-  @apply underline;
-}
+  @apply font-bold;
 
-:not(pre) > code {
-  @apply bg-gray4 px-[3px] py-px text-accent2/90;
+  > code {
+    color: inherit;
+  }
 }
 
 p,
