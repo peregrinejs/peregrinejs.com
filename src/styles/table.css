@@ -1,0 +1,24 @@
+.content-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+
+  :is(td, th) {
+    background-color: var(--color-gray5);
+    padding: 0.25em 0.5em;
+  }
+
+  th {
+    background-color: var(--color-gray4);
+    color: var(--color-gray1);
+    font-weight: var(--font-weight-bold);
+  }
+
+  th:empty {
+    background-color: inherit;
+  }
+
+  tr:nth-child(even) :is(td, th) {
+    background-color: var(--color-gray4);
+  }
+}

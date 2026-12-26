@@ -1,11 +1,9 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const MenuIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
-  <SVG
+  <svg
     ref={ref}
     {...props}
     viewBox="0 0 512 512"
@@ -19,7 +17,7 @@ const MenuIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
       strokeMiterlimit="10"
       strokeWidth="32"
     />
-  </SVG>
+  </svg>
 ))
 
 MenuIcon.displayName = 'MenuIcon'

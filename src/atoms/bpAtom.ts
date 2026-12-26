@@ -1,9 +1,10 @@
 import { atom } from 'jotai'
 
-import type { media } from '@src/stitches.config'
-
-export const bpMd = 640
-export const bpLg = 1280
+// Keep in sync with the breakpoints in src/styles/theme.css.
+export const media = {
+  md: '(min-width: 640px)',
+  lg: '(min-width: 1280px)',
+}
 
 const bpAtom = atom<keyof typeof media | null>(null)
 

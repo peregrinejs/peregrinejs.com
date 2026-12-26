@@ -1,11 +1,9 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const AppleIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
-  <SVG
+  <svg
     ref={ref}
     {...props}
     viewBox="0 0 512 512"
@@ -19,7 +17,7 @@ const AppleIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
       d="M340.25 32c-24 1.63-52 16.91-68.4 36.86-14.88 18.08-27.12 44.9-22.32 70.91h1.92c25.56 0 51.72-15.39 67-35.11 14.72-18.77 25.88-45.37 21.8-72.66z"
       fill="currentColor"
     />
-  </SVG>
+  </svg>
 ))
 
 AppleIcon.displayName = 'AppleIcon'

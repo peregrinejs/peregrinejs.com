@@ -1,12 +1,10 @@
 import type { JSX } from 'react'
 
+import clsx from 'clsx'
 import Link from 'next/link'
 import React, { useState } from 'react'
 
 import LinkIcon from '@src/icons/LinkIcon'
-import { styled } from '@src/stitches.config'
-
-import _Text from './Text'
 
 export interface AnchorHeadingLinkProps extends React.HTMLAttributes<HTMLAnchorElement> {
   href: string
@@ -17,6 +15,7 @@ export interface AnchorHeadingLinkProps extends React.HTMLAttributes<HTMLAnchorE
 const AnchorHeadingLink = ({
   href,
   children,
+  className,
   icon = true,
   ...props
 }: AnchorHeadingLinkProps): JSX.Element => {
@@ -37,9 +36,12 @@ const AnchorHeadingLink = ({
       {},
       <>
         {icon ? (
-          <Icon
+          <LinkIcon
             aria-hidden
-            css={focused || hovered ? {} : { display: 'none' }}
+            className={clsx(
+              'mr-[0.1em] ml-[-0.85em] size-[0.75em] text-gray3',
+              focused || hovered ? 'inline' : 'hidden',
+            )}
           />
         ) : null}
         {heading}
@@ -48,8 +50,9 @@ const AnchorHeadingLink = ({
   })
 
   return (
-    <A
+    <Link
       {...props}
+      className={clsx('block', className)}
       href={href}
       onBlur={() => {
         setFocused(false)
@@ -64,31 +67,11 @@ const AnchorHeadingLink = ({
         setHovered(true)
       }}
     >
-      <Text>{headingElement}</Text>
-    </A>
+      <span className="block">{headingElement}</span>
+    </Link>
   )
 }
 
 AnchorHeadingLink.displayName = 'AnchorHeadingLink'
-
-const A = styled(Link, {
-  display: 'block',
-})
-
-const Text = styled(_Text, {
-  display: 'block',
-  marginLeft: '-$docsX',
-  paddingLeft: '$docsX',
-})
-
-const Icon = styled(LinkIcon, {
-  $$size: '0.75em',
-  $$padding: '0.1em',
-  marginLeft: 'calc(-$$size - $$padding)',
-  marginRight: '$$padding',
-  width: '$$size',
-  height: '$$size',
-  color: 'rgb($gray3)',
-})
 
 export default AnchorHeadingLink

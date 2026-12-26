@@ -1,11 +1,9 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const BookIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
-  <SVG
+  <svg
     ref={ref}
     {...props}
     viewBox="0 0 512 512"
@@ -19,7 +17,7 @@ const BookIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
       strokeLinejoin="round"
       strokeWidth="32"
     />
-  </SVG>
+  </svg>
 ))
 
 BookIcon.displayName = 'BookIcon'

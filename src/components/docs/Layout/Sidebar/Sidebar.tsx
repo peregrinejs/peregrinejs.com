@@ -4,11 +4,9 @@ import { useAtom } from 'jotai'
 import Link from 'next/link'
 
 import sidebarAtom from '@src/atoms/sidebarAtom'
-import Box from '@src/components/Box'
 import IconButton from '@src/components/IconButton'
 import Logo from '@src/components/Logo'
 import MenuIcon from '@src/icons/MenuIcon'
-import { styled } from '@src/stitches.config'
 
 import Nav from './Nav'
 
@@ -20,51 +18,20 @@ const Sidebar = (): JSX.Element => {
   }
 
   return (
-    <Root>
-      <Topbar>
+    <div className="shrink-0 border-b border-gray4 md:sticky md:top-0 md:h-full md:max-h-screen md:w-[256px] md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 lg:w-[332px]">
+      <div className="m-header flex content-center justify-between select-none">
         <Link href="/">
           <Logo />
         </Link>
-        <MenuButton icon={MenuIcon} onClick={toggleSidebar} />
-      </Topbar>
+        <IconButton
+          className="md:hidden"
+          icon={MenuIcon}
+          onClick={toggleSidebar}
+        />
+      </div>
       {sidebar.open ? <Nav /> : null}
-    </Root>
+    </div>
   )
 }
-
-const Root = styled(Box, {
-  'flexShrink': 0,
-  'borderStyle': 'solid',
-  'borderColor': 'rgb($gray4)',
-  'borderWidth': 0,
-  'borderBottomWidth': 1,
-
-  '@md': {
-    position: 'sticky',
-    top: 0,
-    height: '100%',
-    maxHeight: '100vh',
-    width: 256,
-    overflowX: 'hidden',
-    overflowY: 'auto',
-    borderWidth: 0,
-    borderRightWidth: 1,
-  },
-
-  '@lg': {
-    width: 332,
-  },
-})
-
-const Topbar = styled(Box, {
-  display: 'flex',
-  placeContent: 'center space-between',
-  margin: '$headerPadding',
-  userSelect: 'none',
-})
-
-const MenuButton = styled(IconButton, {
-  '@md': { display: 'none' },
-})
 
 export default Sidebar

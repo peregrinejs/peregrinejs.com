@@ -2,13 +2,11 @@ import type { JSX } from 'react'
 
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 
-import { getCssText, theme } from '@src/stitches.config'
+// Keep in sync with the font weights in src/styles/theme.css.
+const weights = [300, 700, 900]
 
 class MyDocument extends Document {
   render(): JSX.Element {
-    const weights = Object.values(theme.fontWeights).map(
-      (weight) => weight.value,
-    )
     const query = `ital,wght@${weights
       .map((weight) => `0,${weight}`)
       .join(';')};${weights.map((weight) => `1,${weight}`).join(';')}`
@@ -21,10 +19,6 @@ class MyDocument extends Document {
             rel="stylesheet"
           />
           <link href="/peregrine.svg" rel="icon" />
-          <style
-            dangerouslySetInnerHTML={{ __html: getCssText() }}
-            id="stitches"
-          />
         </Head>
         <body>
           <Main />

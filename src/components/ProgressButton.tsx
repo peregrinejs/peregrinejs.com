@@ -2,6 +2,7 @@ import type { JSX } from 'react'
 import type React from 'react'
 
 import { useSize, useStatefulTransition } from '@imhoff/react-hooks'
+import clsx from 'clsx'
 import { useRef } from 'react'
 
 import type { ButtonProps } from './Button'
@@ -16,7 +17,8 @@ export interface ProgressButtonProps extends ButtonProps {
 const ProgressButton = ({
   inProgress = false,
   children,
-  css,
+  className,
+  style,
   ...props
 }: ProgressButtonProps): JSX.Element => {
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -35,23 +37,22 @@ const ProgressButton = ({
       ref={buttonRef}
       {...props}
       aria-disabled={inProgress ? true : props['aria-disabled']}
-      css={{
-        ...css,
-        display: 'flex',
-        gap: '0.5em',
-        alignItems: 'center',
-        justifyContent: 'center',
+      className={clsx(
+        'flex items-center justify-center gap-[0.5em]',
+        className,
+      )}
+      style={{
+        ...style,
         width: showSpinner ? size?.width : undefined,
         height: showSpinner ? size?.height : undefined,
       }}
     >
       {showSpinner ? null : children}
       <ProgressSpinner
-        css={{
-          $$size: '1.5em',
-          display: showSpinner ? 'block' : 'none',
-          color: 'rgb($gray3)',
-        }}
+        className={clsx(
+          'size-[1.5em] text-gray3',
+          showSpinner ? 'block' : 'hidden',
+        )}
       />
     </Button>
   )

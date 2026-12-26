@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background-color: var(--color-gray3);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+
+  @variant md {
+    font-size: 16.8px;
+  }
+
+  @variant lg {
+    font-size: 20px;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-light);
+  color: var(--color-gray2);
+}
+
+body,
+#__next {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 1rem 0;
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-heading);
+  color: var(--color-gray1);
+}
+
+h1 {
+  font-size: var(--text-xlg);
+
+  @variant md {
+    font-size: var(--text-xxlg);
+  }
+
+  @variant lg {
+    font-size: var(--text-xxxlg);
+  }
+}
+
+h2 {
+  font-size: var(--text-lg);
+
+  @variant md {
+    font-size: var(--text-xlg);
+  }
+
+  @variant lg {
+    font-size: var(--text-xxlg);
+  }
+}
+
+h3 {
+  font-size: var(--text-md);
+
+  @variant md {
+    font-size: var(--text-lg);
+  }
+
+  @variant lg {
+    font-size: var(--text-xlg);
+  }
+}
+
+h4 {
+  font-size: var(--text-md);
+
+  @variant md {
+    font-size: var(--text-lg);
+  }
+}
+
+h5 {
+  font-size: var(--text-md);
+}
+
+h6 {
+  font-size: var(--text-sm);
+}
+
+a {
+  color: var(--color-accent1);
+  text-decoration: none;
+  outline-offset: 2px;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent2);
+  }
+}
+
+:not(pre) > code {
+  background-color: var(--color-gray4);
+  padding: 1px 3px;
+  color: --alpha(var(--color-accent2) / 90%);
+}
+
+code {
+  font-family: var(--font-monospace);
+}
+
+p {
+  line-height: var(--leading-text);
+}
+
+th p,
+td p,
+dd p,
+dt p {
+  margin: 0;
+}
+
+strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray1);
+}
+
+abbr {
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-gray3);
+}
+
+ul {
+  list-style-type: square;
+}
+
+ul,
+ol,
+dl {
+  line-height: var(--leading-text);
+  padding-left: 2rem;
+}
+
+li {
+  margin: 0.75em 0;
+
+  &::marker {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray1);
+  }
+}
+
+menu > li {
+  margin: 0;
+}
+
+dd {
+  margin-bottom: 0.5em;
+}

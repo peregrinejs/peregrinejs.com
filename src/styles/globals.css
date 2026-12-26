@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+
+/*
+ * Tailwind's preflight reset is deliberately left out. The site is designed on
+ * top of the browser's default styles, which the MDX content relies on.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import './theme.css';
+@import './base.css' layer(base);
+@import './shiki.css' layer(base);
+@import './table.css' layer(components);
+
+/* Apply hover styles on touch devices too, which Tailwind doesn't by default. */
+@custom-variant hover (&:hover);

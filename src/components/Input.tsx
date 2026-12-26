@@ -1,51 +1,27 @@
-import type { CSS } from '@stitches/react'
 import type { JSX } from 'react'
 import type React from 'react'
 
+import clsx from 'clsx'
 import { forwardRef } from 'react'
 
-import { styled } from '@src/stitches.config'
-
-import InputBase from './InputBase'
-
-export interface InputProps extends Omit<
-  React.HTMLProps<HTMLInputElement>,
-  'ref'
-> {
-  css?: CSS
-}
+export type InputProps = Omit<React.HTMLProps<HTMLInputElement>, 'ref'>
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ children, ...props }, ref): JSX.Element => (
-    <Root ref={ref} {...props}>
+  ({ children, className, ...props }, ref): JSX.Element => (
+    <input
+      ref={ref}
+      {...props}
+      className={clsx(
+        'm-0 h-control appearance-none border-none bg-gray4 px-3 py-0 text-sm leading-control text-gray1 outline-none',
+        'inset-ring-gray3 focus:inset-ring-[1.5px] lg:focus:inset-ring-[2px]',
+        'aria-invalid:inset-ring-[1.5px] aria-invalid:inset-ring-red/75 lg:aria-invalid:inset-ring-[2px]',
+        className,
+      )}
+    >
       {children}
-    </Root>
+    </input>
   ),
 )
-
-const Root = styled(InputBase, {
-  '$$boxShadowSize': '$sizes$controlBorder',
-  '$$boxShadowColor': 'rgb($colors$gray3)',
-
-  'backgroundColor': 'rgb($gray4)',
-  'color': 'rgb($gray1)',
-  'height': '$controlHeight',
-  'lineHeight': '$control',
-  'fontSize': '$sm',
-  'padding': '$controlPadding',
-
-  '&:focus, &[aria-invalid=true]': {
-    boxShadow: 'inset 0 0 0 $$boxShadowSize $$boxShadowColor',
-  },
-
-  '@lg': {
-    $$boxShadowSize: '$sizes$controlBorderLg',
-  },
-
-  '&[aria-invalid=true]': {
-    $$boxShadowColor: 'rgba($colors$red / 0.75)',
-  },
-})
 
 Input.displayName = 'Input'
 

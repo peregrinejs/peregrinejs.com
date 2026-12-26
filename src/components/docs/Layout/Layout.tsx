@@ -7,10 +7,8 @@ import card from '@public/card.png'
 
 import type Platform from '@src/Platform'
 
-import Box from '@src/components/Box'
 import useFrontmatterContext from '@src/lib/docs/useFrontmatterContext'
 import { prettyPlatform } from '@src/Platform'
-import { styled } from '@src/stitches.config'
 
 import Main from './Main'
 import Sidebar from './Sidebar'
@@ -52,42 +50,16 @@ const Layout = ({
           name="twitter:image"
         />
       </Head>
-      <Root>
-        <Box>
+      <div className="flex min-h-screen flex-col bg-contentbg md:flex-row">
+        <div>
           <Sidebar />
-        </Box>
-        <Container>
+        </div>
+        <div className="grid flex-1 grid-cols-[1fr] grid-rows-[auto] p-header md:px-content-md md:pt-0 md:pb-content-md lg:px-content-lg lg:pb-content-lg">
           <Main>{children}</Main>
-        </Container>
-      </Root>
+        </div>
+      </div>
     </>
   )
 }
-
-const Root = styled(Box, {
-  'display': 'flex',
-  'flexDirection': 'column',
-  'minHeight': '100vh',
-  'backgroundColor': 'rgb($contentbg)',
-
-  '@md': {
-    flexDirection: 'row',
-  },
-})
-
-const Container = styled(Box, {
-  'display': 'grid',
-  'gridTemplate': '"main" auto/1fr',
-  'flex': 1,
-  'padding': '$headerPadding',
-
-  '@md': {
-    padding: '$contentPaddingMd',
-  },
-
-  '@lg': {
-    padding: '$contentPaddingLg',
-  },
-})
 
 export default Layout

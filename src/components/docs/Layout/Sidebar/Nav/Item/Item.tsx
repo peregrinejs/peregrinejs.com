@@ -1,10 +1,11 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import clsx from 'clsx'
+
 import Link from '@src/components/Link'
 import useLink from '@src/lib/docs/useLink'
 import useRoute from '@src/lib/docs/useRoute'
-import { styled } from '@src/stitches.config'
 
 export interface ItemProps {
   href: string
@@ -17,44 +18,19 @@ const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
   const current = route?.path === href
 
   return (
-    <Root current={current}>
-      <Link aria-current={current} href={href}>
+    <li className="select-none">
+      <Link
+        aria-current={current}
+        className={clsx(
+          'block px-header leading-nav-item no-underline hover:text-accent1 focus:text-accent1 md:text-sm',
+          current ? 'bg-accent1/29 font-bold text-accent1' : 'text-gray2',
+        )}
+        href={href}
+      >
         {children}
       </Link>
-    </Root>
+    </li>
   )
 }
-
-const Root = styled('li', {
-  'userSelect': 'none',
-
-  '& a': {
-    'display': 'block',
-    'lineHeight': '$navItem',
-    'padding': '0 $headerPadding',
-    'textDecoration': 'none',
-    'color': 'rgb($gray2)',
-
-    '@md': {
-      fontSize: '$sm',
-    },
-
-    '&:hover, &:focus': {
-      color: 'rgb($accent1)',
-    },
-  },
-
-  'variants': {
-    current: {
-      true: {
-        '& a': {
-          color: 'rgb($accent1)',
-          backgroundColor: 'rgba($accent1 / 29%)',
-          fontWeight: '$bold',
-        },
-      },
-    },
-  },
-})
 
 export default Item

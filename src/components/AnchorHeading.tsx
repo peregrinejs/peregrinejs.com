@@ -1,8 +1,6 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
-import { styled } from '@src/stitches.config'
-
 import AnchorHeadingLink from './AnchorHeadingLink'
 
 export interface AnchorHeadingProps extends React.HTMLAttributes<
@@ -26,11 +24,12 @@ const AnchorHeading = ({
 
   return (
     <>
-      <Anchor
-        css={{
+      <a
+        className="invisible relative block"
+        id={id}
+        style={{
           top: typeof anchorOffset === 'number' ? -anchorOffset : undefined,
         }}
-        id={id}
       />
       <AnchorHeadingLink {...props} href={`#${id}`}>
         <Component>{children}</Component>
@@ -38,12 +37,6 @@ const AnchorHeading = ({
     </>
   )
 }
-
-const Anchor = styled('a', {
-  display: 'block',
-  position: 'relative',
-  visibility: 'hidden',
-})
 
 export const H1 = (
   props: Omit<AnchorHeadingProps, 'Component'>,

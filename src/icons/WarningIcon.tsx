@@ -1,12 +1,10 @@
 import React, { forwardRef } from 'react'
 
-import SVG from '@src/components/SVG'
-
 import type IconProps from './IconProps'
 
 const WarningIcon = forwardRef<SVGSVGElement, IconProps>(
   ({ ...props }, ref) => (
-    <SVG
+    <svg
       ref={ref}
       {...props}
       viewBox="0 0 512 512"
@@ -32,7 +30,7 @@ const WarningIcon = forwardRef<SVGSVGElement, IconProps>(
         d="M256 397.25a20 20 0 1120-20 20 20 0 01-20 20z"
         fill="currentColor"
       />
-    </SVG>
+    </svg>
   ),
 )
 

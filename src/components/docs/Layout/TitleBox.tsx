@@ -5,10 +5,8 @@ import React, { useEffect, useRef } from 'react'
 
 import bpAtom from '@src/atoms/bpAtom'
 import docsTitleBoxAtom from '@src/atoms/docsTitleBoxAtom'
-import Box from '@src/components/Box'
 import createSlug from '@src/lib/createSlug'
 import useFrontmatterContext from '@src/lib/docs/useFrontmatterContext'
-import { styled } from '@src/stitches.config'
 
 import PlatformSelect from './PlatformSelect'
 
@@ -35,32 +33,17 @@ const TitleBox = (): JSX.Element => {
   }, [bp, title, setState])
 
   return (
-    <Root ref={ref} id={slug}>
+    <div
+      ref={ref}
+      className="flex items-center justify-between md:sticky md:top-0 md:z-1 md:bg-contentbg/70 md:py-2 md:backdrop-blur-[2.5px] md:backdrop-saturate-250"
+      id={slug}
+    >
       <a href={href}>
-        <Title>{title}</Title>
+        <h1 className="leading-[1em]">{title}</h1>
       </a>
       <PlatformSelect />
-    </Root>
+    </div>
   )
 }
-
-const Root = styled(Box, {
-  'display': 'flex',
-  'alignItems': 'center',
-  'justifyContent': 'space-between',
-
-  '@md': {
-    position: 'sticky',
-    top: 0,
-    padding: '0.5rem 0',
-    backgroundColor: 'rgba($contentbg / 0.7)',
-    backdropFilter: 'blur(2.5px) saturate(250%)',
-    zIndex: 1,
-  },
-})
-
-const Title = styled('h1', {
-  lineHeight: '1em',
-})
 
 export default TitleBox

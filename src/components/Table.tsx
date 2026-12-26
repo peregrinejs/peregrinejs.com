@@ -1,66 +1,41 @@
 import type { JSX } from 'react'
+import type React from 'react'
 
-import { styled } from '@src/stitches.config'
+import clsx from 'clsx'
 
 export type TableProps = React.HTMLAttributes<HTMLTableElement>
 
-const Table = ({ ...props }: TableProps): JSX.Element => {
-  return <Root {...props} />
+// See src/styles/table.css.
+const Table = ({ className, ...props }: TableProps): JSX.Element => (
+  <table {...props} className={clsx('content-table', className)} />
+)
+
+export interface ThProps extends React.ThHTMLAttributes<HTMLTableCellElement> {
+  borderTop?: boolean
+  borderRight?: boolean
+  borderBottom?: boolean
+  borderLeft?: boolean
 }
 
-const Root = styled('table', {
-  'borderCollapse': 'collapse',
-  'borderSpacing': 1,
-  'width': '100%',
-  'margin': '1em 0',
-
-  '& :is(td, th)': {
-    backgroundColor: 'rgb($gray5)',
-    padding: '0.25em 0.5em',
-  },
-
-  '& th': {
-    backgroundColor: 'rgb($gray4)',
-    color: 'rgb($gray1)',
-    fontWeight: '$bold',
-  },
-
-  '& th:empty': {
-    backgroundColor: 'inherit',
-  },
-
-  '& tr:nth-child(even) :is(td, th)': {
-    backgroundColor: 'rgb($gray4)',
-  },
-})
-
-export const Th = styled('th', {
-  borderWidth: 0,
-  borderColor: 'rgb($bg)',
-  borderStyle: 'solid',
-
-  variants: {
-    borderTop: {
-      true: {
-        borderTopWidth: 2,
-      },
-    },
-    borderRight: {
-      true: {
-        borderRightWidth: 2,
-      },
-    },
-    borderBottom: {
-      true: {
-        borderBottomWidth: 2,
-      },
-    },
-    borderLeft: {
-      true: {
-        borderLeftWidth: 2,
-      },
-    },
-  },
-})
+export const Th = ({
+  borderTop = false,
+  borderRight = false,
+  borderBottom = false,
+  borderLeft = false,
+  className,
+  ...props
+}: ThProps): JSX.Element => (
+  <th
+    {...props}
+    className={clsx(
+      'border-0 border-solid border-bg',
+      borderTop && 'border-t-2',
+      borderRight && 'border-r-2',
+      borderBottom && 'border-b-2',
+      borderLeft && 'border-l-2',
+      className,
+    )}
+  />
+)
 
 export default Table

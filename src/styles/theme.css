@@ -1,0 +1,88 @@
+@theme {
+  /* Keep in sync with src/atoms/bpAtom.ts. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 640px;
+  --breakpoint-lg: 1280px;
+
+  --color-*: initial;
+  --color-bg: rgb(12 13 13);
+  --color-contentbg: rgb(20 21 22);
+  --color-gray1: rgb(255 255 255);
+  --color-gray2: rgb(186 185 182);
+  --color-gray3: rgb(116 112 106);
+  --color-gray4: rgb(42 41 40);
+  --color-gray5: rgb(29 28 27);
+  --color-accent1: rgb(89 142 255);
+  --color-accent2: rgb(205 220 255);
+  --color-money: rgb(163 255 169);
+  --color-info: rgb(86 189 255);
+  --color-warning: rgb(255 193 61);
+  --color-brandapple: rgb(255 255 255);
+  --color-brandandroid: rgb(120 194 87);
+  --color-red: rgb(255 0 0);
+  --color-green: rgb(0 255 0);
+  --color-blue: rgb(0 0 255);
+
+  --font-*: initial;
+  --font-text: Lato, Helvetica, Arial, sans-serif;
+  --font-monospace: Menlo, monospace;
+
+  --text-*: initial;
+  --text-xsm: 0.65rem;
+  --text-sm: 0.8rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xlg: 1.6rem;
+  --text-xxlg: 2.1rem;
+  --text-xxxlg: 3.2rem;
+
+  /* These are the weights loaded in src/pages/_document.tsx. */
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --leading-text: 1.5em;
+  --leading-heading: 1.5em;
+  --leading-nav-item: 1.75em;
+
+  --tracking-money: 2px;
+
+  /*
+   * The root font size grows with the viewport, and Tailwind's numeric spacing
+   * scale (in rem) with it. These don't.
+   */
+  --spacing-header: 20px;
+  --spacing-content: 20px;
+  --spacing-content-md: 30px;
+  --spacing-content-lg: 60px;
+
+  --spacing-control: 2.25rem;
+  --container-content-max: 1140px;
+
+  --animate-spinner: spinner-rotate 2s linear infinite;
+  --animate-spinner-dash: spinner-dash 1.5s ease-in-out infinite;
+
+  @keyframes spinner-rotate {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinner-dash {
+    0% {
+      stroke-dasharray: 1 300;
+      stroke-dashoffset: 0;
+    }
+
+    50% {
+      stroke-dasharray: 180 300;
+      stroke-dashoffset: -70;
+    }
+
+    100% {
+      stroke-dasharray: 180 300;
+      stroke-dashoffset: -248;
+    }
+  }
+}
