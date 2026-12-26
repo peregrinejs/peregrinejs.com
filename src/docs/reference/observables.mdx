@@ -47,7 +47,7 @@ the following example).
 
 ```kotlin-diff
  class Network {
-+    val visible = MutableSharedFlow<Event>()
++    val connection = MutableSharedFlow<Event>()
  }
 ```
 
@@ -123,8 +123,8 @@ by using
 
 ```swift-diff
  let configuration = WebFrame.Configuration(
-     baseURL: ...
-     functions: ...
+     baseURL: ...,
+     functions: ...,
      observables: [
 +        "networkConnection$": networkConnection.eraseToAnyPublisher()
      ]
@@ -137,10 +137,10 @@ by using
 
 ```kotlin-diff
  val configuration = WebFrame.Configuration(
-     baseUrl = ...
-     functions = ...
+     baseUrl = ...,
+     functions = ...,
      observables = mapOf(
-+        "networkConnection$": networkConnection.asSharedFlow()
++        "networkConnection$" to networkConnection.asSharedFlow()
      ),
  )
 ```

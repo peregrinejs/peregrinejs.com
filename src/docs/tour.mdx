@@ -554,12 +554,12 @@ in AndroidX and the Kotlin language itself.
 6. Add the `observables` option to the Web Frame configuration and pass in the
    `status` flow under the `'downloadStatus$'` key.
 
-```kotlin-diff { file: 'MainActivity.kt', lineNumbers: true, lineNumbersOffset: 3, contentBefore: true, contentAfter: true, contentHash: '0f112f9fc6bf9d68e146b27c3a2237d3415f20d3' }
+```kotlin-diff { file: 'MainActivity.kt', lineNumbers: true, lineNumbersOffset: 3, contentBefore: true, contentAfter: true, contentHash: '5f9f30a442412311ffa5867f2224ca4760d2a491' }
  import android.os.Bundle
  import androidx.appcompat.app.AppCompatActivity
 +import androidx.lifecycle.lifecycleScope
  import com.peregrinejs.*
- import com.peregrinejs.ext.uri
+ import com.peregrinejs.ext.*
 +import kotlinx.coroutines.delay
 +import kotlinx.coroutines.flow.MutableSharedFlow
 +import kotlinx.coroutines.launch
@@ -592,17 +592,16 @@ in AndroidX and the Kotlin language itself.
          setContentView(R.layout.activity_main)
          val configuration = WebFrame.Configuration(
              baseUrl = assets.uri("www"),
-             remoteInterface = RemoteInterface(
-                 functions = mapOf(
-                     "ping" to ::ping,
-+                    "startDownload" to { call ->
-+                        lifecycleScope.launch { startDownload(call) }
-+                    },
-+                ),
-+                observables = mapOf(
-+                    "downloadStatus$" to status,
-                 )
-             )
+             functions = mapOf(
+                 "ping" to ::ping,
++                "startDownload" to { call ->
++                    lifecycleScope.launch { startDownload(call) }
++                },
++            ),
++            observables = mapOf(
++                "downloadStatus$" to status,
+             ),
+         )
 ```
 
 </T>

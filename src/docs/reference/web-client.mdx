@@ -5,7 +5,9 @@ description:
   using {platform} functions and observables from the web.
 ---
 
-The Peregrine web client is a TypeScript library that
+The Peregrine web client is a TypeScript library that calls the functions and
+observes the observables of a [Web Frame](reference/web-frames) from its web
+content.
 
 ## TypeScript API
 
@@ -35,6 +37,8 @@ defines two functions and an observable in the `MyRemoteInterface` type, which
 is then passed into `ProxyClient` as it is constructed.
 
 ```typescript
+import { ProxyClient } from '@peregrine/web'
+
 export interface DeviceInfo {
   platform: string
   model: string
@@ -46,7 +50,7 @@ export type ConnectionType = 'cellular' | 'wifi' | 'none'
 export type MyRemoteInterface = {
   echo: (input: string) => Promise<string>
   getDeviceInfo: () => Promise<DeviceInfo>
-  networkConnection$: AsyncGenerator<ConnectionType>
+  networkConnection$: AsyncIterable<ConnectionType>
 }
 
 export const client = new ProxyClient<MyRemoteInterface>()
@@ -173,10 +177,10 @@ the promise will reject with a [`ClientError` exception](#clienterror).
 ### `RemoteObservable`
 
 ```typescript
-type RemoteObservable<T> = AsyncGenerator<T>
+type RemoteObservable<T> = AsyncIterable<T>
 ```
 
-Remote observables get converted into async generators, which can be iterated
+Remote observables get converted into async iterables, which can be iterated
 over by using
 [for-await...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of)
 loops, like in the following example.
@@ -190,7 +194,7 @@ for await (const connectionType of client.networkConnection$) {
 <Callout type="info">
 
 For a more declarative API in reactive apps, it is easy to convert async
-generators to [RxJS](https://rxjs.dev) observables. This can be an idiomatic
+iterables to [RxJS](https://rxjs.dev) observables. This can be an idiomatic
 choice for simulating a single pipeline of asynchronous events across platforms.
 
 ```typescript

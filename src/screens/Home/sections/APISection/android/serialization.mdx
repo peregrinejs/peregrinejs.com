@@ -9,9 +9,9 @@ data class LocationResponse(
     val lng: Double
 )
 
-func getLocation(call: Call) {
+fun getLocation(call: Call) {
     ⋯
-    let response = GeolocationResult(
+    val response = LocationResponse(
         location.latitude,
         location.longitude
     )
