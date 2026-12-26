@@ -1,4 +1,5 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import Link from '@src/components/Link'
 import _Text from '@src/components/Text'

@@ -1,12 +1,15 @@
 import type { CSS } from '@stitches/react'
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import { styled } from '@src/stitches.config'
 
 import SelectBase from './SelectBase'
 
-export interface SelectProps
-  extends Omit<React.HTMLProps<HTMLSelectElement>, 'ref'> {
+export interface SelectProps extends Omit<
+  React.HTMLProps<HTMLSelectElement>,
+  'ref'
+> {
   css?: CSS
 }
 

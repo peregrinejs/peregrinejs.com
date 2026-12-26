@@ -195,7 +195,7 @@ import { from } from 'rxjs'
 
 const connection$ = from(client.networkConnection$)
 
-connection$.subscribe(connectionType => {
+connection$.subscribe((connectionType) => {
   console.log(`Network connection changed: ${connectionType}`)
 })
 ```

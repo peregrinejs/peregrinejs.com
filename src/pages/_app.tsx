@@ -1,16 +1,16 @@
-import useEvent from '@imhoff/react-hooks/useEvent'
-import useMediaQuery from '@imhoff/react-hooks/useMediaQuery'
+import type { AppProps } from 'next/app'
+import type { JSX } from 'react'
+
+import { useEvent, useMediaQuery } from '@imhoff/react-hooks'
 import { MDXProvider } from '@mdx-js/react'
-import { createBrowserSupabaseClient } from '@supabase/auth-helpers-nextjs'
-import { SessionContextProvider } from '@supabase/auth-helpers-react'
 import { useAtom } from 'jotai'
 import inRange from 'lodash/fp/inRange'
-import type { AppProps } from 'next/app'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+
+import type { MDXDirectory } from '@src/lib/mdx'
 
 import bpAtom from '@src/atoms/bpAtom'
 import sidebarAtom from '@src/atoms/sidebarAtom'
-import type { MDXDirectory } from '@src/lib/mdx'
 import { MDXDirectoryContext } from '@src/lib/mdx'
 import baseComponents from '@src/lib/mdx/components'
 import {
@@ -30,20 +30,18 @@ const MyApp = ({
 }: AppProps<AppPageProps>): JSX.Element => {
   globalStyles()
 
-  const [supabase] = useState(() => createBrowserSupabaseClient())
   const [bp, setBp] = useAtom(bpAtom)
   const [, setSidebar] = useAtom(sidebarAtom)
   const isMd = useMediaQuery(media.md)
   const isLg = useMediaQuery(media.lg)
 
-  useEffect(
-    () => setBp(() => (isLg ? 'lg' : isMd ? 'md' : null)),
-    [isMd, isLg, setBp],
-  )
+  useEffect(() => {
+    setBp(() => (isLg ? 'lg' : isMd ? 'md' : null))
+  }, [isMd, isLg, setBp])
 
   useEffect(() => {
     if (bp === 'md') {
-      setSidebar(sidebar => ({ ...sidebar, open: true }))
+      setSidebar((sidebar) => ({ ...sidebar, open: true }))
     }
   }, [bp, setSidebar])
 
@@ -56,6 +54,8 @@ const MyApp = ({
         event.target instanceof HTMLPreElement &&
         event.target.classList.contains('shiki')
       ) {
+        // `innerText` keeps the rendered line breaks
+        // eslint-disable-next-line unicorn/prefer-dom-node-text-content
         const { dataset, innerText: text, offsetWidth: width } = event.target
         const { offsetX: x, offsetY: y } = event
         const positionX = width - shikiCopySpacing - shikiCopySize
@@ -82,9 +82,7 @@ const MyApp = ({
   return (
     <MDXDirectoryContext.Provider value={pageProps.mdx ?? {}}>
       <MDXProvider components={baseComponents}>
-        <SessionContextProvider supabaseClient={supabase}>
-          <Component {...pageProps} />
-        </SessionContextProvider>
+        <Component {...pageProps} />
       </MDXProvider>
     </MDXDirectoryContext.Provider>
   )

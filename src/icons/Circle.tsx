@@ -11,7 +11,7 @@ const Circle = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
     viewBox="0 0 2 2"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <circle fill="currentColor" cx="1" cy="1" r="1" />
+    <circle cx="1" cy="1" fill="currentColor" r="1" />
   </SVG>
 ))
 

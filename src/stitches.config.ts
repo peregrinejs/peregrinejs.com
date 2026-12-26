@@ -1,6 +1,6 @@
 import { createStitches } from '@stitches/react'
 
-import { bpMd, bpLg } from './atoms/bpAtom'
+import { bpLg, bpMd } from './atoms/bpAtom'
 
 export const fontBasis = 16
 export const shikiCopySpacing = 13

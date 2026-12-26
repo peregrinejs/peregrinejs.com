@@ -7,11 +7,11 @@
 /**
  * @type {(locale: string) => locale is Locale}
  */
-export const isLocale = locale => {
+export const isLocale = (locale) => {
   /**
    * @type {Locale}
    */
-  // @ts-ignore
+  // @ts-expect-error -- narrowing an arbitrary string for `includes`
   const localeType = locale
 
   return locales.includes(localeType)
@@ -24,7 +24,7 @@ export const isLocale = locale => {
 /**
  * @type {(locale: string) => locale is LanguageLocale}
  */
-export const isLanguageLocale = locale =>
+export const isLanguageLocale = (locale) =>
   isLocale(locale) && locale !== defaultLocale
 
 export const defaultLocale = 'default'

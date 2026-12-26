@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import { useAtom } from 'jotai'
 import Link from 'next/link'
 
@@ -13,8 +15,9 @@ import Nav from './Nav'
 const Sidebar = (): JSX.Element => {
   const [sidebar, setSidebar] = useAtom(sidebarAtom)
 
-  const toggleSidebar = () =>
-    setSidebar(sidebar => ({ ...sidebar, open: !sidebar.open }))
+  const toggleSidebar = () => {
+    setSidebar((prev) => ({ ...prev, open: !prev.open }))
+  }
 
   return (
     <Root>

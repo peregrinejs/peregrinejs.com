@@ -8,16 +8,16 @@ const MenuIcon = forwardRef<SVGSVGElement, IconProps>(({ ...props }, ref) => (
   <SVG
     ref={ref}
     {...props}
-    xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 512 512"
+    xmlns="http://www.w3.org/2000/svg"
   >
     <path
+      d="M80 160h352M80 256h352M80 352h352"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
       strokeMiterlimit="10"
       strokeWidth="32"
-      d="M80 160h352M80 256h352M80 352h352"
     />
   </SVG>
 ))

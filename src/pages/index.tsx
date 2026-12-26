@@ -1,9 +1,11 @@
 import type { GetStaticProps, NextPage } from 'next'
+
 import path from 'node:path'
+
+import type { AppPageProps } from '@src/pages/_app'
 
 import Layout from '@src/components/Layout'
 import { parseMDXDirectory } from '@src/lib/mdx/server'
-import type { AppPageProps } from '@src/pages/_app'
 import Home from '@src/screens/Home'
 
 const homeScreenDir = path.resolve(process.cwd(), 'src/screens/Home')

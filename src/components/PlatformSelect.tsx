@@ -1,6 +1,8 @@
 import type { CSS } from '@stitches/react'
+import type { JSX } from 'react'
 
 import type Platform from '@src/Platform'
+
 import Box from '@src/components/Box'
 import PlatformButton from '@src/components/PlatformButton'
 import { styled } from '@src/stitches.config'

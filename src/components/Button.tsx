@@ -1,12 +1,17 @@
 import type { CSS } from '@stitches/react'
-import React, { forwardRef } from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
+
+import { forwardRef } from 'react'
 
 import { styled } from '@src/stitches.config'
 
 import ButtonBase from './ButtonBase'
 
-export interface ButtonProps
-  extends Omit<React.HTMLProps<HTMLButtonElement>, 'ref' | 'type'> {
+export interface ButtonProps extends Omit<
+  React.HTMLProps<HTMLButtonElement>,
+  'ref' | 'type'
+> {
   type?: 'button' | 'submit' | 'reset'
   css?: CSS
 }

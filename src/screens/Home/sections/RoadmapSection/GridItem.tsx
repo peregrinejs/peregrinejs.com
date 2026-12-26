@@ -1,4 +1,5 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type React from 'react'
 
 import Box from '@src/components/Box'
 import _BookIcon from '@src/icons/BookIcon'
@@ -16,16 +17,21 @@ export interface GridItemProps {
 
 const getIcon = (icon: GridItemProps['icon']): JSX.Element => {
   switch (icon) {
-    case 'rocket':
+    case 'rocket': {
       return <RocketIcon />
-    case 'book':
+    }
+    case 'book': {
       return <BookIcon />
-    case 'flash':
+    }
+    case 'flash': {
       return <FlashIcon />
-    case 'radio':
+    }
+    case 'radio': {
       return <RadioIcon />
-    case 'color-palette':
+    }
+    case 'color-palette': {
       return <ColorPaletteIcon />
+    }
   }
 }
 

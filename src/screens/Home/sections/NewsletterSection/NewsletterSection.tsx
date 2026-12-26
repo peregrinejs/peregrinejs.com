@@ -1,6 +1,7 @@
-import { useSupabaseClient } from '@supabase/auth-helpers-react'
-import React from 'react'
+import type { JSX } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
+
+import React from 'react'
 import { useForm } from 'react-hook-form'
 
 import Box from '@src/components/Box'
@@ -16,30 +17,19 @@ interface FormData {
 
 const NewsletterSection = (): JSX.Element => {
   const t = useTranslate()
-  const supabase = useSupabaseClient()
   const {
     register,
     formState: { errors, isSubmitting, isSubmitSuccessful },
     setError,
-    reset,
     handleSubmit: createSubmitHandler,
   } = useForm<FormData>()
 
-  const onSubmit: SubmitHandler<FormData> = async ({ email }) => {
-    const { error } = await supabase
-      .from('newsletter_subscriptions')
-      .insert([{ email }])
-
-    if (error) {
-      setError('email', {
-        message:
-          error.code === '23505'
-            ? t('Home.NewsletterSection.errors.alreadySubscribed', email)
-            : t('Home.NewsletterSection.errors.unknown', error.code),
-      })
-    } else {
-      reset()
-    }
+  // TODO: This section is commented out in Home.tsx. Before restoring it, send
+  // the email to a newsletter backend here, then call `reset()` on success.
+  const onSubmit: SubmitHandler<FormData> = () => {
+    setError('email', {
+      message: t('Home.NewsletterSection.errors.unknown', 'not implemented'),
+    })
   }
 
   const handleSubmit = createSubmitHandler(onSubmit)
@@ -59,20 +49,20 @@ const NewsletterSection = (): JSX.Element => {
         }}
       >
         <Form
-          onSubmit={event => {
+          onSubmit={(event) => {
             void handleSubmit(event)
           }}
         >
           <Input
-            type="email"
-            placeholder={t('Home.NewsletterSection.emailPlaceholder')}
             css={{ flex: 1 }}
+            placeholder={t('Home.NewsletterSection.emailPlaceholder')}
+            type="email"
             {...register('email', {
               required: t('Home.NewsletterSection.errors.required.email'),
             })}
             aria-invalid={errors.email ? 'true' : 'false'}
           />
-          <ProgressButton type="submit" inProgress={isSubmitting}>
+          <ProgressButton inProgress={isSubmitting} type="submit">
             {t('Home.NewsletterSection.subscribe')}
           </ProgressButton>
         </Form>

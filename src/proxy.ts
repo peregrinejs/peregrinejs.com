@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server'
+
 import { NextResponse } from 'next/server'
 
 const PUBLIC_FILE = /\.(.*)$/
@@ -8,7 +9,7 @@ const PUBLIC_FILE = /\.(.*)$/
  *
  * @see https://nextjs.org/docs/advanced-features/i18n-routing#prefixing-the-default-locale
  */
-export function middleware(request: NextRequest): NextResponse | undefined {
+export function proxy(request: NextRequest): NextResponse | undefined {
   const shouldHandleLocale =
     !PUBLIC_FILE.test(request.nextUrl.pathname) &&
     !request.nextUrl.pathname.startsWith('/_next/') &&

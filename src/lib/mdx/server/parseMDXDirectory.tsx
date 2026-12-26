@@ -4,6 +4,7 @@ import path from 'node:path'
 import getFilesR from '@src/lib/getFilesR'
 
 import type { MDXDirectory } from '../MDXDirectoryContext'
+
 import serialize from '../serialize'
 
 export default async function parseMDXDirectory(

@@ -1,3 +1,5 @@
+import type { JSX } from 'react'
+
 import useTranslate from '@src/i18n/useTranslate'
 import { styled } from '@src/stitches.config'
 

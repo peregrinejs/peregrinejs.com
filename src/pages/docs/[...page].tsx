@@ -1,17 +1,20 @@
 import type { GetStaticPaths, GetStaticProps } from 'next'
+import type { JSX } from 'react'
+
 import { MDXRemote } from 'next-mdx-remote'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
+import type { SerializeResult } from '@src/lib/mdx/serialize'
 import type Platform from '@src/Platform'
-import { PLATFORMS, prettyPlatform } from '@src/Platform'
+
 import Layout from '@src/components/docs/Layout'
 import FrontmatterContext from '@src/lib/docs/FrontmatterContext'
 import getFilesR from '@src/lib/getFilesR'
 import docsComponents from '@src/lib/mdx/docs/components'
-import type { SerializeResult } from '@src/lib/mdx/serialize'
 import serialize from '@src/lib/mdx/serialize'
 import omitNil from '@src/lib/omitNil'
+import { PLATFORMS, prettyPlatform } from '@src/Platform'
 
 const pagesDir = path.resolve(process.cwd(), 'src/docs')
 
@@ -29,29 +32,29 @@ interface Scope {
   platformLanguage: string
 }
 
-export const getStaticPaths: GetStaticPaths<PathParams> = async context => {
+export const getStaticPaths: GetStaticPaths<PathParams> = async (context) => {
   const paths: Path[] = []
   const locales: (string | undefined)[] = context.locales ?? [undefined]
 
   // do not generate docs for the 'default' locale
   // https://nextjs.org/docs/advanced-features/i18n-routing#prefixing-the-default-locale
-  const filteredLocales = locales.filter(l => l !== 'default')
+  const filteredLocales = locales.filter((l) => l !== 'default')
 
   for await (const file of getFilesR(pagesDir)) {
     const page = file
-      .substring(pagesDir.length + 1, file.lastIndexOf('.'))
+      .slice(pagesDir.length + 1, file.lastIndexOf('.'))
       .split('/')
 
     for (const locale of filteredLocales) {
       for (const platform of PLATFORMS) {
-        const path: Path = {
+        const docsPath: Path = {
           params: {
             page: [platform, ...page],
           },
           locale,
         }
 
-        paths.push(omitNil(path))
+        paths.push(omitNil(docsPath))
       }
     }
   }

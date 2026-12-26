@@ -5,7 +5,7 @@ import { styled } from '@src/stitches.config'
 import Box from './Box'
 import LogoIcon from './LogoIcon'
 
-const Logo = forwardRef<HTMLAnchorElement, any>(({ ...props }, ref) => {
+const Logo = forwardRef<HTMLDivElement, any>(({ ...props }, ref) => {
   return (
     <Root ref={ref} {...props}>
       <LogoIcon />

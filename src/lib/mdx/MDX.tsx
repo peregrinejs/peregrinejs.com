@@ -1,4 +1,6 @@
 import type { MDXRemoteSerializeResult } from 'next-mdx-remote'
+import type { JSX } from 'react'
+
 import { MDXRemote } from 'next-mdx-remote'
 
 import components from './components'

@@ -1,4 +1,6 @@
 import type { CSS } from '@stitches/react'
+import type { JSX } from 'react'
+
 import { useRouter } from 'next/router'
 
 import Box from '@src/components/Box'
@@ -26,9 +28,9 @@ const PlatformSelect = ({ css }: PlatformSelectProps): JSX.Element => {
           '@lg': { $$size: '26px' },
         }}
         selectedPlatform={platform}
-        onPlatformSelect={platform => {
+        onPlatformSelect={(selected) => {
           void router.push(
-            platform === 'ios' ? iosHref : androidHref,
+            selected === 'ios' ? iosHref : androidHref,
             undefined,
             { scroll: false },
           )
