@@ -93,6 +93,10 @@ const es: DeepPartial<Strings> = {
       name: 'Vista rápida',
     },
   },
+  CodeBlock: {
+    copy: 'Copiar código',
+    copied: 'Copiado',
+  },
   Footer: {
     Overview: {
       title: 'Visión general',

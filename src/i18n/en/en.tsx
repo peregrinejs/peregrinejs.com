@@ -91,6 +91,10 @@ const en = {
       name: 'Quick Tour',
     },
   },
+  CodeBlock: {
+    copy: 'Copy code',
+    copied: 'Copied',
+  },
   Footer: {
     Overview: {
       title: 'Overview',
