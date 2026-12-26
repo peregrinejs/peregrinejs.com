@@ -20,10 +20,10 @@ const Item = ({ href: hrefProp, children }: ItemProps): JSX.Element => {
   return (
     <li className="select-none">
       <Link
-        aria-current={current}
+        aria-current={current ? 'page' : undefined}
         className={clsx(
           'block px-5 py-0.5 no-underline hover:text-accent1 focus:text-accent1 sm:text-sm',
-          current ? 'bg-accent1/30 font-bold text-accent1' : 'text-gray2',
+          current ? 'bg-accent1/18 font-bold text-accent1' : 'text-gray2',
         )}
         href={href}
       >

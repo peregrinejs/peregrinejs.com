@@ -50,7 +50,13 @@ const ShikiCodeBlock = ({
     // The wrapper takes over the margins, and keeps the button in place when
     // the code scrolls sideways.
     <div className="group/code relative my-4">
-      <pre {...props} ref={ref} className={clsx(className, 'my-0')} />
+      <pre
+        // Lets keyboard users scroll the code sideways.
+        tabIndex={0}
+        {...props}
+        ref={ref}
+        className={clsx(className, 'my-0')}
+      />
       <button
         aria-label="Copy code"
         className={clsx(
@@ -81,7 +87,7 @@ const CodeBlock = (props: CodeBlockProps): JSX.Element =>
   props.className?.split(' ').includes('shiki') ? (
     <ShikiCodeBlock {...props} />
   ) : (
-    <pre {...props} />
+    <pre tabIndex={0} {...props} />
   )
 
 export default CodeBlock

@@ -17,6 +17,8 @@ const Callout = ({
   type = 'info',
   children,
 }: CalloutProps): JSX.Element => {
+  const label =
+    type === 'info' ? 'Note:' : type === 'warning' ? 'Warning:' : null
   const isInfo = type === 'info'
 
   return (
@@ -29,6 +31,7 @@ const Callout = ({
       )}
     >
       <div
+        aria-hidden
         className={clsx(
           'my-3 flex size-8 items-center justify-center text-xl select-none xl:size-10 xl:text-2xl',
           isInfo ? 'text-info' : 'text-warning',
@@ -43,7 +46,17 @@ const Callout = ({
         ) : null}
       </div>
       <div className="min-w-0 flex-1">
-        {title ? <h4>{title}</h4> : null}
+        {label ? <span className="sr-only">{label}</span> : null}
+        {title ? (
+          <p
+            className={clsx(
+              'text-base leading-normal font-black sm:text-lg',
+              isInfo ? 'text-info' : 'text-warning',
+            )}
+          >
+            {title}
+          </p>
+        ) : null}
         {children}
       </div>
     </div>

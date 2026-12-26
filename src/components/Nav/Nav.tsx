@@ -4,7 +4,10 @@ import Item from './Item'
 
 const Nav = (): JSX.Element => {
   return (
-    <nav className="flex flex-col flex-wrap gap-3 select-none sm:flex-row sm:items-center sm:gap-6">
+    <nav
+      aria-label="Main"
+      className="flex flex-col flex-wrap gap-3 select-none sm:flex-row sm:items-center sm:gap-6"
+    >
       <Item href="/philosophy">Philosophy</Item>
       <Item href="/comparison">Comparison</Item>
       <Item href="/docs/ios/introduction">Docs</Item>

@@ -18,19 +18,25 @@ const Sidebar = (): JSX.Element => {
   }
 
   return (
-    <div className="shrink-0 border-b border-gray4 sm:sticky sm:top-0 sm:h-full sm:max-h-screen sm:w-64 sm:overflow-x-hidden sm:overflow-y-auto sm:border-r sm:border-b-0">
+    <header className="shrink-0 border-b border-gray4 sm:sticky sm:top-0 sm:h-full sm:max-h-screen sm:w-64 sm:overflow-x-hidden sm:overflow-y-auto sm:border-r sm:border-b-0">
       <div className="m-5 flex content-center justify-between select-none">
         <Link href="/">
           <Logo />
         </Link>
-        <IconButton className="sm:hidden" onClick={toggleSidebar}>
+        <IconButton
+          aria-controls="docs-nav"
+          aria-expanded={open}
+          aria-label="Docs menu"
+          className="sm:hidden"
+          onClick={toggleSidebar}
+        >
           <MenuIcon className="size-full" />
         </IconButton>
       </div>
       <div className={clsx(!open && 'max-sm:hidden')}>
         <Nav />
       </div>
-    </div>
+    </header>
   )
 }
 

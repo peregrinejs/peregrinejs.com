@@ -1,14 +1,14 @@
 :root {
   --shiki-color-background: var(--color-gray5);
   --shiki-color-text: var(--color-gray2);
-  --shiki-token-comment: rgb(125 141 123);
+  --shiki-token-comment: rgb(128 144 126);
   --shiki-token-constant: rgb(170 170 170);
-  --shiki-token-function: rgb(136 136 136);
+  --shiki-token-function: rgb(156 156 156);
   --shiki-token-parameter: var(--shiki-color-text);
-  --shiki-token-keyword: rgb(114 110 107);
+  --shiki-token-keyword: rgb(143 139 135);
   --shiki-token-link: var(--color-accent1);
   --shiki-token-punctuation: var(--shiki-token-function);
-  --shiki-token-string: rgb(124 92 93);
+  --shiki-token-string: rgb(165 131 131);
   --shiki-token-string-expression: var(--shiki-token-string);
 }
 

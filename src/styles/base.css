@@ -4,7 +4,8 @@ html {
 }
 
 body {
-  @apply bg-bg font-light text-gray2;
+  /* Long names in code would otherwise widen the page on small screens. */
+  @apply bg-bg font-light wrap-break-word text-gray2;
 }
 
 body,
@@ -13,7 +14,7 @@ body,
 }
 
 ::selection {
-  @apply bg-gray3;
+  @apply bg-border text-gray1;
 }
 
 h1,
@@ -53,6 +54,12 @@ a {
   @apply text-accent1 outline-offset-2 outline-accent2 hover:underline focus:underline focus-visible:outline-2;
 }
 
+/* Links within text need more than color to stand out from it. */
+:is(p, dd, td) a,
+main li a {
+  @apply underline;
+}
+
 :not(pre) > code {
   @apply bg-gray4 px-[3px] py-px text-accent2/90;
 }
@@ -63,6 +70,10 @@ ol,
 dl,
 pre {
   @apply my-4;
+}
+
+pre {
+  @apply overflow-x-auto -outline-offset-2 outline-accent2 focus-visible:outline-2;
 }
 
 :is(th, td, dd, dt) p,
