@@ -121,7 +121,7 @@ pass them as references to the Web Frame configuration.
 
 ```swift-diff
  let configuration = WebFrame.Configuration(
-     baseURL: ...
+     baseURL: ...,
      functions: [
 +        "echo": echo,
      ],
@@ -135,7 +135,7 @@ pass them as references to the Web Frame configuration.
 
 ```kotlin-diff
  val configuration = WebFrame.Configuration(
-     baseUrl: ...
+     baseUrl = ...,
      functions = mapOf(
 +        "echo" to ::echo,
      ),
@@ -292,7 +292,7 @@ struct SizeResponse: Encodable {
 Then, objects can be passed to `.respond()` directly:
 
 ```swift
-call.respond(with: SizeResponse(width: 100, height: 100))
+try call.respond(with: SizeResponse(width: 100, height: 100))
 ```
 
 This function will throw an error if encoding fails (highly unlikely).
@@ -323,7 +323,7 @@ data class SizeResponse(val width: Double, val height: Double)
 Then, objects can be passed to `.respond()` directly:
 
 ```kotlin
-call.respond(SizeResponse(100, 100))
+call.respond(SizeResponse(100.0, 100.0))
 ```
 
 <Callout type="info">
@@ -378,7 +378,7 @@ The raw data from the web layer.
 
 <T ios>
 
-##### `let text: String`
+##### `var text: String`
 
 </T>
 

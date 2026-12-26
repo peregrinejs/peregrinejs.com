@@ -62,7 +62,7 @@ and [Web Frame configuration](#webframeconfiguration).
 
 #### Properties
 
-##### `let view: WebFrameRepresentable`
+##### `lazy var view: WebFrameRepresentable`
 
 The
 [`UIViewRepresentable`](https://developer.apple.com/documentation/swiftui/uiviewrepresentable)
@@ -128,7 +128,7 @@ Web Frame configurations contain the following.
 
 Create a `WebFrame.Configuration`.
 
-##### <code>init(<br />&nbsp;&nbsp;&nbsp;&nbsp;baseURL: URL?,<br />&nbsp;&nbsp;&nbsp;&nbsp;functions: RemoteFunctions?,<br />&nbsp;&nbsp;&nbsp;&nbsp;observables: RemoteObservables?,<br />&nbsp;&nbsp;&nbsp;&nbsp;pathHandlers: [String: PathHandler]?<br />)</code>
+##### <code>init(<br />&nbsp;&nbsp;&nbsp;&nbsp;baseURL: URL = Bundle.main.url(forResource: {'"www"'}, withExtension: nil)!,<br />&nbsp;&nbsp;&nbsp;&nbsp;functions: RemoteFunctions? = nil,<br />&nbsp;&nbsp;&nbsp;&nbsp;observables: RemoteObservables? = nil,<br />&nbsp;&nbsp;&nbsp;&nbsp;pathHandlers: [String: PathHandler]? = nil,<br />&nbsp;&nbsp;&nbsp;&nbsp;webViewOptions: WebViewOptions = WebViewOptions()<br />)</code>
 
 </T>
 
@@ -138,7 +138,7 @@ Create a `WebFrame.Configuration`.
 
 Create a `WebFrame.Configuration`.
 
-##### <code>WebFrame.Configuration(<br />&nbsp;&nbsp;&nbsp;&nbsp;val baseUrl: Uri,<br />&nbsp;&nbsp;&nbsp;&nbsp;val functions: RemoteFunctions,<br />&nbsp;&nbsp;&nbsp;&nbsp;val observables: RemoteObservables,<br />&nbsp;&nbsp;&nbsp;&nbsp;val pathHandlers: Map\<String, WebViewAssetLoader.PathHandler\><br />)</code>
+##### <code>WebFrame.Configuration(<br />&nbsp;&nbsp;&nbsp;&nbsp;baseUrl: Uri,<br />&nbsp;&nbsp;&nbsp;&nbsp;functions: RemoteFunctions = emptyMap(),<br />&nbsp;&nbsp;&nbsp;&nbsp;observables: RemoteObservables = emptyMap(),<br />&nbsp;&nbsp;&nbsp;&nbsp;pathHandlers: Map\<String, WebViewAssetLoader.PathHandler\> = emptyMap()<br />)</code>
 
 </T>
 
@@ -157,7 +157,7 @@ like in the following example.
 <androidx.fragment.app.FragmentContainerView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/fragment_container_view_main"
+    android:id="@+id/fragment_container_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:name="com.peregrinejs.WebFrameFragment"

@@ -50,9 +50,9 @@ let documentsURL = try FileManager.default.url(
 let photosURL = documentsURL.appendingPathComponent("photos")
 
 let configuration = WebFrame.Configuration(
-    baseURL: ...
-    functions: ...
-    observables: ...
+    baseURL: ...,
+    functions: ...,
+    observables: ...,
     pathHandlers: [
         "/photos/": InternalStoragePathHandler(directory: photosURL)
     ]
@@ -68,9 +68,9 @@ val photosDir = context.filesDir.resolve("photos")
 photosDir.mkdirs()
 
 val configuration = WebFrame.Configuration(
-    baseUrl = ...
-    functions = ...
-    observables = ...
+    baseUrl = ...,
+    functions = ...,
+    observables = ...,
     pathHandlers = mapOf(
         "/photos/" to WebViewAssetLoader.InternalStoragePathHandler(
             context,

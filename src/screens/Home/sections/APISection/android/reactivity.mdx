@@ -17,7 +17,7 @@ class KeyboardPlugin(private val activity: Activity, val scope: CoroutineScope) 
             }
         }
 
-        activity.rootView.viewTreeObserver.addOnGlobalLayoutListener(listener)
+        activity.window.decorView.viewTreeObserver.addOnGlobalLayoutListener(listener)
     }
 }
 ```
