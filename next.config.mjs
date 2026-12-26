@@ -62,9 +62,16 @@ const nextConfig = withMDX({
         locale: false,
         permanent: true,
       },
+      // Separate from the rule below, which would redirect to `/en/` on Vercel.
       {
-        source: '/default/es/:path*',
-        destination: '/en/:path*',
+        source: '/default/es',
+        destination: '/en',
+        locale: false,
+        permanent: true,
+      },
+      {
+        source: '/default/es/:path+',
+        destination: '/en/:path+',
         locale: false,
         permanent: true,
       },
