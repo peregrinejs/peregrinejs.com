@@ -16,19 +16,19 @@ const Footer = (): JSX.Element => {
       <footer className="p-5 sm:grid sm:grid-cols-4">
         <div className="[&_a]:text-gray1">
           <Link href="/">
-            <LogoIcon className="size-8" />
+            <LogoIcon alt="Peregrine home" className="size-8" />
           </Link>
-          <h6 className="my-2 font-light">
+          <p className="my-2 text-sm leading-normal font-light text-gray1">
             Peregrine
             <br />
             &copy; <CurrentYear />{' '}
             <NextLink href="https://caracal.tech" target="_blank">
               Caracal LLC
             </NextLink>
-          </h6>
+          </p>
         </div>
         <div>
-          <h5 className="sm:mt-0">Overview</h5>
+          <h2 className="text-base sm:mt-0">Overview</h2>
           <List>
             <ListItem href="/philosophy">Philosophy</ListItem>
             <ListItem href="/comparison">Comparison</ListItem>
@@ -36,7 +36,7 @@ const Footer = (): JSX.Element => {
           </List>
         </div>
         <div>
-          <h5 className="sm:mt-0">Docs</h5>
+          <h2 className="text-base sm:mt-0">Docs</h2>
           <List>
             <ListItem href="/docs/ios/introduction">Introduction</ListItem>
             <ListItem href="/docs/ios/architecture">Architecture</ListItem>
@@ -44,7 +44,7 @@ const Footer = (): JSX.Element => {
           </List>
         </div>
         <div>
-          <h5 className="sm:mt-0">Community</h5>
+          <h2 className="text-base sm:mt-0">Community</h2>
           <List>
             <ListItem href="https://github.com/peregrinejs">GitHub</ListItem>
             <ListItem href="https://discord.gg/qHpG99q9Mp">Discord</ListItem>

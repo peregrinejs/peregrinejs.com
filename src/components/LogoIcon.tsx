@@ -3,14 +3,15 @@ import type { JSX } from 'react'
 import Image from 'next/image'
 
 export interface LogoIconProps {
+  alt: string
   className?: string
 }
 
-const LogoIcon = ({ className }: LogoIconProps): JSX.Element => {
+const LogoIcon = ({ alt, className }: LogoIconProps): JSX.Element => {
   return (
     <div className={className}>
       <Image
-        alt="Peregrine Logo"
+        alt={alt}
         className="size-full"
         height={32}
         src="/peregrine.svg"

@@ -3,9 +3,10 @@
   --color-contentbg: rgb(20 21 22);
   --color-gray1: rgb(255 255 255);
   --color-gray2: rgb(186 185 182);
-  --color-gray3: rgb(116 112 106);
+  --color-gray3: rgb(143 139 132);
   --color-gray4: rgb(42 41 40);
   --color-gray5: rgb(29 28 27);
+  --color-border: rgb(116 112 106);
   --color-accent1: rgb(89 142 255);
   --color-accent2: rgb(205 220 255);
   --color-info: rgb(86 189 255);

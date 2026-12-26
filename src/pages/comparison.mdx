@@ -76,48 +76,55 @@ platform.
 
 The following table is a breakdown of the languages each project is written in.
 
-<table>
-  <thead>
-    <tr>
-      <Th borderBottom />
-      <Th align="left" borderBottom>
-        iOS
-      </Th>
-      <Th align="left" borderBottom>
-        Android
-      </Th>
-      <Th align="left" borderBottom>
-        Web
-      </Th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <Th align="right" borderRight>
-        Cordova
-      </Th>
-      <td>Objective-C</td>
-      <td>Java</td>
-      <td>JavaScript</td>
-    </tr>
-    <tr>
-      <Th align="right" borderRight>
-        Capacitor
-      </Th>
-      <td>Swift and Objective-C</td>
-      <td>Java</td>
-      <td>TypeScript and JavaScript</td>
-    </tr>
-    <tr>
-      <Th align="right" borderRight>
-        Peregrine
-      </Th>
-      <td>Swift</td>
-      <td>Kotlin</td>
-      <td>TypeScript</td>
-    </tr>
-  </tbody>
-</table>
+<div
+  aria-label="Languages by project"
+  className="my-4 overflow-x-auto"
+  role="region"
+  tabIndex={0}
+>
+  <table className="my-0">
+    <thead>
+      <tr>
+        <td className="border-0 border-b-2 border-solid border-bg bg-inherit" />
+        <Th align="left" borderBottom scope="col">
+          iOS
+        </Th>
+        <Th align="left" borderBottom scope="col">
+          Android
+        </Th>
+        <Th align="left" borderBottom scope="col">
+          Web
+        </Th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <Th align="right" borderRight scope="row">
+          Cordova
+        </Th>
+        <td>Objective-C</td>
+        <td>Java</td>
+        <td>JavaScript</td>
+      </tr>
+      <tr>
+        <Th align="right" borderRight scope="row">
+          Capacitor
+        </Th>
+        <td>Swift and Objective-C</td>
+        <td>Java</td>
+        <td>TypeScript and JavaScript</td>
+      </tr>
+      <tr>
+        <Th align="right" borderRight scope="row">
+          Peregrine
+        </Th>
+        <td>Swift</td>
+        <td>Kotlin</td>
+        <td>TypeScript</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 Both Cordova and Capacitor support iOS plugins written in Objective-C and/or
 Swift and Android plugins written in Java and/or Kotlin. Peregrine only supports

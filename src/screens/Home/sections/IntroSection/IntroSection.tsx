@@ -6,9 +6,9 @@ const IntroSection = (): JSX.Element => {
   return (
     <Section className="flex items-end text-gray1 sm:h-screen sm:w-full">
       <div className="sm:mb-16 sm:w-5/6 xl:w-2/3">
-        <h2 className="mt-8 mb-0 text-5xl leading-none">
+        <h1 className="mt-8 mb-0 text-5xl leading-none">
           Build truly artisanal hybrid apps
-        </h2>
+        </h1>
         <p className="sm:text-lg">
           Peregrine was built for{' '}
           <strong>curious, detail-oriented developers</strong> to explore the{' '}

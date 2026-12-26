@@ -13,8 +13,10 @@ const Logo = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
         {...props}
         className={clsx('flex h-8 items-center gap-1.5 select-none', className)}
       >
-        <LogoIcon className="size-6" />
-        <h1 className="flex-1 text-2xl leading-none">Peregrine</h1>
+        <LogoIcon alt="" className="size-6" />
+        <span className="flex-1 text-2xl leading-none font-black text-gray1">
+          Peregrine
+        </span>
       </div>
     )
   },

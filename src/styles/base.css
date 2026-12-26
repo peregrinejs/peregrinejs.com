@@ -4,7 +4,8 @@ html {
 }
 
 body {
-  @apply bg-bg font-light text-gray2;
+  /* Long names in code would otherwise widen the page on small screens. */
+  @apply bg-bg font-light wrap-break-word text-gray2;
 }
 
 body,
@@ -13,7 +14,7 @@ body,
 }
 
 ::selection {
-  @apply bg-gray3;
+  @apply bg-border text-gray1;
 }
 
 h1,
@@ -57,12 +58,29 @@ a {
   @apply bg-gray4 px-[3px] py-px text-accent2/90;
 }
 
+/*
+ * Links within text need more than color to stand out from it. The faint
+ * underline keeps a contrast of 3:1 with the page background.
+ */
+:is(p, dd, td) a,
+main li a {
+  @apply underline decoration-current/65 decoration-1 underline-offset-4 hover:decoration-current focus:decoration-current;
+
+  > code {
+    color: inherit;
+  }
+}
+
 p,
 ul,
 ol,
 dl,
 pre {
   @apply my-4;
+}
+
+pre {
+  @apply overflow-x-auto -outline-offset-2 outline-accent2 focus-visible:outline-2;
 }
 
 :is(th, td, dd, dt) p,

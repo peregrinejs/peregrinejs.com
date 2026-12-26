@@ -4,6 +4,7 @@ import type React from 'react'
 import type Platform from '@src/Platform'
 
 import PageHead from '@src/components/PageHead'
+import SkipLink from '@src/components/SkipLink'
 import useFrontmatterContext from '@src/lib/docs/useFrontmatterContext'
 import { prettyPlatform } from '@src/Platform'
 
@@ -25,6 +26,7 @@ const Layout = ({ children, platform }: LayoutProps): JSX.Element => {
         siteName={`Peregrine for ${prettyPlatform(platform)}`}
         title={title}
       />
+      <SkipLink />
       <div className="flex min-h-screen flex-col bg-contentbg sm:flex-row">
         <div>
           <Sidebar />

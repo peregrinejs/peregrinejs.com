@@ -9,13 +9,14 @@ import background from '@public/background.jpg'
 import Footer from '@src/components/Footer'
 import Header from '@src/components/Header'
 import PageHead from '@src/components/PageHead'
+import SkipLink from '@src/components/SkipLink'
 
 // The hero image is a CSS variable because its URLs come from the image import.
 const heroStyle = {
   '--hero-image': [
     `linear-gradient(
       in srgb,
-      color-mix(in srgb, var(--color-contentbg) 25%, transparent) 0vh,
+      color-mix(in srgb, var(--color-contentbg) 52%, transparent) 33vh,
       color-mix(in srgb, var(--color-contentbg) 85%, transparent) 80vh,
       var(--color-contentbg) min(100vh, ${background.height}px)
     )`,
@@ -41,7 +42,8 @@ const Layout = ({ title, description, children }: LayoutProps): JSX.Element => {
   return (
     <>
       <PageHead description={description} title={title} />
-      <div className="grid min-h-screen grid-rows-[1fr_auto] *:w-full">
+      <SkipLink />
+      <div className="grid min-h-screen grid-cols-1 grid-rows-[1fr_auto] *:w-full">
         <div
           className={clsx(
             'bg-contentbg',

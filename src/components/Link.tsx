@@ -18,7 +18,11 @@ const Link = ({ children, href, ...props }: LinkProps): JSX.Element => {
     <NextLink {...props} href={href} target={isOutbound ? '_blank' : undefined}>
       {children}
       {isOutbound ? (
-        <OutboundIcon className="my-0.5 ml-0.5 inline size-3.5 align-text-bottom" />
+        <OutboundIcon
+          aria-label="(opens in a new tab)"
+          className="my-0.5 ml-0.5 inline size-3.5 align-text-bottom"
+          role="img"
+        />
       ) : null}
     </NextLink>
   )
