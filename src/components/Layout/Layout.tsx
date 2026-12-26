@@ -2,14 +2,13 @@ import type { JSX } from 'react'
 import type React from 'react'
 
 import clsx from 'clsx'
-import Head from 'next/head'
 import { useRouter } from 'next/router'
 
 import background from '@public/background.jpg'
-import card from '@public/card.png'
 
 import Footer from '@src/components/Footer'
 import Header from '@src/components/Header'
+import PageHead from '@src/components/PageHead'
 
 // The hero image is a CSS variable because its URLs come from the image import.
 const heroStyle = {
@@ -34,37 +33,14 @@ export interface LayoutProps {
   children: React.ReactNode
 }
 
-const Layout = ({
-  title: titleProp,
-  description,
-  children,
-}: LayoutProps): JSX.Element => {
+const Layout = ({ title, description, children }: LayoutProps): JSX.Element => {
   const { route } = useRouter()
 
-  const title = titleProp ? `${titleProp} | Peregrine` : 'Peregrine'
   const isHome = route === '/'
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        {description ? <meta content={description} name="description" /> : null}
-        <meta content="summary_large_image" name="twitter:card" />
-        <meta content="@Peregrine_JS" name="twitter:site" />
-        <meta
-          content={
-            titleProp ? title : 'Peregrine: build truly artisanal hybrid apps'
-          }
-          name="twitter:title"
-        />
-        {description ? (
-          <meta content={description} name="twitter:description" />
-        ) : null}
-        <meta
-          content={`https://peregrinejs.com${card.src}`}
-          name="twitter:image"
-        />
-      </Head>
+      <PageHead description={description} title={title} />
       <div className="grid min-h-screen grid-rows-[1fr_auto] *:w-full">
         <div
           className={clsx(
