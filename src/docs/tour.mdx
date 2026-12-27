@@ -40,7 +40,7 @@ version of both in your app.
 https://github.com/peregrinejs/Peregrine
 ```
 
-5. For "Dependency Rule", select "Exact Version" and enter `0.14.0`.
+5. For "Dependency Rule", select "Exact Version" and enter `0.14.1`.
 6. Click "Add Package" and make sure the `Peregrine` library is added to your
    app target.
 
@@ -55,7 +55,7 @@ to CocoaPods, but you can also install it from the Git repository by adding the
  target 'MyApp' do
 +  pod 'Peregrine',
 +    :git => 'https://github.com/peregrinejs/Peregrine.git',
-+    :tag => '0.14.0'
++    :tag => '0.14.1'
  end
 ```
 
@@ -69,7 +69,7 @@ to CocoaPods, but you can also install it from the Git repository by adding the
 
 ```groovy-diff { file: 'build.gradle' }
  dependencies {
-+    implementation 'com.peregrinejs:peregrine:0.14.0'
++    implementation 'com.peregrinejs:peregrine:0.14.1'
  }
 ```
 
@@ -396,11 +396,11 @@ that we can invoke from our web content.
    call the `ping` function and print the response to the screen. If the request
    is unsuccessful, we'll log the error message and code.
 
-```html-diff { file: 'index.html', lineNumbers: true, lineNumbersOffset: 7, contentBefore: true, contentAfter: true, contentHash: 'fa3cb4e21c1235ed1f7384aca18c744c5180578b' }
+```html-diff { file: 'index.html', lineNumbers: true, lineNumbersOffset: 7, contentBefore: true, contentAfter: true, contentHash: '4ba6650e20f1bfed15a70f8d7a5df8a007b8567d' }
        content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
      />
 +    <script type="module">
-+      import { ProxyClient } from 'https://unpkg.com/@peregrine/web@0.14.0'
++      import { ProxyClient } from 'https://unpkg.com/@peregrine/web@0.14.1'
 +      const client = new ProxyClient()
 +      client.connect(window)
 +      const btn = document.getElementById('pingButton')
