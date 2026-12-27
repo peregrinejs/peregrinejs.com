@@ -151,9 +151,8 @@ Create an `InternalStoragePathHandler` bound to a specific directory.
 A protocol for serving data from paths.
 
 Implementers must have a `handle` method which returns a
-[`PathHandlerResponse`](#pathhandlerresponse). It is called on a background
-queue. The `path` is relative to where the handler is registered, without a
-leading slash.
+[`PathHandlerResponse`](#pathhandlerresponse). The `path` is relative to where
+the handler is registered, without a leading slash.
 
 ```swift
 public protocol PathHandler {
