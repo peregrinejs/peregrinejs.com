@@ -1,9 +1,12 @@
-import imhoff from '@imhoff/eslint-config/next.js'
-import nextVitals from 'eslint-config-next/core-web-vitals'
+import next from '@imhoff/eslint-config/next'
+import recommended from '@imhoff/eslint-config/recommended'
+import tailwind from '@imhoff/eslint-config/tailwind'
+import { defineConfig } from 'eslint/config'
 
-const config = [
-  ...nextVitals,
-  ...imhoff,
+export default defineConfig([
+  recommended,
+  next,
+  tailwind,
   {
     languageOptions: {
       parserOptions: {
@@ -13,23 +16,45 @@ const config = [
     },
     settings: {
       tailwindcss: {
-        config: `${import.meta.dirname}/src/styles/globals.css`,
+        cssConfigPath: `${import.meta.dirname}/src/styles/globals.css`,
       },
     },
     rules: {
-      // Unnecessary with the automatic JSX runtime.
-      'react/react-in-jsx-scope': 'off',
       '@typescript-eslint/restrict-template-expressions': [
         'error',
         { allowNumber: true },
       ],
+      // The plugin takes the names of variables in `clsx(className)` for
+      // classes. No Tailwind class is in camel case.
+      'tailwindcss/no-custom-classname': [
+        'error',
+        { whitelist: ['^[a-z]+[A-Z][A-Za-z]*$'] },
+      ],
+      // It replaces pixels with rem, which is not the same size here, because
+      // `base.css` changes the root font size.
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
+      // Next.js sets the name of this export.
+      'unicorn/consistent-boolean-name': [
+        'error',
+        { ignore: ['^dynamicParams$'] },
+      ],
+      // `toSorted()` needs newer browsers than the ES2018 in tsconfig.json.
+      'unicorn/no-array-sort': 'off',
     },
+  },
+  {
+    // Next.js needs the named export `useMDXComponents`.
+    files: ['src/mdx-components.ts'],
+    rules: { 'import/prefer-default-export': 'off' },
+  },
+  {
+    // `next/image` does not optimize SVG files.
+    files: ['src/components/LogoIcon.tsx'],
+    rules: { '@next/next/no-img-element': 'off' },
   },
   {
     // Typed with JSDoc, which this rule doesn't understand.
     files: ['**/*.mjs'],
     rules: { '@typescript-eslint/explicit-module-boundary-types': 'off' },
   },
-]
-
-export default config
+])
