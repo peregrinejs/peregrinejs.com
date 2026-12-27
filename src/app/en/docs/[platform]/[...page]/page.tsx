@@ -41,8 +41,7 @@ export const generateMetadata = async ({
     title: frontmatter.title,
     siteName: `Peregrine for ${prettyPlatform(platform)}`,
     // MDX only fills in the platform in the body of the page.
-    description: frontmatter.description.replace(
-      /\{platform\}/g,
+    description: frontmatter.description.replace(/\{platform\}/g, () =>
       prettyPlatform(platform),
     ),
   })

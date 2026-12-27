@@ -34,10 +34,11 @@ const HeroPhoto = (): JSX.Element => {
 
     // `complete` is also true when there is no image to load, as on phones.
     if (image?.complete && image.naturalWidth > 0) {
+      // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
       hasLoaded = true
     }
 
-    if (!image || image.complete || hasLoaded) {
+    if (hasLoaded || !image || image.complete) {
       return
     }
 
@@ -46,7 +47,9 @@ const HeroPhoto = (): JSX.Element => {
     }
 
     image.dataset.state = 'hidden'
+    // eslint-disable-next-line unicorn/prefer-await, unicorn/prefer-then-catch -- `show` is only for a failed `decode()`
     image.decode().then(() => {
+      // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
       hasLoaded = true
 
       if (isFromCache(image.currentSrc)) {

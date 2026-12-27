@@ -1,3 +1,4 @@
+/* eslint-disable canonical/filename-match-exported */
 import type { MDXComponents } from 'mdx/types'
 import type { JSX } from 'react'
 import type React from 'react'
@@ -26,6 +27,7 @@ const getMDXComponents = (platform: Platform): MDXComponents => ({
   Callout,
   /** Shows its content on the pages of one platform only. */
   T: ({ children, ...props }: TemplateProps): JSX.Element => (
+    // eslint-disable-next-line unicorn/no-computed-property-existence-check
     <>{props[platform] ? children : null}</>
   ),
   Th,

@@ -48,10 +48,10 @@ const Search = (): JSX.Element => {
       const { altKey, ctrlKey, key, metaKey, shiftKey } = event
 
       if (
-        key.toLowerCase() === 'k' &&
-        metaKey !== ctrlKey &&
         !altKey &&
-        !shiftKey
+        !shiftKey &&
+        metaKey !== ctrlKey &&
+        key.toLowerCase() === 'k'
       ) {
         event.preventDefault()
         setOpen(true)
@@ -80,6 +80,7 @@ const Search = (): JSX.Element => {
 
     inputRef.current?.select()
     // Searching reports the error if this fails.
+    // eslint-disable-next-line unicorn/prefer-await
     loadIndex(platform).catch(() => undefined)
   }, [open, platform])
 
@@ -113,12 +114,12 @@ const Search = (): JSX.Element => {
   }
 
   const handleDialogKeyDown = (event: React.KeyboardEvent) => {
-    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('a')]
-    const index = links.indexOf(document.activeElement as HTMLElement)
-
     if (event.nativeEvent.isComposing) {
       return
     }
+
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('a')]
+    const index = links.indexOf(document.activeElement as HTMLElement)
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()

@@ -21,11 +21,14 @@ export default async function getSitemapPaths(): Promise<string[]> {
     }
   }
 
-  for (const page of await getDocsPages()) {
+  const docsPages = await getDocsPages()
+
+  for (const page of docsPages) {
     for (const platform of PLATFORMS) {
       paths.push(`/docs/${platform}/${page}`)
     }
   }
 
+  // eslint-disable-next-line unicorn/require-array-sort-compare
   return paths.sort()
 }
