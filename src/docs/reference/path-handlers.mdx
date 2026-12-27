@@ -84,6 +84,42 @@ val configuration = WebFrame.Configuration(
 
 <T ios>
 
+### Custom Path Handlers
+
+To serve anything else, implement the [`PathHandler` protocol](#pathhandler). In
+the following example, the response is created from the requested path.
+
+```swift
+struct GreetingPathHandler: PathHandler {
+    func handle(path: String) -> PathHandlerResponse {
+        let data = Data("Hello, \(path)!".utf8)
+
+        return PathHandlerResponse(
+            statusCode: 200,
+            responseHeaders: [
+                "Content-Type": "text/plain; charset=utf-8",
+                "Content-Length": "\(data.count)"
+            ],
+            data: data
+        )
+    }
+}
+```
+
+If this handler is registered at `/greetings/`, the web content can request it
+using the [Web Client](reference/web-client):
+
+```typescript
+const url = await client.url('/greetings/world')
+const response = await fetch(url)
+
+console.log(await response.text()) // Hello, world!
+```
+
+</T>
+
+<T ios>
+
 ## Swift API
 
 </T>
@@ -115,7 +151,8 @@ Create an `InternalStoragePathHandler` bound to a specific directory.
 A protocol for serving data from paths.
 
 Implementers must have a `handle` method which returns a
-[`PathHandlerResponse`](#pathhandlerresponse).
+[`PathHandlerResponse`](#pathhandlerresponse). The `path` is relative to where
+the handler is registered, without a leading slash.
 
 ```swift
 public protocol PathHandler {
@@ -131,11 +168,19 @@ Responses have an HTTP status code, HTTP headers, and data.
 
 ```swift
 public struct PathHandlerResponse {
-    let statusCode: Int
-    let responseHeaders: [String: String]
-    let data: Data
+    public let statusCode: Int
+    public let responseHeaders: [String: String]
+    public let data: Data
 }
 ```
+
+#### Initializers
+
+##### `init(statusCode: Int, responseHeaders: [String: String], data: Data)`
+
+Create a `PathHandlerResponse`. Peregrine does not add `Content-Type` or
+`Content-Length` headers, so include both in `responseHeaders`. The length is
+the size of `data` in bytes.
 
 </T>
 
