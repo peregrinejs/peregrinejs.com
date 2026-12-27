@@ -1,4 +1,5 @@
-import type { MDXComponents } from 'mdx/types' // eslint-disable-line canonical/filename-match-exported
+/* eslint-disable canonical/filename-match-exported */
+import type { MDXComponents } from 'mdx/types'
 import type { JSX } from 'react'
 import type React from 'react'
 
