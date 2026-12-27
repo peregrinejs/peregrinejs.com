@@ -21,4 +21,5 @@ const latoItalic = Lato({
 })
 
 /** Sets the variables that `theme.css` and `base.css` use. */
+// eslint-disable-next-line import/prefer-default-export
 export const fontVariables = `${lato.variable} ${latoItalic.variable}`

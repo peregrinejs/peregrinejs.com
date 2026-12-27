@@ -24,7 +24,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@imhoff/eslint-config": "^5.0.0",
+    "@imhoff/eslint-config": "^5.0.1",
     "@imhoff/prettier-config": "^2.2.1",
     "@imhoff/rehype-shiki": "^4.0.0",
     "@mdx-js/loader": "^3.1.1",

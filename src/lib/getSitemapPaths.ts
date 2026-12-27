@@ -29,5 +29,6 @@ export default async function getSitemapPaths(): Promise<string[]> {
     }
   }
 
+  // eslint-disable-next-line unicorn/require-array-sort-compare
   return paths.sort()
 }

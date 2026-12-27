@@ -26,37 +26,37 @@ export interface Search {
 export default function useSearch(
   query: string,
   platform: Platform,
-  isEnabled: boolean,
+  enabled: boolean,
 ): Search {
   const [latest, setOutcome] = useState<Outcome>()
   const outcome = query && latest?.platform === platform ? latest : undefined
-  const isPending = query !== '' && outcome?.query !== query
+  const pending = query !== '' && outcome?.query !== query
 
   useEffect(() => {
-    if (!isEnabled || !isPending) {
+    if (!enabled || !pending) {
       return
     }
 
-    let isCurrent = true
+    let current = true
     const timeout = window.setTimeout(() => {
       void searchDocs(query, platform)
         .catch(() => undefined)
         .then((pages) => {
-          if (isCurrent) {
+          if (current) {
             setOutcome({ query, platform, pages })
           }
         })
     }, 100)
 
     return () => {
-      isCurrent = false
+      current = false
       window.clearTimeout(timeout)
     }
-  }, [isEnabled, isPending, platform, query])
+  }, [enabled, pending, platform, query])
 
   return {
     outcome,
-    pending: isPending,
+    pending,
     retry: () => {
       setOutcome(undefined)
     },

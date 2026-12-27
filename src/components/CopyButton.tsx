@@ -16,7 +16,7 @@ const CopyButton = (): JSX.Element => {
   // Counts the copies since the last reset, so that copying again restarts the
   // timer.
   const [copies, setCopies] = useState(0)
-  const isCopied = copies > 0
+  const copied = copies > 0
 
   useEffect(() => {
     if (copies === 0) {
@@ -59,15 +59,15 @@ const CopyButton = (): JSX.Element => {
           // enlarge its tap target.
           '[@media(hover:none)]:bg-(--shiki-background) [@media(hover:none)]:opacity-100 [@media(hover:none)]:shadow-[0_0_0_5px_var(--shiki-background)]',
           '[@media(hover:none)]:before:absolute [@media(hover:none)]:before:inset-[-13px]',
-          isCopied ? 'cursor-default' : 'cursor-pointer opacity-0',
+          copied ? 'cursor-default' : 'cursor-pointer opacity-0',
         )}
         type="button"
         onClick={(event) => void copy(event)}
       >
-        {isCopied ? <CheckmarkIcon /> : <CopyIcon />}
+        {copied ? <CheckmarkIcon /> : <CopyIcon />}
       </button>
       <span className="sr-only" role="status">
-        {isCopied ? 'Copied' : null}
+        {copied ? 'Copied' : null}
       </span>
     </>
   )

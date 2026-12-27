@@ -82,6 +82,7 @@ export const loadIndex = async (platform: Platform): Promise<Index> => {
   try {
     return await index
   } catch (error) {
+    // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
     failures++
     indexes.delete(platform)
     throw error
@@ -146,6 +147,7 @@ export default async function searchDocs(
   platform: Platform,
 ): Promise<PageMatch[]> {
   const index = await loadIndex(platform)
+  // eslint-disable-next-line unicorn/prefer-await
   const pages = await search(index, query).catch(() => null)
 
   if (pages?.length) {

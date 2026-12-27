@@ -48,18 +48,16 @@ const Search = (): JSX.Element => {
       const { altKey, ctrlKey, key, metaKey, shiftKey } = event
 
       if (
-        altKey ||
-        shiftKey ||
-        metaKey === ctrlKey ||
-        key.toLowerCase() !== 'k'
+        !altKey &&
+        !shiftKey &&
+        metaKey !== ctrlKey &&
+        key.toLowerCase() === 'k'
       ) {
-        return
+        event.preventDefault()
+        setOpen(true)
+        // If the dialog is already open.
+        inputRef.current?.focus()
       }
-
-      event.preventDefault()
-      setOpen(true)
-      // If the dialog is already open.
-      inputRef.current?.focus()
     }
 
     document.addEventListener('keydown', handleKeyDown)
@@ -82,6 +80,7 @@ const Search = (): JSX.Element => {
 
     inputRef.current?.select()
     // Searching reports the error if this fails.
+    // eslint-disable-next-line unicorn/prefer-await
     loadIndex(platform).catch(() => undefined)
   }, [open, platform])
 
