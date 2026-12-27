@@ -38,6 +38,9 @@ export default defineConfig([
         'error',
         { ignore: ['^dynamicParams$'] },
       ],
+      // Remove with @imhoff/eslint-config 5.0.1
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      'unicorn/single-line-block-comment-style': 'off',
       // `toSorted()` needs newer browsers than the ES2018 in tsconfig.json.
       'unicorn/no-array-sort': 'off',
     },

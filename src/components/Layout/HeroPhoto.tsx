@@ -20,12 +20,12 @@ const isFromCache = (url: string): boolean => {
 }
 
 /**
-The photo of `HeroImage`, which fades in.
-
-The photo is visible unless the effect hides it, so it also shows without
-JavaScript. It does not fade if it loads before the effect runs or comes from
-the browser cache.
-*/
+ * The photo of `HeroImage`, which fades in.
+ *
+ * The photo is visible unless the effect hides it, so it also shows without
+ * JavaScript. It does not fade if it loads before the effect runs or comes from
+ * the browser cache.
+ */
 const HeroPhoto = (): JSX.Element => {
   const ref = useRef<HTMLImageElement>(null)
 

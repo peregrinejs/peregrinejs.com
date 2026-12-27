@@ -18,9 +18,7 @@ import useSearch from './useSearch'
 
 const subscribe = () => () => {}
 
-/**
-The shortcut as the visitor's keyboard names it, once that is known.
-*/
+/** The shortcut as the visitor's keyboard names it, once that is known. */
 const useShortcut = (): string | null =>
   useSyncExternalStore(
     subscribe,
@@ -29,8 +27,8 @@ const useShortcut = (): string | null =>
   )
 
 /**
-A button that opens a dialog to search the docs of the current platform.
-*/
+ * A button that opens a dialog to search the docs of the current platform.
+ */
 const Search = (): JSX.Element => {
   const pathname = usePathname()
   const { platform } = useRoute()

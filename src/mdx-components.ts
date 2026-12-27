@@ -16,6 +16,6 @@ const components: MDXComponents = {
 }
 
 /**
-Next.js uses these components in all MDX files.
-*/
+ * Next.js uses these components in all MDX files.
+ */
 export const useMDXComponents = (): MDXComponents => components

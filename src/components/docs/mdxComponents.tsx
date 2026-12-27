@@ -16,17 +16,15 @@ export type TemplateProps = Partial<Record<Platform, boolean>> & {
 }
 
 /**
-Returns the components that docs can use without importing them, in addition
-to those in `src/mdx-components.ts`.
-*/
+ * Returns the components that docs can use without importing them, in addition
+ * to those in `src/mdx-components.ts`.
+ */
 const getMDXComponents = (platform: Platform): MDXComponents => ({
   a: ({ href, ...props }: LinkProps): JSX.Element => (
     <Link {...props} href={getDocsHref(href, platform)} />
   ),
   Callout,
-  /**
-  Shows its content on the pages of one platform only.
-  */
+  /** Shows its content on the pages of one platform only. */
   T: ({ children, ...props }: TemplateProps): JSX.Element => (
     <>{props[platform] ? children : null}</>
   ),

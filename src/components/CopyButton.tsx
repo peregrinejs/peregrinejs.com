@@ -10,8 +10,8 @@ import CheckmarkIcon from '@src/icons/CheckmarkIcon'
 import CopyIcon from '@src/icons/CopyIcon'
 
 /**
-Copies the text of the element before it.
-*/
+ * Copies the text of the element before it.
+ */
 const CopyButton = (): JSX.Element => {
   // Counts the copies since the last reset, so that copying again restarts the
   // timer.

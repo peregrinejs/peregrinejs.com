@@ -6,9 +6,9 @@ import HeroPhoto from './HeroPhoto'
 import heroPlaceholder from './heroPlaceholder'
 
 /**
-The photo behind the top of the home page, from the `sm` breakpoint up. It
-fades in over a blurred placeholder.
-*/
+ * The photo behind the top of the home page, from the `sm` breakpoint up. It
+ * fades in over a blurred placeholder.
+ */
 const HeroImage = (): JSX.Element => {
   return (
     <div className="absolute inset-0 -z-10 hidden overflow-hidden sm:block">

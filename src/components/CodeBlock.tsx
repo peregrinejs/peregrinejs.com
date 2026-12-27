@@ -8,8 +8,8 @@ import CopyButton from './CopyButton'
 export type CodeBlockProps = React.ComponentPropsWithoutRef<'pre'>
 
 /**
-Renders a `pre`, with a copy button if it is highlighted by Shiki.
-*/
+ * Renders a `pre`, with a copy button if it is highlighted by Shiki.
+ */
 const CodeBlock = ({ className, ...props }: CodeBlockProps): JSX.Element => {
   // `tabIndex` lets keyboard users scroll the code sideways.
   if (!className?.split(' ').includes('shiki')) {

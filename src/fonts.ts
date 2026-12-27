@@ -20,7 +20,5 @@ const latoItalic = Lato({
   variable: '--font-lato-italic',
 })
 
-/**
-Sets the variables that `theme.css` and `base.css` use.
-*/
+/** Sets the variables that `theme.css` and `base.css` use. */
 export const fontVariables = `${lato.variable} ${latoItalic.variable}`

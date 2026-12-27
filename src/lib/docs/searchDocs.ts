@@ -1,8 +1,6 @@
 import type Platform from '@src/Platform'
 
-/**
-The parts of Pagefind's JavaScript API that this uses.
-*/
+/** The parts of Pagefind's JavaScript API that this uses. */
 interface Pagefind {
   options: (options: object) => Promise<void>
   destroy: () => Promise<void>
@@ -25,18 +23,14 @@ interface Index {
 export interface Match {
   title: string
   url: string
-  /**
-  HTML with the matching words in `mark` elements.
-  */
+  /** HTML with the matching words in `mark` elements. */
   excerpt: string
 }
 
 export interface PageMatch {
   title: string
   url: string
-  /**
-  From the text above the first heading, if that matches.
-  */
+  /** From the text above the first heading, if that matches. */
   excerpt?: string
   headings: Match[]
 }
@@ -46,9 +40,7 @@ const MAX_HEADINGS = 3
 const indexes = new Map<Platform, Promise<Index>>()
 let failures = 0
 
-/**
-Fetches a file that is different for each version of the index.
-*/
+/** Fetches a file that is different for each version of the index. */
 const fetchVersion = async (platform: Platform): Promise<string> => {
   const response = await fetch(`/pagefind/${platform}/pagefind-entry.json`, {
     cache: 'no-store',
@@ -80,8 +72,8 @@ const createIndex = async (platform: Platform): Promise<Index> => {
 }
 
 /**
-Downloads the index of a platform, unless that was done before.
-*/
+ * Downloads the index of a platform, unless that was done before.
+ */
 export const loadIndex = async (platform: Platform): Promise<Index> => {
   const index = indexes.get(platform) ?? createIndex(platform)
 
@@ -97,8 +89,8 @@ export const loadIndex = async (platform: Platform): Promise<Index> => {
 }
 
 /**
-Removes the title from the start of an excerpt, which is shown above it.
-*/
+ * Removes the title from the start of an excerpt, which is shown above it.
+ */
 export const trimTitle = (excerpt: string, title: string): string => {
   const words = excerpt.split(' ')
   const { length } = title.trim().split(/\s+/)
@@ -147,8 +139,8 @@ const search = async (
 }
 
 /**
-Finds the docs pages of a platform that match, the most relevant first.
-*/
+ * Finds the docs pages of a platform that match, the most relevant first.
+ */
 export default async function searchDocs(
   query: string,
   platform: Platform,

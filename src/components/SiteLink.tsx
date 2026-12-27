@@ -11,12 +11,12 @@ export interface SiteLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElem
 }
 
 /**
-A Next.js link that also scrolls when it leads to the current page.
-
-Next.js does not scroll up when the current page is opened again. It also
-ignores links to the hash that is already in the URL, and then opens the next
-page at the wrong position.
-*/
+ * A Next.js link that also scrolls when it leads to the current page.
+ *
+ * Next.js does not scroll up when the current page is opened again. It also
+ * ignores links to the hash that is already in the URL, and then opens the next
+ * page at the wrong position.
+ */
 const SiteLink = ({ href, prefetch, ...props }: SiteLinkProps): JSX.Element => (
   <Link
     {...props}
