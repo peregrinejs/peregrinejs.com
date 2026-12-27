@@ -5,22 +5,26 @@ import card from '@public/card.png'
 export const SITE_ORIGIN = 'https://peregrinejs.com'
 
 /**
- * Returns where a page is on the site, given its path below `/en`.
- */
+Returns where a page is on the site, given its path below `/en`.
+*/
 export const getPagePath = (path: string): string =>
   `/en${path === '/' ? '' : path}`
 
 /**
- * Returns the canonical URL of a page, given its path below `/en`.
- */
+Returns the canonical URL of a page, given its path below `/en`.
+*/
 export const getPageUrl = (path: string): string =>
   SITE_ORIGIN + getPagePath(path)
 
 export interface PageMetadataOptions {
-  /** The path of the page below `/en`. */
+  /**
+  The path of the page below `/en`.
+  */
   path: string
   title?: string
-  /** Follows the page title, or stands alone when there is none. */
+  /**
+  Follows the page title, or stands alone when there is none.
+  */
   siteName?: string
   description?: string
 }

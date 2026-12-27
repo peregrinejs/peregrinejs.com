@@ -10,7 +10,9 @@ import SiteLink from './SiteLink'
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode
   prefetch?: false
-  /** An external URL, a `#hash`, or the path of a page below `/en`. */
+  /**
+  An external URL, a `#hash`, or the path of a page below `/en`.
+  */
   href: string
 }
 

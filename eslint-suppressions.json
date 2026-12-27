@@ -1,0 +1,44 @@
+{
+  "src/components/Layout/HeroPhoto.tsx": {
+    "unicorn/no-top-level-assignment-in-function": {
+      "count": 2
+    },
+    "unicorn/prefer-await": {
+      "count": 1
+    },
+    "unicorn/prefer-then-catch": {
+      "count": 1
+    }
+  },
+  "src/components/docs/Layout/Search/Search.tsx": {
+    "unicorn/prefer-await": {
+      "count": 1
+    }
+  },
+  "src/components/docs/mdxComponents.tsx": {
+    "canonical/filename-match-exported": {
+      "count": 1
+    },
+    "unicorn/no-computed-property-existence-check": {
+      "count": 1
+    }
+  },
+  "src/fonts.ts": {
+    "import/prefer-default-export": {
+      "count": 1
+    }
+  },
+  "src/lib/docs/searchDocs.ts": {
+    "unicorn/no-top-level-assignment-in-function": {
+      "count": 1
+    },
+    "unicorn/prefer-await": {
+      "count": 1
+    }
+  },
+  "src/lib/getSitemapPaths.ts": {
+    "unicorn/require-array-sort-compare": {
+      "count": 1
+    }
+  }
+}

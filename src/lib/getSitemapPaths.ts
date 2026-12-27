@@ -7,8 +7,8 @@ import { PLATFORMS } from '@src/Platform'
 const pagesDir = path.resolve(process.cwd(), 'src/app/en')
 
 /**
- * Lists the path of every page on the site, below `/en`.
- */
+Lists the path of every page on the site, below `/en`.
+*/
 export default async function getSitemapPaths(): Promise<string[]> {
   const paths: string[] = []
 
@@ -21,7 +21,9 @@ export default async function getSitemapPaths(): Promise<string[]> {
     }
   }
 
-  for (const page of await getDocsPages()) {
+  const docsPages = await getDocsPages()
+
+  for (const page of docsPages) {
     for (const platform of PLATFORMS) {
       paths.push(`/docs/${platform}/${page}`)
     }

@@ -16,8 +16,8 @@ export interface MenuProps {
 }
 
 /**
- * Shows the logo, the search and the docs navigation, which phones can hide.
- */
+Shows the logo, the search and the docs navigation, which phones can hide.
+*/
 const Menu = ({ logo, search, children }: MenuProps): JSX.Element => {
   const [open, setOpen] = useState(true)
 

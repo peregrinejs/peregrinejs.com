@@ -18,7 +18,9 @@ import useSearch from './useSearch'
 
 const subscribe = () => () => {}
 
-/** The shortcut as the visitor's keyboard names it, once that is known. */
+/**
+The shortcut as the visitor's keyboard names it, once that is known.
+*/
 const useShortcut = (): string | null =>
   useSyncExternalStore(
     subscribe,
@@ -27,8 +29,8 @@ const useShortcut = (): string | null =>
   )
 
 /**
- * A button that opens a dialog to search the docs of the current platform.
- */
+A button that opens a dialog to search the docs of the current platform.
+*/
 const Search = (): JSX.Element => {
   const pathname = usePathname()
   const { platform } = useRoute()
@@ -48,16 +50,18 @@ const Search = (): JSX.Element => {
       const { altKey, ctrlKey, key, metaKey, shiftKey } = event
 
       if (
-        key.toLowerCase() === 'k' &&
-        metaKey !== ctrlKey &&
-        !altKey &&
-        !shiftKey
+        altKey ||
+        shiftKey ||
+        metaKey === ctrlKey ||
+        key.toLowerCase() !== 'k'
       ) {
-        event.preventDefault()
-        setOpen(true)
-        // If the dialog is already open.
-        inputRef.current?.focus()
+        return
       }
+
+      event.preventDefault()
+      setOpen(true)
+      // If the dialog is already open.
+      inputRef.current?.focus()
     }
 
     document.addEventListener('keydown', handleKeyDown)
@@ -113,12 +117,12 @@ const Search = (): JSX.Element => {
   }
 
   const handleDialogKeyDown = (event: React.KeyboardEvent) => {
-    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('a')]
-    const index = links.indexOf(document.activeElement as HTMLElement)
-
     if (event.nativeEvent.isComposing) {
       return
     }
+
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('a')]
+    const index = links.indexOf(document.activeElement as HTMLElement)
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()

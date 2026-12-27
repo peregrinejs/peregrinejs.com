@@ -10,13 +10,13 @@ import CheckmarkIcon from '@src/icons/CheckmarkIcon'
 import CopyIcon from '@src/icons/CopyIcon'
 
 /**
- * Copies the text of the element before it.
- */
+Copies the text of the element before it.
+*/
 const CopyButton = (): JSX.Element => {
   // Counts the copies since the last reset, so that copying again restarts the
   // timer.
   const [copies, setCopies] = useState(0)
-  const copied = copies > 0
+  const isCopied = copies > 0
 
   useEffect(() => {
     if (copies === 0) {
@@ -59,15 +59,15 @@ const CopyButton = (): JSX.Element => {
           // enlarge its tap target.
           '[@media(hover:none)]:bg-(--shiki-background) [@media(hover:none)]:opacity-100 [@media(hover:none)]:shadow-[0_0_0_5px_var(--shiki-background)]',
           '[@media(hover:none)]:before:absolute [@media(hover:none)]:before:inset-[-13px]',
-          copied ? 'cursor-default' : 'cursor-pointer opacity-0',
+          isCopied ? 'cursor-default' : 'cursor-pointer opacity-0',
         )}
         type="button"
         onClick={(event) => void copy(event)}
       >
-        {copied ? <CheckmarkIcon /> : <CopyIcon />}
+        {isCopied ? <CheckmarkIcon /> : <CopyIcon />}
       </button>
       <span className="sr-only" role="status">
-        {copied ? 'Copied' : null}
+        {isCopied ? 'Copied' : null}
       </span>
     </>
   )

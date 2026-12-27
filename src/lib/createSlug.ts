@@ -1,6 +1,6 @@
 /**
- * Creates a URL-friendly slug, e.g. `Path Handlers` becomes `path-handlers`.
- */
+Creates a URL-friendly slug, e.g. `Path Handlers` becomes `path-handlers`.
+*/
 export default function createSlug(title: string): string {
   return title
     .toLowerCase()

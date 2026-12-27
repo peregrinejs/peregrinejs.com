@@ -16,8 +16,8 @@ export interface SamplesProps {
 }
 
 /**
- * Shows the samples of one platform, with buttons to switch to the other.
- */
+Shows the samples of one platform, with buttons to switch to the other.
+*/
 const Samples = ({ samples }: SamplesProps): JSX.Element => {
   const [platform, setPlatform] = useState<Platform>('ios')
 

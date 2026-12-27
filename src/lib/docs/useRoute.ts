@@ -8,8 +8,8 @@ export interface Route {
 }
 
 /**
- * Returns the platform and page of the current docs page.
- */
+Returns the platform and page of the current docs page.
+*/
 export default function useRoute(): Route {
   const { page, platform } = useParams<{ page: string[]; platform: Platform }>()
 

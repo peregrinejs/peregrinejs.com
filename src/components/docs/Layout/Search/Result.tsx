@@ -10,7 +10,9 @@ export interface ResultProps {
   title: string
   url: string
   excerpt?: string
-  /** Whether this is a heading within a page. */
+  /**
+  Whether this is a heading within a page.
+  */
   heading?: boolean
   onClick: React.MouseEventHandler<HTMLAnchorElement>
 }

@@ -17,8 +17,8 @@ const highlighter = await createHighlighterCore({
 })
 
 /**
- * `rehype-shiki` with the highlighter of this site.
- */
+`rehype-shiki` with the highlighter of this site.
+*/
 export default function rehypeHighlight() {
   return rehypeShiki({ highlighter })
 }

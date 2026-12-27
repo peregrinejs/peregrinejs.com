@@ -8,55 +8,61 @@ import searchDocs from '@src/lib/docs/searchDocs'
 interface Outcome {
   query: string
   platform: Platform
-  /** Missing if the search failed. */
+  /**
+  Missing if the search failed.
+  */
   pages?: PageMatch[]
 }
 
 export interface Search {
-  /** The latest outcome, which can be of an earlier query. */
+  /**
+  The latest outcome, which can be of an earlier query.
+  */
   outcome?: Outcome
-  /** Whether the outcome is still to be updated. */
+  /**
+  Whether the outcome is still to be updated.
+  */
   pending: boolean
   retry: () => void
 }
 
 /**
- * Searches the docs of a platform while the query changes.
- */
+Searches the docs of a platform while the query changes.
+*/
 export default function useSearch(
   query: string,
   platform: Platform,
-  enabled: boolean,
+  isEnabled: boolean,
 ): Search {
   const [latest, setOutcome] = useState<Outcome>()
   const outcome = query && latest?.platform === platform ? latest : undefined
-  const pending = query !== '' && outcome?.query !== query
+  const isPending = query !== '' && outcome?.query !== query
 
   useEffect(() => {
-    if (!enabled || !pending) {
+    if (!isEnabled || !isPending) {
       return
     }
 
-    let current = true
+    let isCurrent = true
     const timeout = window.setTimeout(() => {
       void searchDocs(query, platform)
         .catch(() => undefined)
         .then((pages) => {
-          if (current) {
+          if (isCurrent) {
             setOutcome({ query, platform, pages })
           }
         })
     }, 100)
 
     return () => {
-      current = false
+      isCurrent = false
       window.clearTimeout(timeout)
     }
-  }, [enabled, pending, platform, query])
+  }, [isEnabled, isPending, platform, query])
 
   return {
     outcome,
-    pending,
+    pending: isPending,
     retry: () => {
       setOutcome(undefined)
     },

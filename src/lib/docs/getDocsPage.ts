@@ -9,8 +9,8 @@ export interface DocsPage {
 }
 
 /**
- * Loads a docs page, given its path below `src/docs`.
- */
+Loads a docs page, given its path below `src/docs`.
+*/
 export default async function getDocsPage(page: string): Promise<DocsPage> {
   return (await import(`@src/docs/${page}.mdx`)) as DocsPage
 }
