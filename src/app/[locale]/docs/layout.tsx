@@ -3,8 +3,8 @@ import type React from 'react'
 
 import Main from '@src/components/docs/Layout/Main'
 import Sidebar from '@src/components/docs/Layout/Sidebar'
-import getDocsPage from '@src/lib/docs/getDocsPage'
-import getDocsPages from '@src/lib/docs/getDocsPages'
+import { listContent, loadContent } from '@src/lib/content'
+import getLocale from '@src/lib/getLocale'
 
 export interface DocsLayoutProps {
   children: React.ReactNode
@@ -13,13 +13,16 @@ export interface DocsLayoutProps {
 const DocsLayout = async ({
   children,
 }: DocsLayoutProps): Promise<JSX.Element> => {
-  const pages = await getDocsPages()
+  const pageLocale = await getLocale()
   const titles = Object.fromEntries(
     await Promise.all(
-      pages.map(async (page) => {
-        const { frontmatter } = await getDocsPage(page)
+      listContent('docs').map(async (page) => {
+        const { frontmatter, locale } = await loadContent(
+          `docs/${page}`,
+          pageLocale,
+        )
 
-        return [page, frontmatter.title] as const
+        return [page, { title: frontmatter.title, locale }] as const
       }),
     ),
   )

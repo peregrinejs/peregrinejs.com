@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import getSitemapPaths from './getSitemapPaths'
 
 describe('getSitemapPaths', () => {
-  it('lists static pages and both docs platforms, and nothing else', async () => {
-    const paths = await getSitemapPaths()
+  it('lists static pages and both docs platforms, and nothing else', () => {
+    const paths = getSitemapPaths()
 
     expect(paths).toEqual(
       expect.arrayContaining([

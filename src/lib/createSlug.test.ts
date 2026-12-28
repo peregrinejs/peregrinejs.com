@@ -24,4 +24,8 @@ describe('createSlug', () => {
       'whats-new-in-peregrine',
     )
   })
+
+  it('should keep the letters of other languages', () => {
+    expect(createSlug('Überblick: はじめに')).toBe('überblick-はじめに')
+  })
 })
