@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next'
 
-import { getPageLocales } from '@src/lib/content'
 import getSitemapPaths from '@src/lib/getSitemapPaths'
 import { getPageUrl } from '@src/lib/site'
 
-const sitemap = (): MetadataRoute.Sitemap =>
-  getSitemapPaths().flatMap((path) =>
-    getPageLocales(path).map((locale) => ({ url: getPageUrl(path, locale) })),
-  )
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
+  const paths = await getSitemapPaths()
+
+  return paths.map((p) => ({ url: getPageUrl(p) }))
+}
 
 export default sitemap

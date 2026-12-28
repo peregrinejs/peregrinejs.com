@@ -1,4 +1,3 @@
-import type Locale from '@src/Locale'
 import type Platform from '@src/Platform'
 
 /** The parts of Pagefind's JavaScript API that this uses. */
@@ -11,7 +10,6 @@ interface Pagefind {
 }
 
 interface PagefindPage {
-  /** The path of the page below the locale. */
   url: string
   meta: { title: string }
   sub_results: (Match & { locations: number[] })[]
@@ -39,16 +37,12 @@ export interface PageMatch {
 
 const MAX_HEADINGS = 3
 
-/** The indexes by their directory. */
-const indexes = new Map<string, Promise<Index>>()
+const indexes = new Map<Platform, Promise<Index>>()
 let failures = 0
 
-const getIndexDir = (platform: Platform, locale: Locale): string =>
-  `/pagefind/${locale}/${platform}`
-
 /** Fetches a file that is different for each version of the index. */
-const fetchVersion = async (dir: string): Promise<string> => {
-  const response = await fetch(`${dir}/pagefind-entry.json`, {
+const fetchVersion = async (platform: Platform): Promise<string> => {
+  const response = await fetch(`/pagefind/${platform}/pagefind-entry.json`, {
     cache: 'no-store',
   })
 
@@ -59,10 +53,10 @@ const fetchVersion = async (dir: string): Promise<string> => {
   return response.text()
 }
 
-const createIndex = async (dir: string): Promise<Index> => {
-  const version = await fetchVersion(dir)
+const createIndex = async (platform: Platform): Promise<Index> => {
+  const version = await fetchVersion(platform)
   // Browsers can remember that an import failed, so try again at another URL.
-  const url = `${dir}/pagefind.js${failures ? `?${failures}` : ''}`
+  const url = `/pagefind/${platform}/pagefind.js${failures ? `?${failures}` : ''}`
   const pagefind = (await import(/* turbopackIgnore: true */ url)) as Pagefind
 
   // Forgets the previous version of the index, if there was one.
@@ -78,23 +72,19 @@ const createIndex = async (dir: string): Promise<Index> => {
 }
 
 /**
- * Downloads the index of a platform in a language, unless that was done before.
+ * Downloads the index of a platform, unless that was done before.
  */
-export const loadIndex = async (
-  platform: Platform,
-  locale: Locale,
-): Promise<Index> => {
-  const dir = getIndexDir(platform, locale)
-  const index = indexes.get(dir) ?? createIndex(dir)
+export const loadIndex = async (platform: Platform): Promise<Index> => {
+  const index = indexes.get(platform) ?? createIndex(platform)
 
-  indexes.set(dir, index)
+  indexes.set(platform, index)
 
   try {
     return await index
   } catch (error) {
     // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
     failures++
-    indexes.delete(dir)
+    indexes.delete(platform)
     throw error
   }
 }
@@ -155,10 +145,8 @@ const search = async (
 export default async function searchDocs(
   query: string,
   platform: Platform,
-  locale: Locale,
 ): Promise<PageMatch[]> {
-  const dir = getIndexDir(platform, locale)
-  const index = await loadIndex(platform, locale)
+  const index = await loadIndex(platform)
   // eslint-disable-next-line unicorn/prefer-await
   const pages = await search(index, query).catch(() => null)
 
@@ -169,13 +157,13 @@ export default async function searchDocs(
   // A new deployment removes the files of the previous index, and Pagefind
   // finds nothing when it can't download a part of the index. So make sure that
   // this one is still current.
-  const isCurrent = (await fetchVersion(dir)) === index.version
+  const isCurrent = (await fetchVersion(platform)) === index.version
 
   if (pages && isCurrent) {
     return pages
   }
 
-  indexes.delete(dir)
+  indexes.delete(platform)
 
-  return search(await loadIndex(platform, locale), query)
+  return search(await loadIndex(platform), query)
 }
