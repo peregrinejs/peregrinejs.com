@@ -5,15 +5,28 @@ description:
   send events to the web layer.
 ---
 
+<T ios>
+
 Observables in a remote interface are reactive streams of `Event` instances in
-{props.platformLanguage} that, when connected to a Web Frame, can push data to the web
-layer. They are implemented with
-<T ios>[Combine Framework](https://developer.apple.com/documentation/combine),
-the reactive programming library that powers
-SwiftUI</T><T android>[Asynchronous Flows](https://kotlinlang.org/docs/flow.html),
-a powerful coroutine-based reactive programming library built by the Kotlin team
-</T>, which means they are instances of
-<T ios>[Publishers](https://developer.apple.com/documentation/combine/publisher)</T><T android>[Flows](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/)</T>.
+{props.platformLanguage} that, when connected to a Web Frame, can push data to
+the web layer. They are implemented with
+[Combine Framework](https://developer.apple.com/documentation/combine), the
+reactive programming library that powers SwiftUI, which means they are instances
+of [Publishers](https://developer.apple.com/documentation/combine/publisher).
+
+</T>
+
+<T android>
+
+Observables in a remote interface are reactive streams of `Event` instances in
+{props.platformLanguage} that, when connected to a Web Frame, can push data to
+the web layer. They are implemented with
+[Asynchronous Flows](https://kotlinlang.org/docs/flow.html), a powerful
+coroutine-based reactive programming library built by the Kotlin team, which
+means they are instances of
+[Flows](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/).
+
+</T>
 
 ## Examples
 
