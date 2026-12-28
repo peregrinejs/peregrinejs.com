@@ -28,7 +28,7 @@ const check = ({ errors, ...result }) => {
 }
 
 const indexPlatform = async (platform, prerenders, expectedPages) => {
-  const baseUrl = `/en/docs/${platform}/`
+  const baseUrl = `/docs/${platform}/`
   // The other files of a page are its data for navigation.
   const htmlFiles = new Map(
     prerenders
