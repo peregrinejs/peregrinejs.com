@@ -2,15 +2,18 @@
 
 import type { JSX } from 'react'
 
+import type Locale from '@src/Locale'
+
 import SiteLink from '@src/components/SiteLink'
 import createSlug from '@src/lib/createSlug'
 import useRoute from '@src/lib/docs/useRoute'
+import useLocale from '@src/lib/useLocale'
 
 import PlatformSelect from './PlatformSelect'
 
 export interface TitleBoxProps {
-  /** The title of every docs page. */
-  titles: Record<string, string>
+  /** The title of every docs page, and the language it is in. */
+  titles: Record<string, { title: string; locale: Locale }>
 }
 
 /**
@@ -19,7 +22,8 @@ export interface TitleBoxProps {
  */
 const TitleBox = ({ titles }: TitleBoxProps): JSX.Element => {
   const { page } = useRoute()
-  const title = titles[page]
+  const pageLocale = useLocale()
+  const { title, locale } = titles[page]
   const slug = createSlug(title)
 
   return (
@@ -28,7 +32,12 @@ const TitleBox = ({ titles }: TitleBoxProps): JSX.Element => {
       id={slug}
     >
       <SiteLink href={`#${slug}`}>
-        <h1 className="leading-none">{title}</h1>
+        <h1
+          className="leading-none"
+          lang={locale === pageLocale ? undefined : locale}
+        >
+          {title}
+        </h1>
       </SiteLink>
       <PlatformSelect />
     </div>

@@ -18,7 +18,7 @@ const Header = ({ home = false }: HeaderProps): JSX.Element => {
         home && '**:text-gray1',
       )}
     >
-      <SiteLink href="/en">
+      <SiteLink href="/">
         <Logo />
       </SiteLink>
       <Nav />

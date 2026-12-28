@@ -1,8 +1,12 @@
 import nextMDX from '@next/mdx'
 import { fileURLToPath } from 'node:url'
 
-const localPath = path => fileURLToPath(new URL(path, import.meta.url))
-const localPlugin = name => localPath(`./src/mdx/${name}.mjs`)
+import shortcuts from './src/lib/shortcuts.ts'
+import { getPagePath } from './src/lib/site.ts'
+import { DEFAULT_LOCALE, LOCALES } from './src/Locale.ts'
+
+const localPath = (path) => fileURLToPath(new URL(path, import.meta.url))
+const localPlugin = (name) => localPath(`./src/mdx/${name}.mjs`)
 
 // Turbopack needs options that can be serialized, so plugins are named here
 // instead of imported. Those in src/mdx wrap plugins with other options.
@@ -30,60 +34,38 @@ const nextConfig = withMDX({
     // already are.
     ignoreIssue: [{ path: '**/*.avif', title: /AVIF image not supported/ }],
   },
+  experimental: {
+    // `app/global-not-found.tsx`. A root layout below `[locale]` can't have a
+    // `not-found.tsx` for URLs that aren't pages.
+    globalNotFound: true,
+  },
   async redirects() {
     return [
-      {
-        source: '/:en(en)?/docs',
-        destination: '/en/docs/ios/introduction',
-        permanent: false,
-      },
-      {
-        source: '/:en(en)?/docs/:platform(android|ios)',
-        destination: '/en/docs/:platform/introduction',
-        permanent: false,
-      },
-      {
-        source: '/:en(en)?/licenses',
-        destination: '/en/license',
-        permanent: false,
-      },
-      // The site used to have a Spanish version under /es.
-      {
-        source: '/es/docs',
-        destination: '/en/docs/ios/introduction',
+      // `src/proxy.ts` redirects URLs without a locale.
+      ...LOCALES.flatMap((locale) =>
+        Object.entries(shortcuts).map(([source, destination]) => ({
+          source: getPagePath(source, locale),
+          destination: getPagePath(destination, locale),
+          permanent: false,
+        })),
+      ),
+      // The site used to have a Spanish version under /es. Remove these when it
+      // has one again.
+      ...Object.entries(shortcuts).map(([source, destination]) => ({
+        source: `/es${source}`,
+        destination: getPagePath(destination, DEFAULT_LOCALE),
         permanent: true,
-      },
-      {
-        source: '/es/docs/:platform(android|ios)',
-        destination: '/en/docs/:platform/introduction',
-        permanent: true,
-      },
-      {
-        source: '/es/licenses',
-        destination: '/en/license',
-        permanent: true,
-      },
+      })),
       // Separate from the rule below, which would redirect to `/en/` on Vercel.
       {
         source: '/es',
-        destination: '/en',
+        destination: getPagePath('/', DEFAULT_LOCALE),
         permanent: true,
       },
       {
         source: '/es/:path+',
-        destination: '/en/:path+',
+        destination: getPagePath('/:path+', DEFAULT_LOCALE),
         permanent: true,
-      },
-      // All other URLs without /en, except for files.
-      {
-        source: '/',
-        destination: '/en',
-        permanent: false,
-      },
-      {
-        source: '/:path((?!en/|en$|_next/|api/|.*\\.).+)',
-        destination: '/en/:path',
-        permanent: false,
       },
     ]
   },

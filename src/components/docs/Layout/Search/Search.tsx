@@ -11,6 +11,7 @@ import CloseIcon from '@src/icons/CloseIcon'
 import SearchIcon from '@src/icons/SearchIcon'
 import { loadIndex } from '@src/lib/docs/searchDocs'
 import useRoute from '@src/lib/docs/useRoute'
+import useLocale from '@src/lib/useLocale'
 import { prettyPlatform } from '@src/Platform'
 
 import Result from './Result'
@@ -32,6 +33,7 @@ const useShortcut = (): string | null =>
 const Search = (): JSX.Element => {
   const pathname = usePathname()
   const { platform } = useRoute()
+  const locale = useLocale()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   // The result that was clicked, until its page is open.
@@ -81,8 +83,8 @@ const Search = (): JSX.Element => {
     inputRef.current?.select()
     // Searching reports the error if this fails.
     // eslint-disable-next-line unicorn/prefer-await
-    loadIndex(platform).catch(() => undefined)
-  }, [open, platform])
+    loadIndex(platform, locale).catch(() => undefined)
+  }, [locale, open, platform])
 
   // Moves the focus to the result that was followed. The page has scrolled
   // there by now.
