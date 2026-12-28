@@ -1,46 +1,23 @@
 import type { JSX } from 'react'
 
-import type Platform from '@src/Platform'
-
-import ContentLanguage from '@src/components/ContentLanguage'
-import { loadContent } from '@src/lib/content'
-import getLocale from '@src/lib/getLocale'
-
+import AndroidReactivity from './android/reactivity.mdx'
+import AndroidSerialization from './android/serialization.mdx'
+import IosReactivity from './ios/reactivity.mdx'
+import IosSerialization from './ios/serialization.mdx'
 import Samples from './Samples'
-
-interface SampleProps {
-  name: 'reactivity' | 'serialization'
-  platform: Platform
-}
-
-const Sample = async ({
-  name,
-  platform,
-}: SampleProps): Promise<JSX.Element> => {
-  const { default: Content, locale } = await loadContent(
-    `home/${platform}/${name}`,
-    await getLocale(),
-  )
-
-  return (
-    <ContentLanguage locale={locale}>
-      <Content />
-    </ContentLanguage>
-  )
-}
 
 const APISection = (): JSX.Element => (
   <Samples
     samples={[
       {
         title: 'Type-safe serialization',
-        ios: <Sample name="serialization" platform="ios" />,
-        android: <Sample name="serialization" platform="android" />,
+        ios: <IosSerialization />,
+        android: <AndroidSerialization />,
       },
       {
         title: 'Asynchronous reactivity',
-        ios: <Sample name="reactivity" platform="ios" />,
-        android: <Sample name="reactivity" platform="android" />,
+        ios: <IosReactivity />,
+        android: <AndroidReactivity />,
       },
     ]}
   />

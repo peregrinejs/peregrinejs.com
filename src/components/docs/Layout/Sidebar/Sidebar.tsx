@@ -12,7 +12,7 @@ const Sidebar = (): JSX.Element => {
     <header className="shrink-0 border-b border-gray4 sm:sticky sm:top-0 sm:h-full sm:max-h-screen sm:w-64 sm:overflow-x-hidden sm:overflow-y-auto sm:border-r sm:border-b-0">
       <Menu
         logo={
-          <SiteLink href="/">
+          <SiteLink href="/en">
             <Logo />
           </SiteLink>
         }

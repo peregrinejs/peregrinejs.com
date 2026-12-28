@@ -4,7 +4,6 @@ import type { PageMatch } from '@src/lib/docs/searchDocs'
 import type Platform from '@src/Platform'
 
 import searchDocs from '@src/lib/docs/searchDocs'
-import useLocale from '@src/lib/useLocale'
 
 interface Outcome {
   query: string
@@ -29,7 +28,6 @@ export default function useSearch(
   platform: Platform,
   enabled: boolean,
 ): Search {
-  const locale = useLocale()
   const [latest, setOutcome] = useState<Outcome>()
   const outcome = query && latest?.platform === platform ? latest : undefined
   const pending = query !== '' && outcome?.query !== query
@@ -41,7 +39,7 @@ export default function useSearch(
 
     let current = true
     const timeout = window.setTimeout(() => {
-      void searchDocs(query, platform, locale)
+      void searchDocs(query, platform)
         .catch(() => undefined)
         .then((pages) => {
           if (current) {
@@ -54,7 +52,7 @@ export default function useSearch(
       current = false
       window.clearTimeout(timeout)
     }
-  }, [enabled, locale, pending, platform, query])
+  }, [enabled, pending, platform, query])
 
   return {
     outcome,

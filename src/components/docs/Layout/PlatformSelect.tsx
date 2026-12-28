@@ -6,11 +6,9 @@ import ControlledPlatformSelect from '@src/components/PlatformSelect'
 import getDocsHref from '@src/lib/docs/getDocsHref'
 import useRoute from '@src/lib/docs/useRoute'
 import { getPagePath } from '@src/lib/site'
-import useLocale from '@src/lib/useLocale'
 
 const PlatformSelect = (): JSX.Element => {
   const router = useRouter()
-  const locale = useLocale()
   const { page, platform } = useRoute()
 
   return (
@@ -18,7 +16,7 @@ const PlatformSelect = (): JSX.Element => {
       <ControlledPlatformSelect
         selectedPlatform={platform}
         onPlatformSelect={(selected) => {
-          router.push(getPagePath(getDocsHref(page, selected), locale), {
+          router.push(getPagePath(getDocsHref(page, selected)), {
             scroll: false,
           })
         }}
