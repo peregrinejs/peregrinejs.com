@@ -9,10 +9,14 @@ import { useEffect, useState } from 'react'
 import CheckmarkIcon from '@src/icons/CheckmarkIcon'
 import CopyIcon from '@src/icons/CopyIcon'
 
+export interface CopyButtonProps {
+  labels: Record<'copy' | 'copied' | 'failed', string>
+}
+
 /**
  * Copies the text of the element before it.
  */
-const CopyButton = (): JSX.Element => {
+const CopyButton = ({ labels }: CopyButtonProps): JSX.Element => {
   // Counts the copies since the last reset, so that copying again restarts the
   // timer.
   const [copies, setCopies] = useState(0)
@@ -44,14 +48,14 @@ const CopyButton = (): JSX.Element => {
       await navigator.clipboard.writeText(text.replace(/\n\n/g, '\n'))
       setCopies((count) => count + 1)
     } catch {
-      alert('Browser does not support clipboard access')
+      alert(labels.failed)
     }
   }
 
   return (
     <>
       <button
-        aria-label="Copy code"
+        aria-label={labels.copy}
         className={clsx(
           'absolute top-[13px] right-[13px] size-[18px] text-[#aaa]',
           'group-hover/code:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent2',
@@ -67,7 +71,7 @@ const CopyButton = (): JSX.Element => {
         {copied ? <CheckmarkIcon /> : <CopyIcon />}
       </button>
       <span className="sr-only" role="status">
-        {copied ? 'Copied' : null}
+        {copied ? labels.copied : null}
       </span>
     </>
   )

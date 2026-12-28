@@ -5,6 +5,7 @@ import Main from '@src/components/docs/Layout/Main'
 import Sidebar from '@src/components/docs/Layout/Sidebar'
 import { listContent, loadContent } from '@src/lib/content'
 import getLocale from '@src/lib/getLocale'
+import initLingui from '@src/lib/initLingui'
 
 export interface DocsLayoutProps {
   children: React.ReactNode
@@ -13,6 +14,8 @@ export interface DocsLayoutProps {
 const DocsLayout = async ({
   children,
 }: DocsLayoutProps): Promise<JSX.Element> => {
+  await initLingui()
+
   const pageLocale = await getLocale()
   const titles = Object.fromEntries(
     await Promise.all(

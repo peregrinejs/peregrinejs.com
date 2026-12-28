@@ -1,6 +1,7 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import { useLingui } from '@lingui/react/macro'
 import clsx from 'clsx'
 
 import { MAIN_ID } from '@src/components/SkipLink'
@@ -9,7 +10,7 @@ import type { TitleBoxProps } from './TitleBox'
 
 import TitleBox from './TitleBox'
 
-export interface MainProps extends TitleBoxProps {
+export interface MainProps extends Pick<TitleBoxProps, 'titles'> {
   children: React.ReactNode
 }
 
@@ -25,6 +26,8 @@ const titleHeight = clsx(
 )
 
 const Main = ({ children, titles }: MainProps): JSX.Element => {
+  const { t } = useLingui()
+
   return (
     <main
       className={clsx(
@@ -34,7 +37,7 @@ const Main = ({ children, titles }: MainProps): JSX.Element => {
       id={MAIN_ID}
       tabIndex={-1}
     >
-      <TitleBox titles={titles} />
+      <TitleBox platformLabel={t`Platform`} titles={titles} />
       {children}
     </main>
   )

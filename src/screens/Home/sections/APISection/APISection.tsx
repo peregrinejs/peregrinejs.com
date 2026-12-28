@@ -1,5 +1,7 @@
 import type { JSX } from 'react'
 
+import { useLingui } from '@lingui/react/macro'
+
 import type Platform from '@src/Platform'
 
 import ContentLanguage from '@src/components/ContentLanguage'
@@ -29,21 +31,26 @@ const Sample = async ({
   )
 }
 
-const APISection = (): JSX.Element => (
-  <Samples
-    samples={[
-      {
-        title: 'Type-safe serialization',
-        ios: <Sample name="serialization" platform="ios" />,
-        android: <Sample name="serialization" platform="android" />,
-      },
-      {
-        title: 'Asynchronous reactivity',
-        ios: <Sample name="reactivity" platform="ios" />,
-        android: <Sample name="reactivity" platform="android" />,
-      },
-    ]}
-  />
-)
+const APISection = (): JSX.Element => {
+  const { t } = useLingui()
+
+  return (
+    <Samples
+      platformLabel={t`Platform`}
+      samples={[
+        {
+          title: t`Type-safe serialization`,
+          ios: <Sample name="serialization" platform="ios" />,
+          android: <Sample name="serialization" platform="android" />,
+        },
+        {
+          title: t`Asynchronous reactivity`,
+          ios: <Sample name="reactivity" platform="ios" />,
+          android: <Sample name="reactivity" platform="android" />,
+        },
+      ]}
+    />
+  )
+}
 
 export default APISection

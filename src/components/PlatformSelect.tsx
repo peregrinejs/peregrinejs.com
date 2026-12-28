@@ -5,11 +5,13 @@ import type Platform from '@src/Platform'
 import PlatformButton from '@src/components/PlatformButton'
 
 export interface PlatformSelectProps {
+  label: string
   selectedPlatform?: Platform
   onPlatformSelect?: (platform: Platform) => void
 }
 
 const PlatformSelect = ({
+  label,
   selectedPlatform,
   onPlatformSelect,
 }: PlatformSelectProps): JSX.Element => {
@@ -18,11 +20,7 @@ const PlatformSelect = ({
   }
 
   return (
-    <div
-      aria-label="Platform"
-      className="flex items-center gap-1.5"
-      role="group"
-    >
+    <div aria-label={label} className="flex items-center gap-1.5" role="group">
       <PlatformButton.Apple
         active={selectedPlatform === 'ios'}
         onClick={createClickHandler('ios')}

@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "lingui extract --locale en-XA && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "pnpm run eslint && pnpm run prettier --check",
     "fmt": "pnpm run eslint --fix && pnpm run prettier --write",
+    "extract": "lingui extract --clean",
     "test": "vitest run",
     "prettier": "prettier \"src/**/*.{css,ts,tsx,md,mdx}\"",
     "eslint": "eslint src"
@@ -18,6 +19,8 @@
     "node": "24.x"
   },
   "dependencies": {
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "clsx": "^2.1.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
@@ -27,6 +30,10 @@
     "@imhoff/eslint-config": "^5.0.1",
     "@imhoff/prettier-config": "^2.2.1",
     "@imhoff/rehype-shiki": "^4.0.0",
+    "@lingui/cli": "^6.13.0",
+    "@lingui/format-po": "^6.13.0",
+    "@lingui/loader": "^6.13.0",
+    "@lingui/swc-plugin": "^6.8.0",
     "@mdx-js/loader": "^3.1.1",
     "@next/mdx": "^16.5.3",
     "@tailwindcss/postcss": "^4.3.5",

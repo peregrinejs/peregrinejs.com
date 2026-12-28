@@ -3,6 +3,8 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import { plural } from '@lingui/core/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
@@ -43,7 +45,9 @@ const Search = (): JSX.Element => {
   const query = text.trim()
   const { outcome, pending, retry } = useSearch(query, platform, open)
   const shortcut = useShortcut()
-  const docs = `the ${prettyPlatform(platform)} docs`
+  const { t } = useLingui()
+  const platformName = prettyPlatform(platform)
+  const title = t`Search the ${platformName} docs`
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -141,22 +145,27 @@ const Search = (): JSX.Element => {
 
   const getStatus = (): string => {
     if (!query) {
-      return 'Find a topic, function or class.'
+      return t`Find a topic, function or class.`
     }
 
     if (!outcome) {
-      return 'Searching…'
+      return t`Searching…`
     }
 
     if (!outcome.pages) {
       return process.env.NODE_ENV === 'development'
         ? 'There is no search index. Run “pnpm build” once to create it.'
-        : 'Search could not be loaded. Check your connection and try again.'
+        : t`Search could not be loaded. Check your connection and try again.`
     }
 
     const count = outcome.pages.length
+    const { query: searched } = outcome
 
-    return `${count || 'No'} ${count === 1 ? 'page' : 'pages'} for “${outcome.query}” in ${docs}`
+    return t`${plural(count, {
+      0: `No pages for “${searched}” in the ${platformName} docs`,
+      one: `# page for “${searched}” in the ${platformName} docs`,
+      other: `# pages for “${searched}” in the ${platformName} docs`,
+    })}`
   }
 
   return (
@@ -174,7 +183,9 @@ const Search = (): JSX.Element => {
         }}
       >
         <SearchIcon className="size-7 max-sm:mx-auto sm:size-4" />
-        <span className="max-sm:sr-only">Search docs</span>
+        <span className="max-sm:sr-only">
+          <Trans>Search docs</Trans>
+        </span>
         <kbd
           aria-hidden
           className="ml-auto font-sans text-xs max-sm:hidden [@media(hover:none)]:hidden"
@@ -186,7 +197,7 @@ const Search = (): JSX.Element => {
       {}
       <dialog
         ref={dialogRef}
-        aria-label={`Search ${docs}`}
+        aria-label={title}
         className="m-0 h-dvh max-h-none w-full max-w-none flex-col bg-contentbg text-gray2 shadow-2xl shadow-bg select-text backdrop:bg-bg/70 backdrop:backdrop-blur-xs open:flex sm:mx-auto sm:mt-[10vh] sm:h-fit sm:max-h-[80vh] sm:max-w-xl sm:border sm:border-gray4"
         onClick={(event) => {
           // The content covers the dialog, so this is outside of it.
@@ -208,13 +219,13 @@ const Search = (): JSX.Element => {
               />
               <input
                 ref={inputRef}
-                aria-label={`Search ${docs}`}
+                aria-label={title}
                 autoCapitalize="none"
                 autoComplete="off"
                 autoCorrect="off"
                 className="h-14 min-w-0 flex-1 px-3 text-base text-gray1 outline-none placeholder:text-gray3"
                 enterKeyHint="search"
-                placeholder={`Search ${docs}`}
+                placeholder={title}
                 spellCheck={false}
                 type="text"
                 value={text}
@@ -223,7 +234,7 @@ const Search = (): JSX.Element => {
                 }}
               />
               <button
-                aria-label="Close search"
+                aria-label={t`Close search`}
                 className="mx-1 flex size-11 shrink-0 cursor-pointer items-center justify-center text-gray3 hover:text-gray1 focus:text-gray1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent2"
                 type="button"
                 onClick={() => {
@@ -246,7 +257,7 @@ const Search = (): JSX.Element => {
                     inputRef.current?.focus()
                   }}
                 >
-                  Try again
+                  <Trans>Try again</Trans>
                 </button>
               ) : null}
               {outcome?.pages?.length ? (

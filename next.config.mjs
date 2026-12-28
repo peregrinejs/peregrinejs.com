@@ -1,4 +1,5 @@
 import nextMDX from '@next/mdx'
+import { linguiMacroSwcPlugin } from '@lingui/swc-plugin/options'
 import { fileURLToPath } from 'node:url'
 
 import shortcuts from './src/lib/shortcuts.ts'
@@ -30,11 +31,22 @@ const nextConfig = withMDX({
   reactStrictMode: true,
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   turbopack: {
+    // Compiles the catalogs in `src/locales`.
+    rules: {
+      '*.po': {
+        loaders: [
+          { loader: '@lingui/loader', options: { failOnCompileError: true } },
+        ],
+        as: '*.js',
+      },
+    },
     // Turbopack warns that it does not optimize AVIF files. The hero photos
     // already are.
     ignoreIssue: [{ path: '**/*.avif', title: /AVIF image not supported/ }],
   },
   experimental: {
+    // Turns the macros of Lingui into code.
+    swcPlugins: [linguiMacroSwcPlugin()],
     // `app/global-not-found.tsx`. A root layout below `[locale]` can't have a
     // `not-found.tsx` for URLs that aren't pages.
     globalNotFound: true,

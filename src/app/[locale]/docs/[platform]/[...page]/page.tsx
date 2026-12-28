@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import type { JSX } from 'react'
 
+import { msg } from '@lingui/core/macro'
+
 import type Platform from '@src/Platform'
 
 import ContentLanguage from '@src/components/ContentLanguage'
@@ -8,6 +10,7 @@ import getMDXComponents from '@src/components/docs/mdxComponents'
 import { listContent, loadContent } from '@src/lib/content'
 import getLocale from '@src/lib/getLocale'
 import getPageMetadata from '@src/lib/getPageMetadata'
+import initLingui from '@src/lib/initLingui'
 import { PLATFORMS, prettyPlatform } from '@src/Platform'
 
 interface DocsPageParams {
@@ -32,22 +35,26 @@ export const generateMetadata = async ({
 }: DocsPageProps): Promise<Metadata> => {
   const { platform, page } = await params
   const path = page.join('/')
-  const locale = await getLocale()
-  const { frontmatter } = await loadContent(`docs/${path}`, locale)
+  const i18n = await initLingui()
+  const platformName = prettyPlatform(platform)
+  const { frontmatter } = await loadContent(`docs/${path}`, await getLocale())
 
   return getPageMetadata({
     path: `/docs/${platform}/${path}`,
-    locale,
+    i18n,
     title: frontmatter.title,
-    siteName: `Peregrine for ${prettyPlatform(platform)}`,
+    siteName: i18n._(msg`Peregrine for ${platformName}`),
     // MDX only fills in the platform in the body of the page.
-    description: frontmatter.description.replace(/\{platform\}/g, () =>
-      prettyPlatform(platform),
+    description: frontmatter.description.replace(
+      /\{platform\}/g,
+      () => platformName,
     ),
   })
 }
 
 const DocsPage = async ({ params }: DocsPageProps): Promise<JSX.Element> => {
+  await initLingui()
+
   const { platform, page } = await params
   const { default: Content, locale } = await loadContent(
     `docs/${page.join('/')}`,

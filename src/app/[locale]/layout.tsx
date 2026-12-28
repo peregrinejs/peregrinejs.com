@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import type { JSX } from 'react'
 import type React from 'react'
 
+import { Trans } from '@lingui/react/macro'
+
 import type Locale from '@src/Locale'
 
 import SkipLink from '@src/components/SkipLink'
 import { fontVariables } from '@src/fonts'
-import getLocale from '@src/lib/getLocale'
+import initLingui from '@src/lib/initLingui'
 import { LOCALES } from '@src/Locale'
 import '@src/styles/globals.css'
 
@@ -26,13 +28,19 @@ export const generateStaticParams = (): { locale: Locale }[] =>
 
 const RootLayout = async ({
   children,
-}: RootLayoutProps): Promise<JSX.Element> => (
-  <html className={fontVariables} lang={await getLocale()}>
-    <body>
-      <SkipLink />
-      {children}
-    </body>
-  </html>
-)
+}: RootLayoutProps): Promise<JSX.Element> => {
+  const { locale } = await initLingui()
+
+  return (
+    <html className={fontVariables} lang={locale}>
+      <body>
+        <SkipLink>
+          <Trans>Skip to main content</Trans>
+        </SkipLink>
+        {children}
+      </body>
+    </html>
+  )
+}
 
 export default RootLayout

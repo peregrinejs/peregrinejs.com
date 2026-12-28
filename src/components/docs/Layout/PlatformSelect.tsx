@@ -8,7 +8,11 @@ import useRoute from '@src/lib/docs/useRoute'
 import { getPagePath } from '@src/lib/site'
 import useLocale from '@src/lib/useLocale'
 
-const PlatformSelect = (): JSX.Element => {
+export interface PlatformSelectProps {
+  label: string
+}
+
+const PlatformSelect = ({ label }: PlatformSelectProps): JSX.Element => {
   const router = useRouter()
   const locale = useLocale()
   const { page, platform } = useRoute()
@@ -16,6 +20,7 @@ const PlatformSelect = (): JSX.Element => {
   return (
     <div className="flex items-center gap-1.5">
       <ControlledPlatformSelect
+        label={label}
         selectedPlatform={platform}
         onPlatformSelect={(selected) => {
           router.push(getPagePath(getDocsHref(page, selected), locale), {

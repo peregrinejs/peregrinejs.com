@@ -1,6 +1,7 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import { useLingui } from '@lingui/react/macro'
 import clsx from 'clsx'
 
 import InfoIcon from '@src/icons/InfoIcon'
@@ -17,8 +18,9 @@ const Callout = ({
   type = 'info',
   children,
 }: CalloutProps): JSX.Element => {
+  const { t } = useLingui()
   const label =
-    type === 'info' ? 'Note:' : type === 'warning' ? 'Warning:' : null
+    type === 'info' ? t`Note:` : type === 'warning' ? t`Warning:` : null
   const isInfo = type === 'info'
 
   return (

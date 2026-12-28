@@ -1,0 +1,222 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-27 18:02-0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/components/Link.tsx
+msgid "(opens in a new tab)"
+msgstr "(opens in a new tab)"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "1.0 Release"
+msgstr "1.0 Release"
+
+#: src/app/global-not-found.tsx
+msgid "404: This page could not be found"
+msgstr "404: This page could not be found"
+
+#: src/app/[locale]/page.tsx
+msgid "Add feature-rich web views to iOS and Android apps with Peregrine."
+msgstr "Add feature-rich web views to iOS and Android apps with Peregrine."
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "App Portfolio"
+msgstr "App Portfolio"
+
+#: src/components/Footer/Footer.tsx
+msgid "Architecture"
+msgstr "Architecture"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Architecture 🚧"
+msgstr "Architecture 🚧"
+
+#: src/screens/Home/sections/APISection/APISection.tsx
+msgid "Asynchronous reactivity"
+msgstr "Asynchronous reactivity"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Binary support for Android"
+msgstr "Binary support for Android"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Bring parity with iOS by supporting binary data."
+msgstr "Bring parity with iOS by supporting binary data."
+
+#: src/components/CodeBlock.tsx
+msgid "Browser does not support clipboard access"
+msgstr "Browser does not support clipboard access"
+
+#: src/screens/Home/sections/IntroSection/IntroSection.tsx
+msgid "Build truly artisanal hybrid apps"
+msgstr "Build truly artisanal hybrid apps"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Celebrate and showcase success stories of Peregrine users."
+msgstr "Celebrate and showcase success stories of Peregrine users."
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+#: src/components/Footer/Footer.tsx
+msgid "Community"
+msgstr "Community"
+
+#: src/components/Footer/Footer.tsx
+#: src/components/Nav/Nav.tsx
+msgid "Comparison"
+msgstr "Comparison"
+
+#: src/components/CodeBlock.tsx
+msgid "Copied"
+msgstr "Copied"
+
+#: src/components/CodeBlock.tsx
+msgid "Copy code"
+msgstr "Copy code"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Create a shared repository for native code snippets, called <0>Recipes</0>."
+msgstr "Create a shared repository for native code snippets, called <0>Recipes</0>."
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+#: src/components/Footer/Footer.tsx
+#: src/components/Nav/Nav.tsx
+msgid "Docs"
+msgstr "Docs"
+
+#: src/components/docs/Layout/Sidebar/Sidebar.tsx
+msgid "Docs menu"
+msgstr "Docs menu"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Functions"
+msgstr "Functions"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Getting Started"
+msgstr "Getting Started"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Install 🚧"
+msgstr "Install 🚧"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+#: src/components/Footer/Footer.tsx
+msgid "Introduction"
+msgstr "Introduction"
+
+#: src/components/Footer/Footer.tsx
+msgid "License"
+msgstr "License"
+
+#: src/components/Nav/Nav.tsx
+msgid "Main"
+msgstr "Main"
+
+#: src/components/Callout.tsx
+msgid "Note:"
+msgstr "Note:"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Observables"
+msgstr "Observables"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Only use HTTP/MessageChannels for the bridge when necessary."
+msgstr "Only use HTTP/MessageChannels for the bridge when necessary."
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+#: src/components/Footer/Footer.tsx
+msgid "Overview"
+msgstr "Overview"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Path Handlers"
+msgstr "Path Handlers"
+
+#: src/app/[locale]/docs/[platform]/[...page]/page.tsx
+msgid "Peregrine for {platformName}"
+msgstr "Peregrine for {platformName}"
+
+#: src/components/Footer/Footer.tsx
+msgid "Peregrine home"
+msgstr "Peregrine home"
+
+#: src/lib/getPageMetadata.ts
+msgid "Peregrine logo"
+msgstr "Peregrine logo"
+
+#: src/screens/Home/sections/IntroSection/IntroSection.tsx
+msgid "Peregrine was built for <0>curious, detail-oriented developers</0> to explore the <1>full potential of iOS and Android</1> while providing the essentials for <2>feature-rich web views</2>."
+msgstr "Peregrine was built for <0>curious, detail-oriented developers</0> to explore the <1>full potential of iOS and Android</1> while providing the essentials for <2>feature-rich web views</2>."
+
+#: src/lib/getPageMetadata.ts
+msgid "Peregrine: build truly artisanal hybrid apps"
+msgstr "Peregrine: build truly artisanal hybrid apps"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Performance Enhancements"
+msgstr "Performance Enhancements"
+
+#: src/components/Footer/Footer.tsx
+#: src/components/Nav/Nav.tsx
+msgid "Philosophy"
+msgstr "Philosophy"
+
+#: src/components/docs/Layout/Main.tsx
+#: src/screens/Home/sections/APISection/APISection.tsx
+msgid "Platform"
+msgstr "Platform"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Project Requirements"
+msgstr "Project Requirements"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+#: src/components/Footer/Footer.tsx
+msgid "Quick Tour"
+msgstr "Quick Tour"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Reach version 1.0.0 on Peregrine for Web, iOS, and Android."
+msgstr "Reach version 1.0.0 on Peregrine for Web, iOS, and Android."
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Recipe Book"
+msgstr "Recipe Book"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Reference"
+msgstr "Reference"
+
+#: src/screens/Home/sections/RoadmapSection/RoadmapSection.tsx
+msgid "Roadmap"
+msgstr "Roadmap"
+
+#: src/app/[locale]/layout.tsx
+#: src/app/global-not-found.tsx
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+#: src/app/global-not-found.tsx
+msgid "This page could not be found."
+msgstr "This page could not be found."
+
+#: src/screens/Home/sections/APISection/APISection.tsx
+msgid "Type-safe serialization"
+msgstr "Type-safe serialization"
+
+#: src/components/Callout.tsx
+msgid "Warning:"
+msgstr "Warning:"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Web Client"
+msgstr "Web Client"
+
+#: src/components/docs/Layout/Sidebar/Nav/Nav.tsx
+msgid "Web Frames 🚧"
+msgstr "Web Frames 🚧"

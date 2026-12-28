@@ -1,6 +1,8 @@
 import type { JSX } from 'react'
 import type React from 'react'
 
+import { useLingui } from '@lingui/react/macro'
+
 import OutboundIcon from '@src/icons/OutboundIcon'
 import isOutboundUrl from '@src/lib/isOutboundUrl'
 
@@ -13,7 +15,11 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
   href: string
 }
 
+/**
+ * A link for server components. Client components use `SiteLink`.
+ */
 const Link = ({ children, href, ...props }: LinkProps): JSX.Element => {
+  const { t } = useLingui()
   const isOutbound = isOutboundUrl(href)
 
   return (
@@ -21,7 +27,7 @@ const Link = ({ children, href, ...props }: LinkProps): JSX.Element => {
       {children}
       {isOutbound ? (
         <OutboundIcon
-          aria-label="(opens in a new tab)"
+          aria-label={t`(opens in a new tab)`}
           className="my-0.5 ml-0.5 inline size-3.5 align-text-bottom"
           role="img"
         />

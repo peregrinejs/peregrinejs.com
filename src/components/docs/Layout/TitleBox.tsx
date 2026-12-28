@@ -12,6 +12,7 @@ import useLocale from '@src/lib/useLocale'
 import PlatformSelect from './PlatformSelect'
 
 export interface TitleBoxProps {
+  platformLabel: string
   /** The title of every docs page, and the language it is in. */
   titles: Record<string, { title: string; locale: Locale }>
 }
@@ -20,7 +21,7 @@ export interface TitleBoxProps {
  * The title of the current docs page. It is part of the layout, so that the
  * platform buttons keep their focus when they open another page.
  */
-const TitleBox = ({ titles }: TitleBoxProps): JSX.Element => {
+const TitleBox = ({ platformLabel, titles }: TitleBoxProps): JSX.Element => {
   const { page } = useRoute()
   const pageLocale = useLocale()
   const { title, locale } = titles[page]
@@ -39,7 +40,7 @@ const TitleBox = ({ titles }: TitleBoxProps): JSX.Element => {
           {title}
         </h1>
       </SiteLink>
-      <PlatformSelect />
+      <PlatformSelect label={platformLabel} />
     </div>
   )
 }

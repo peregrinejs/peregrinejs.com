@@ -1,33 +1,41 @@
 import type { Metadata } from 'next'
 import type { JSX } from 'react'
 
-import SkipLink, { MAIN_ID } from '@src/components/SkipLink'
+import { msg } from '@lingui/core/macro'
+
+import NotFound from '@src/components/NotFound'
 import { fontVariables } from '@src/fonts'
-import { DEFAULT_LOCALE } from '@src/Locale'
+import { loadI18n } from '@src/lib/initLingui'
+import { DEFAULT_LOCALE, LOCALES } from '@src/Locale'
 import '@src/styles/globals.css'
 
 export const metadata: Metadata = {
-  title: '404: This page could not be found',
   icons: '/peregrine.svg',
 }
 
-/**
- * The 404 page of all URLs. It isn't below a locale, so it is in English.
- */
-const NotFoundPage = (): JSX.Element => (
-  <html className={fontVariables} lang={DEFAULT_LOCALE}>
-    <body>
-      <SkipLink />
-      <main
-        className="flex h-screen items-center justify-center gap-5 outline-none"
-        id={MAIN_ID}
-        tabIndex={-1}
-      >
-        <h1 className="m-0 text-2xl">404</h1>
-        <p className="m-0 text-sm">This page could not be found.</p>
-      </main>
-    </body>
-  </html>
-)
+const NotFoundPage = async (): Promise<JSX.Element> => {
+  const translations = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const i18n = await loadI18n(locale)
+
+      return [
+        locale,
+        {
+          title: i18n._(msg`404: This page could not be found`),
+          message: i18n._(msg`This page could not be found.`),
+          skip: i18n._(msg`Skip to main content`),
+        },
+      ] as const
+    }),
+  )
+
+  return (
+    <html className={fontVariables} lang={DEFAULT_LOCALE}>
+      <body>
+        <NotFound translations={Object.fromEntries(translations)} />
+      </body>
+    </html>
+  )
+}
 
 export default NotFoundPage

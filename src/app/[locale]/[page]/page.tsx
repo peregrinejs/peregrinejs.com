@@ -6,6 +6,7 @@ import ContentLayout from '@src/components/ContentLayout'
 import { listContent, loadContent } from '@src/lib/content'
 import getLocale from '@src/lib/getLocale'
 import getPageMetadata from '@src/lib/getPageMetadata'
+import initLingui from '@src/lib/initLingui'
 
 interface ContentPageParams {
   page: string
@@ -22,10 +23,10 @@ export const generateMetadata = async ({
   params,
 }: ContentPageProps): Promise<Metadata> => {
   const { page } = await params
-  const locale = await getLocale()
-  const { frontmatter } = await loadContent(`pages/${page}`, locale)
+  const i18n = await initLingui()
+  const { frontmatter } = await loadContent(`pages/${page}`, await getLocale())
 
-  return getPageMetadata({ path: `/${page}`, locale, ...frontmatter })
+  return getPageMetadata({ path: `/${page}`, i18n, ...frontmatter })
 }
 
 /**
@@ -34,6 +35,8 @@ export const generateMetadata = async ({
 const ContentPage = async ({
   params,
 }: ContentPageProps): Promise<JSX.Element> => {
+  await initLingui()
+
   const { page } = await params
   const { default: Content, locale } = await loadContent(
     `pages/${page}`,

@@ -5,7 +5,7 @@ import type React from 'react'
 
 import clsx from 'clsx'
 
-import Link from '@src/components/Link'
+import SiteLink from '@src/components/SiteLink'
 import getDocsHref from '@src/lib/docs/getDocsHref'
 import useRoute from '@src/lib/docs/useRoute'
 
@@ -20,7 +20,7 @@ const Item = ({ href, children }: ItemProps): JSX.Element => {
 
   return (
     <li className="select-none">
-      <Link
+      <SiteLink
         aria-current={current ? 'page' : undefined}
         className={clsx(
           'block px-5 py-0.5 no-underline hover:text-accent1 focus:text-accent1 sm:text-sm',
@@ -31,7 +31,7 @@ const Item = ({ href, children }: ItemProps): JSX.Element => {
         prefetch={current ? false : undefined}
       >
         {children}
-      </Link>
+      </SiteLink>
     </li>
   )
 }

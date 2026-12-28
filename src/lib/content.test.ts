@@ -8,7 +8,7 @@ import type Locale from '@src/Locale'
 import sitemap from '@src/app/sitemap'
 
 import { getPageLocales } from './content'
-import getPageMetadata from './getPageMetadata'
+import getPageAlternates from './getPageAlternates'
 
 vi.mock('@src/Locale', () => ({
   DEFAULT_LOCALE: 'en',
@@ -63,11 +63,9 @@ describe('getPageLocales', () => {
   })
 })
 
-describe('getPageMetadata', () => {
+describe('getPageAlternates', () => {
   it('should link the translations of a page', () => {
-    const { alternates } = getPageMetadata({ path: '/license', locale: de })
-
-    expect(alternates).toEqual({
+    expect(getPageAlternates('/license', de)).toEqual({
       canonical: `${origin}/de/license`,
       languages: {
         'en': `${origin}/en/license`,
@@ -80,13 +78,9 @@ describe('getPageMetadata', () => {
   it.each(['en', 'de'] as Locale[])(
     'should point to English for an untranslated page in %j',
     (locale) => {
-      const { alternates, openGraph } = getPageMetadata({
-        path: '/philosophy',
-        locale,
+      expect(getPageAlternates('/philosophy', locale)).toEqual({
+        canonical: `${origin}/en/philosophy`,
       })
-
-      expect(alternates).toEqual({ canonical: `${origin}/en/philosophy` })
-      expect(openGraph?.url).toBe(`${origin}/en/philosophy`)
     },
   )
 })

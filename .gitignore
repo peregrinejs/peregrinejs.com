@@ -18,6 +18,9 @@
 # docs search
 /public/pagefind/
 
+# pseudo-locale
+/src/locales/en-XA/
+
 # misc
 .DS_Store
 *.pem

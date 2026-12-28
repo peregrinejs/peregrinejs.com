@@ -22,4 +22,8 @@ jobs:
       - run: pnpm install
       - run: pnpm build
       - run: pnpm test
+      # Fails if the catalogs are out of date. Run `pnpm extract` to update them.
+      - run:
+          pnpm extract && git add --intent-to-add src/locales && git diff
+          --exit-code src/locales
       - run: pnpm lint
