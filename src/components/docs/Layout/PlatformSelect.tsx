@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import ControlledPlatformSelect from '@src/components/PlatformSelect'
 import getDocsHref from '@src/lib/docs/getDocsHref'
 import useRoute from '@src/lib/docs/useRoute'
-import { getPagePath } from '@src/lib/site'
 
 const PlatformSelect = (): JSX.Element => {
   const router = useRouter()
@@ -16,9 +15,7 @@ const PlatformSelect = (): JSX.Element => {
       <ControlledPlatformSelect
         selectedPlatform={platform}
         onPlatformSelect={(selected) => {
-          router.push(getPagePath(getDocsHref(page, selected)), {
-            scroll: false,
-          })
+          router.push(getDocsHref(page, selected), { scroll: false })
         }}
       />
     </div>

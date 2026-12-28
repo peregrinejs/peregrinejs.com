@@ -33,57 +33,48 @@ const nextConfig = withMDX({
   async redirects() {
     return [
       {
-        source: '/:en(en)?/docs',
-        destination: '/en/docs/ios/introduction',
+        source: '/docs',
+        destination: '/docs/ios/introduction',
         permanent: false,
       },
       {
-        source: '/:en(en)?/docs/:platform(android|ios)',
-        destination: '/en/docs/:platform/introduction',
+        source: '/docs/:platform(android|ios)',
+        destination: '/docs/:platform/introduction',
         permanent: false,
       },
       {
-        source: '/:en(en)?/licenses',
-        destination: '/en/license',
+        source: '/licenses',
+        destination: '/license',
         permanent: false,
       },
-      // The site used to have a Spanish version under /es.
+      // The site used to have a Spanish version under /es. These skip the
+      // shortcuts above.
       {
         source: '/es/docs',
-        destination: '/en/docs/ios/introduction',
+        destination: '/docs/ios/introduction',
         permanent: true,
       },
       {
         source: '/es/docs/:platform(android|ios)',
-        destination: '/en/docs/:platform/introduction',
+        destination: '/docs/:platform/introduction',
         permanent: true,
       },
       {
         source: '/es/licenses',
-        destination: '/en/license',
+        destination: '/license',
         permanent: true,
       },
-      // Separate from the rule below, which would redirect to `/en/` on Vercel.
+      // All pages used to be under /en. The home page has its own rule, because
+      // Vercel handles an empty path differently.
       {
-        source: '/es',
-        destination: '/en',
+        source: '/:locale(en|es)',
+        destination: '/',
         permanent: true,
       },
       {
-        source: '/es/:path+',
-        destination: '/en/:path+',
+        source: '/:locale(en|es)/:path+',
+        destination: '/:path+',
         permanent: true,
-      },
-      // All other URLs without /en, except for files.
-      {
-        source: '/',
-        destination: '/en',
-        permanent: false,
-      },
-      {
-        source: '/:path((?!en/|en$|_next/|api/|.*\\.).+)',
-        destination: '/en/:path',
-        permanent: false,
       },
     ]
   },

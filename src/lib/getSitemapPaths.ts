@@ -4,10 +4,10 @@ import getDocsPages from '@src/lib/docs/getDocsPages'
 import getFilesR from '@src/lib/getFilesR'
 import { PLATFORMS } from '@src/Platform'
 
-const pagesDir = path.resolve(process.cwd(), 'src/app/en')
+const pagesDir = path.resolve(process.cwd(), 'src/app')
 
 /**
- * Lists the path of every page on the site, below `/en`.
+ * Lists the path of every page on the site.
  */
 export default async function getSitemapPaths(): Promise<string[]> {
   const paths: string[] = []
